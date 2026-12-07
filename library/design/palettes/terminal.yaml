@@ -1,0 +1,17 @@
+# Dark code-editor palette with high-contrast blue, lavender, and green accents
+schema: "document-theme"
+name: "Terminal"
+dark: true
+page: "#0D1117"
+bg: "#161B22"
+header: "#1C2128"
+title: "#EDEDED"
+subtitle: "#8B949E"
+text: "#C9D1D9"
+frame: "#30363D"
+dashed: "#21262D"
+badge_fill: "#238636"
+badge_text: "#FFFFFF"
+accent_a: "#D2A8FF"         # Lavender
+accent_b: "#58A6FF"         # Bright blue
+highlight: "#7EE787"        # Highlight green

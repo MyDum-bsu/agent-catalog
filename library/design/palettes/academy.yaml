@@ -1,0 +1,16 @@
+# Dark academia: warm espresso surfaces with gold and dusty sage accents
+schema: "document-theme"
+name: "Academy"
+dark: true
+page: "#1B1611"
+bg: "#241E17"
+header: "#2E261D"
+title: "#EFE6D6"
+subtitle: "#A8977F"
+text: "#E4D8C4"
+frame: "#C29B3C"
+dashed: "#453B2E"
+badge_fill: "#C29B3C"
+badge_text: "#1B1611"
+accent_a: "#8FA08A"         # Dusty sage
+accent_b: "#C29B3C"         # Warm gold

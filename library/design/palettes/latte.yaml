@@ -1,0 +1,16 @@
+# Soft latte cream and espresso brown paired with serif typography
+schema: "document-theme"
+name: "Latte"
+dark: false
+page: "#F4ECE2"
+bg: "#FBF6EE"
+header: "#EDE1D1"
+title: "#2E241B"
+subtitle: "#8A7663"
+text: "#362B21"
+frame: "#46352A"
+dashed: "#D9CBBA"
+badge_fill: "#46352A"
+badge_text: "#F6EFE6"
+accent_a: "#7D8A6A"         # Sage
+accent_b: "#9C6644"         # Sienna

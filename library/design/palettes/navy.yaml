@@ -1,0 +1,16 @@
+# Classic slate navy ink on warm cream paper
+schema: "document-theme"
+name: "Navy"
+dark: false
+page: "#FCF4E5"
+bg: "#FAF8F3"
+header: "#FAF8F3"
+title: "#000000"
+subtitle: "#000000"
+text: "#000000"
+frame: "#2D3E5C"
+dashed: "#7F8898"
+badge_fill: "#2D3E5C"
+badge_text: "#FFFFFF"
+accent_a: "#B08A4A"         # Warm ochre
+accent_b: "#607DA8"         # Steel blue

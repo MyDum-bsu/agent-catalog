@@ -1,0 +1,19 @@
+# Okabe-Ito colorblind-safe scientific chart palette
+schema: "chart-palette"
+name: "Okabe-Ito"
+purpose: "Scientific plots, statistical diagnostics, multi-series SVG charts"
+colorblind_safe: true
+colors:
+  blue: "#0072B2"           # Primary observed series / selected model
+  vermilion: "#D55E00"      # Trend / rejected alternative / alert bound
+  bluish_green: "#009E73"   # Pass bounds / intervals / verified curve
+  orange: "#E69F00"         # Secondary series / warning marker
+  sky_blue: "#56B4E9"       # Shading / uncertainty fan / light reference
+  reddish_purple: "#CC79A7" # Auxiliary series
+  yellow: "#F0E442"         # High-contrast fill only (avoid thin lines on light paper)
+  black: "#000000"          # Axes and primary annotation ink
+wash:
+  data_blue: "#DCEBF3"      # Pairs with #0072B2
+  pass_mint: "#DFF0E1"      # Pairs with #009E73
+  note_amber: "#F8E9C1"     # Pairs with #CC7900
+  alert_coral: "#F6DFDA"    # Pairs with #D55E00

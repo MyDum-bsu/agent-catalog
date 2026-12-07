@@ -1,0 +1,16 @@
+# Swiss editorial grid: matte offset paper, black rules, navy and vermilion accents
+schema: "document-theme"
+name: "Swiss"
+dark: false
+page: "#F6F4F0"
+bg: "#FFFFFF"
+header: "#ECE9E2"
+title: "#141414"
+subtitle: "#5A5A5A"
+text: "#141414"
+frame: "#141414"
+dashed: "#CFCFCF"
+badge_fill: "#141414"
+badge_text: "#FFFFFF"
+accent_a: "#1D3557"         # Deep navy
+accent_b: "#C1121F"         # Swiss vermilion

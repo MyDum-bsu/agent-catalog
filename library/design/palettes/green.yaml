@@ -1,0 +1,16 @@
+# Pine green ink on sage cream paper (borderless card surface)
+schema: "document-theme"
+name: "Green"
+dark: false
+page: "#F0F1E6"
+bg: "#F0F1E6"
+header: "#F0F1E6"
+title: "#000000"
+subtitle: "#000000"
+text: "#000000"
+frame: "#2E4B3F"
+dashed: "#7C8D82"
+badge_fill: "#2E4B3F"
+badge_text: "#FFFFFF"
+accent_a: "#8A7434"         # Olive gold
+accent_b: "#3F6E71"         # Sea teal

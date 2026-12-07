@@ -1,0 +1,16 @@
+# Warm coffee ink on two-layer archival cream paper
+schema: "document-theme"
+name: "Sepia"
+dark: false
+page: "#F7EBD9"
+bg: "#FDF8EF"
+header: "#F3E8D5"
+title: "#2B2119"
+subtitle: "#4B3621"
+text: "#2B2119"
+frame: "#4B3621"
+dashed: "#928473"
+badge_fill: "#4B3621"
+badge_text: "#FFFFFF"
+accent_a: "#5C4022"         # Deep bronze
+accent_b: "#B09161"         # Light tannin
