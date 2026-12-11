@@ -21,4 +21,5 @@ Open only the preset and palette needed for the current document, then verify ou
 | Florilegium Rose Ornament (PNG) | 300 DPI transparent PNG for HTML-to-Chromium PDF covers | [assets/florilegium-17-rose.png](assets/florilegium-17-rose.png) |
 | Multi-Theme SVG Module | Standalone stdlib Python `SvgDoc` + `THEMES` helper for Tufte, Economist, Dark 3B1B, and Sketchnote vector charts | [templates/svg_themes.py](templates/svg_themes.py) |
 | PDF and Visual Craft Checklist | Static TTF rules (zero Type 3 fonts), offline KaTeX checks, pagination and chart hygiene | [pdf-craft-checklist.md](pdf-craft-checklist.md) |
+| Visual Skills (Nano Banana 3 & GPT Image 2.6) | Vendored `smixs/visual-skills` (`45c37ec`, v1.2.0+): Nano Banana 3 native layers/editable SVG/hard masks, GPT Image 2.6, contrastive DNA lock, de-slop, slide & diagram patterns | [visual-skills/INDEX.md](visual-skills/INDEX.md) |
 | External Sources | Public GitHub repositories for typography, botanical ornaments, prose linting, and skill routers | [external-sources.md](external-sources.md) |
