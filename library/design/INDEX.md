@@ -22,4 +22,7 @@ Open only the preset and palette needed for the current document, then verify ou
 | Multi-Theme SVG Module | Standalone stdlib Python `SvgDoc` + `THEMES` helper for Tufte, Economist, Dark 3B1B, and Sketchnote vector charts | [templates/svg_themes.py](templates/svg_themes.py) |
 | PDF and Visual Craft Checklist | Static TTF rules (zero Type 3 fonts), offline KaTeX checks, pagination and chart hygiene | [pdf-craft-checklist.md](pdf-craft-checklist.md) |
 | Visual Skills (Nano Banana 3 & GPT Image 2.6) | Vendored `smixs/visual-skills` (`45c37ec`, v1.2.0+): Nano Banana 3 native layers/editable SVG/hard masks, GPT Image 2.6, contrastive DNA lock, de-slop, slide & diagram patterns | [visual-skills/INDEX.md](visual-skills/INDEX.md) |
+| Engineering Sketchnote | Hand-drawn ink-and-watercolor technical architecture posters + 9 curated style samples + Nano Banana 3 `svg_layering` / Keep Clause / red-box markup guide | [engineering-sketchnote/INDEX.md](engineering-sketchnote/INDEX.md) |
+| Frontend Design Craft | Non-slop web UI craft, tactile spring physics, multi-variant prototyping, and headless visual audit checklist | [frontend-design-craft/INDEX.md](frontend-design-craft/INDEX.md) |
+| ML CV Architect | 1-page BigTech / AI-lab ML Engineer CV architecture, evidence-first bullets, link verification, and A4 PDF typesetting | [ml-cv-architect/INDEX.md](ml-cv-architect/INDEX.md) |
 | External Sources | Public GitHub repositories for typography, botanical ornaments, prose linting, and skill routers | [external-sources.md](external-sources.md) |
