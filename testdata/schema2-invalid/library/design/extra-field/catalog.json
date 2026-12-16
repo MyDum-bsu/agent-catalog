@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "extra-field",
+  "tier": "library",
+  "cluster": "design",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Inspect a chart.",
+  "aliases": [],
+  "tags": {
+    "en": [
+      "extra-field"
+    ],
+    "ru": [
+      "пример"
+    ]
+  },
+  "source": {
+    "mode": "local",
+    "license": "MIT",
+    "notices": []
+  },
+  "runtime": {
+    "kind": "none",
+    "requires": [],
+    "commands": {},
+    "hosts": []
+  },
+  "network": "deny",
+  "effects": "read",
+  "surprise": true
+}

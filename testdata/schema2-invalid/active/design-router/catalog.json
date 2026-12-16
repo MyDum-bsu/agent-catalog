@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "design-router",
+  "tier": "active",
+  "cluster": "design",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Find chart and palette standards.",
+  "aliases": [],
+  "tags": {
+    "en": [
+      "design-router"
+    ],
+    "ru": [
+      "пример"
+    ]
+  },
+  "source": {
+    "mode": "local",
+    "license": "MIT",
+    "notices": []
+  },
+  "runtime": {
+    "kind": "none",
+    "requires": [],
+    "commands": {},
+    "hosts": []
+  },
+  "network": "deny",
+  "effects": "read"
+}

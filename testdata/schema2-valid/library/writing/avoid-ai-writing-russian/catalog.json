@@ -1,0 +1,40 @@
+{
+  "schema": 2,
+  "id": "avoid-ai-writing-russian",
+  "tier": "library",
+  "cluster": "writing",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Review and edit Russian prose.",
+  "aliases": [
+    "aiw-ru",
+    "humanizer ru"
+  ],
+  "tags": {
+    "en": [
+      "humanize Russian",
+      "remove AI style",
+      "Russian prose"
+    ],
+    "ru": [
+      "очеловечить",
+      "убрать ии-стиль",
+      "канцелярит",
+      "нейросетевые штампы"
+    ]
+  },
+  "source": {
+    "mode": "local",
+    "license": "MIT",
+    "notices": []
+  },
+  "runtime": {
+    "kind": "none",
+    "requires": [],
+    "commands": {},
+    "hosts": []
+  },
+  "network": "deny",
+  "effects": "read"
+}

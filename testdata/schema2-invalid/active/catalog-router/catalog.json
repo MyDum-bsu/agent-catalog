@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "catalog-router",
+  "tier": "active",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Find guides in English and Russian.",
+  "aliases": [],
+  "tags": {
+    "en": [
+      "catalog-router"
+    ],
+    "ru": [
+      "пример"
+    ]
+  },
+  "source": {
+    "mode": "local",
+    "license": "MIT",
+    "notices": []
+  },
+  "runtime": {
+    "kind": "none",
+    "requires": [],
+    "commands": {},
+    "hosts": []
+  },
+  "network": "deny",
+  "effects": "read"
+}

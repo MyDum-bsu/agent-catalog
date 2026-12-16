@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "english-editor",
+  "tier": "library",
+  "cluster": "writing",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Edit English prose.",
+  "aliases": [],
+  "tags": {
+    "en": [
+      "English prose humanizer"
+    ],
+    "ru": [
+      "английский текст"
+    ]
+  },
+  "source": {
+    "mode": "local",
+    "license": "MIT",
+    "notices": []
+  },
+  "runtime": {
+    "kind": "none",
+    "requires": [],
+    "commands": {},
+    "hosts": []
+  },
+  "network": "deny",
+  "effects": "read"
+}

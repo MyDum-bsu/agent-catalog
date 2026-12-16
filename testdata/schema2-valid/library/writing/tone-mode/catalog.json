@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "id": "tone-mode",
+  "tier": "library",
+  "cluster": "writing",
+  "discovery": "explicit",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Apply a formal voice.",
+  "aliases": [
+    "formal voice"
+  ],
+  "tags": {
+    "en": [
+      "tone-mode"
+    ],
+    "ru": [
+      "пример"
+    ]
+  },
+  "source": {
+    "mode": "local",
+    "license": "MIT",
+    "notices": []
+  },
+  "runtime": {
+    "kind": "none",
+    "requires": [],
+    "commands": {},
+    "hosts": []
+  },
+  "network": "deny",
+  "effects": "read"
+}

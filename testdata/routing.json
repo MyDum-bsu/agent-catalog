@@ -1,0 +1,73 @@
+{
+  "name": "Schema 2 routing",
+  "required_ids": [
+    "avoid-ai-writing-russian",
+    "tone-mode"
+  ],
+  "cases": [
+    {
+      "query": "очеловечить",
+      "expect": "avoid-ai-writing-russian"
+    },
+    {
+      "query": "humanizer RU",
+      "expect": "avoid-ai-writing-russian"
+    },
+    {
+      "query": "aiw_ru",
+      "expect": "avoid-ai-writing-russian"
+    },
+    {
+      "query": "avoid-ai-writing-russian",
+      "expect": "avoid-ai-writing-russian"
+    },
+    {
+      "query": "убрать ИИ-стиль",
+      "expect": "avoid-ai-writing-russian"
+    },
+    {
+      "query": "remove AI style",
+      "expect": "avoid-ai-writing-russian"
+    },
+    {
+      "query": "канцелярит",
+      "expect": "avoid-ai-writing-russian"
+    },
+    {
+      "query": "нейросетевые штампы",
+      "expect": "avoid-ai-writing-russian"
+    },
+    {
+      "query": "humanize Russian",
+      "expect": "avoid-ai-writing-russian"
+    },
+    {
+      "query": "edit English prose",
+      "expect": "english-editor",
+      "cluster": "writing"
+    },
+    {
+      "query": "choose a service stack",
+      "expect": "service-guide",
+      "top_k": 3
+    },
+    {
+      "query": "apply a formal voice",
+      "exclude": [
+        "tone-mode"
+      ]
+    },
+    {
+      "query": "formal voice",
+      "expect": "tone-mode"
+    },
+    {
+      "query": "zzzzzznomatch",
+      "expect_empty": true
+    },
+    {
+      "query": "2 + 2",
+      "expect_empty": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "double-entry",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Second routing example.",
+  "aliases": [],
+  "tags": {
+    "en": [
+      "double-entry"
+    ],
+    "ru": [
+      "пример"
+    ]
+  },
+  "source": {
+    "mode": "local",
+    "license": "MIT",
+    "notices": []
+  },
+  "runtime": {
+    "kind": "none",
+    "requires": [],
+    "commands": {},
+    "hosts": []
+  },
+  "network": "deny",
+  "effects": "read"
+}
