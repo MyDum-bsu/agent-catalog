@@ -15,6 +15,7 @@ import (
 	"github.com/MyDum-bsu/agent-catalog/internal/eval"
 	"github.com/MyDum-bsu/agent-catalog/internal/index"
 	"github.com/MyDum-bsu/agent-catalog/internal/lint"
+	"github.com/MyDum-bsu/agent-catalog/internal/runtime"
 	"github.com/MyDum-bsu/agent-catalog/internal/schema"
 )
 
@@ -123,8 +124,18 @@ func (c *cli) show(key, resource string, asPath bool) int {
 		}
 	}
 	origin := strings.TrimSpace(r.Source.Mode + " " + r.Source.Repo)
+	rr, readiness := runtime.FindReadiness(r, c.root, hostRole(), "")
+	resources := slices.Clone(r.Resources)
+	if rr != nil && len(rr.ExternalResources) > 0 {
+		for _, er := range rr.ExternalResources {
+			if !slices.Contains(resources, er) {
+				resources = append(resources, er)
+			}
+		}
+		slices.Sort(resources)
+	}
 	fmt.Fprintf(c.out, "ID: %s\nOrigin: %s\nPin: %s\nReadiness: %s\nResources: %s\n\n",
-		r.ID, origin, pin, r.Readiness(hostRole()), strings.Join(r.Resources, ", "))
+		r.ID, origin, pin, readiness, strings.Join(resources, ", "))
 	return c.write(c.tree[r.Path].Data)
 }
 
@@ -134,7 +145,11 @@ func (c *cli) resource(r schema.Record, name string) int {
 	}
 	if !slices.Contains(r.Resources, name) {
 		if r.Source.Mode == "external" {
-			return c.fail(unavailable, "needs-prepare: external resource unavailable")
+			data, err := runtime.ReadExternalResource(r, c.root, hostRole(), "", name)
+			if err != nil {
+				return c.fail(exitCodeFor(err), err)
+			}
+			return c.write(data)
 		}
 		return c.fail(notFound, "resource is not listed in the package index")
 	}

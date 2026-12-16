@@ -33,6 +33,11 @@ const usage = `Usage: catalog COMMAND [--root DIR] [options]
   lint [--allow-legacy-v1 | --allow-legacy-library-v1]
   eval --suite FILE [--json]
   add --cluster NAME --slug ID --summary TEXT (--dir DIR | --file PATH | --stdin)
+  prepare ID [--profile ROLE] [--source-dir DIR] [--cache-dir DIR] [--json]
+  run ID OPERATION [--profile ROLE] [--json] -- [ARGS...]
+  sync [--plan | --apply | --verify | --rollback TX_ID | --auto-update] [--profile ROLE] [--json]
+  release promote --binary PATH --key-file PATH --descriptor PATH [--json]
+  doctor [--profile ROLE] [--json]
 Use catalog COMMAND --help for options.`
 
 type cli struct {
@@ -66,6 +71,9 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 		return usageError
 	}
 	cmd := global.Arg(0)
+	if cmd == "release" {
+		return c.releaseCmd(global.Args()[1:])
+	}
 	fs := flag.NewFlagSet("catalog "+cmd, flag.ContinueOnError)
 	fs.SetOutput(errOut)
 	fs.StringVar(&c.root, "root", c.root, "catalog root")
@@ -76,13 +84,16 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 	if err := parseFlags(fs, global.Args()[1:]); err != nil {
 		return flagExit(err)
 	}
-	if fs.NArg() < action.min || fs.NArg() > action.max {
+	if fs.NArg() < action.min || (action.max >= 0 && fs.NArg() > action.max) {
 		return c.fail(usageError, "unexpected number of arguments for "+cmd)
 	}
 	if action.validate != nil {
 		if err := action.validate(); err != nil {
 			return c.fail(usageError, err)
 		}
+	}
+	if action.noCatalogRoot {
+		return action.execute()
 	}
 	return c.execute(cmd, action)
 }
@@ -154,9 +165,10 @@ func parseFlags(fs *flag.FlagSet, args []string) error {
 }
 
 type command struct {
-	min, max int
-	validate func() error
-	execute  func() int
+	min, max      int
+	noCatalogRoot bool
+	validate      func() error
+	execute       func() int
 }
 
 func (c *cli) command(cmd string, fs *flag.FlagSet) command {
@@ -194,6 +206,34 @@ func (c *cli) command(cmd string, fs *flag.FlagSet) command {
 		var opts addOptions
 		opts.flags(fs)
 		return command{validate: func() error { return opts.validate() }, execute: func() int { return c.add(opts) }}
+	case "prepare":
+		var opts prepareFlags
+		fs.StringVar(&opts.profile, "profile", "", "local host profile in hosts.json")
+		fs.StringVar(&opts.hosts, "hosts", "", "path to hosts.json")
+		fs.StringVar(&opts.sourceDir, "source-dir", "", "staged offline external source directory")
+		fs.StringVar(&opts.cacheDir, "cache-dir", "", "offline package cache or wheel directory")
+		fs.IntVar(&opts.timeout, "timeout", 120, "preparation timeout in seconds")
+		fs.BoolVar(&opts.asJSON, "json", false, "print JSON output")
+		return command{min: 1, max: 1, execute: func() int { return c.prepareCmd(fs.Arg(0), opts) }}
+	case "run":
+		var opts runFlags
+		fs.StringVar(&opts.profile, "profile", "", "local host profile in hosts.json")
+		fs.StringVar(&opts.hosts, "hosts", "", "path to hosts.json")
+		fs.IntVar(&opts.timeout, "timeout", 0, "execution timeout in seconds")
+		fs.BoolVar(&opts.asJSON, "json", false, "print JSON output")
+		return command{min: 2, max: -1, execute: func() int { return c.runCmd(fs.Arg(0), fs.Arg(1), fs.Args()[2:], opts) }}
+	case "sync":
+		var opts syncFlags
+		opts.bind(fs)
+		return command{noCatalogRoot: true, validate: func() error { return opts.validate() }, execute: func() int { return c.syncCmd(opts) }}
+	case "doctor":
+		var opts doctorFlags
+		fs.StringVar(&opts.profile, "profile", "", "local host profile in hosts.json")
+		fs.StringVar(&opts.hosts, "hosts", "", "path to hosts.json")
+		fs.BoolVar(&opts.allowLegacyV1, "allow-legacy-v1", false, "permit legacy v1 layout")
+		fs.BoolVar(&opts.allowLegacyLibraryV1, "allow-legacy-library-v1", false, "permit legacy library layout")
+		fs.BoolVar(&opts.asJSON, "json", false, "print JSON output")
+		return command{noCatalogRoot: true, execute: func() int { return c.doctorCmd(opts) }}
 	}
 	return command{}
 }
