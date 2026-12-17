@@ -1,6 +1,6 @@
 # Academic
 
-<!-- catalog-map {"cluster":"academic","hint_ru":"учёба БГУ","hint_en":"books proofs"} -->
+<!-- catalog-map {"cluster":"academic","hint_ru":"книги","hint_en":"study","example_id":"bookkit-textbook"} -->
 
 Use this cluster for teaching tools, textbooks, study guides, and formal proofs.
 

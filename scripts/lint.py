@@ -50,8 +50,6 @@ FORBIDDEN_SUFFIXES = {".pem", ".key"}
 # Match internal/schema and internal/lint/startup.go without a Go installation.
 CLUSTERS = ("writing", "design", "research", "academic", "ops", "media", "inbox")
 ACTIVE_CLUSTERS = {"catalog-router": "ops", "design-router": "design", "sdlc-router": "ops"}
-# Remove this exception at W1-09b-promote. A present manifest is always checked.
-LEGACY_DESIGN = {"engineering-sketchnote", "frontend-design-craft", "ml-cv-architect", "visual-skills"}
 MAP_BEGIN = "<!-- catalog:begin -->"
 MAP_END = "<!-- catalog:end -->"
 MAP_INTRO = (
@@ -411,12 +409,8 @@ def check_skill(folder: Path, body: str) -> str:
     return name
 
 
-def read_manifest(folder: Path, name: str) -> dict | None:
+def read_manifest(folder: Path, name: str) -> dict:
     path = folder / "catalog.json"
-    legacy = folder.parent == ROOT / "library/design" and folder.name in LEGACY_DESIGN
-    if legacy and not path.exists() and not path.is_symlink():
-        reject_vendor(folder)
-        return None
     regular_file(path)
     manifest = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     check_manifest(folder, manifest)
@@ -446,15 +440,10 @@ def check_packages(folders: set[Path], markdown: dict[Path, str], errors: list[s
         except (OSError, ValueError, RecursionError) as exc:
             errors.append(f"{path.relative_to(ROOT)}: {exc}")
             continue
-        if manifest is None:
-            # Reserve legacy IDs and aliases (notably visual-skills / image).
-            values = sorted({folder.name, name})
-        else:
-            values = [manifest["id"], *manifest["aliases"]]
-            needs_audit |= manifest["source"]["mode"] != "local"
-            if manifest["discovery"] == "search":
-                examples[manifest["id"]] = manifest["cluster"]
-        for value in values:
+        needs_audit |= manifest["source"]["mode"] != "local"
+        if manifest["discovery"] == "search":
+            examples[manifest["id"]] = manifest["cluster"]
+        for value in [manifest["id"], *manifest["aliases"]]:
             key = normalize(value)
             if key in names:
                 errors.append(f"{folder.relative_to(ROOT)}: duplicate ID or alias (also in {names[key]})")

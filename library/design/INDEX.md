@@ -1,6 +1,6 @@
 # Design and Publishing Catalog (`library/design/INDEX.md`)
 
-<!-- catalog-map {"cluster":"design","hint_ru":"дизайн","hint_en":"slides PDF"} -->
+<!-- catalog-map {"cluster":"design","hint_ru":"дизайн","hint_en":"slides","example_id":"visual-story"} -->
 
 Open only the preset and palette needed for the current document, then verify output against `pdf-craft-checklist.md`.
 

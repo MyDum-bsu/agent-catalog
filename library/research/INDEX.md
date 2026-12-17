@@ -1,6 +1,6 @@
 # Cluster Index: `research` (`library/research/INDEX.md`)
 
-<!-- catalog-map {"cluster":"research","hint_ru":"поиск","hint_en":"forecasts"} -->
+<!-- catalog-map {"cluster":"research","hint_ru":"поиск","hint_en":"forecasts","example_id":"frontier-forecast"} -->
 
 | Entry | Summary | File |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Media
 
-<!-- catalog-map {"cluster":"media","hint_ru":"медиа","hint_en":"animation audio"} -->
+<!-- catalog-map {"cluster":"media","hint_ru":"видео","hint_en":"animation","example_id":"manimgl-3b1b"} -->
 
 Use this cluster for animation, audio production, and video workflows.
 

@@ -1,6 +1,6 @@
 # Operations
 
-<!-- catalog-map {"cluster":"ops","hint_ru":"сессии разработка","hint_en":"SDLC recall tools"} -->
+<!-- catalog-map {"cluster":"ops","hint_ru":"история","hint_en":"SDLC","example_id":"session-recall"} -->
 
 | Entry | Summary | File |
 |---|---|---|

@@ -7,13 +7,13 @@ description: Find and read reusable guides in English or Russian.
 
 <!-- catalog:begin -->
 Find reusable skills before answering or assuming absence. Run catalog search "<intent>" then catalog show <id>. Read the full match.
-writing текст humanizer RU
-design дизайн slides PDF
-research поиск forecasts
-academic учёба БГУ books proofs
-ops сессии разработка SDLC recall tools
-media медиа animation audio
-inbox заметки standards
+writing текст humanizer RU → avoid-ai-writing-russian
+design дизайн slides → visual-story
+research поиск forecasts → frontier-forecast
+academic книги study → bookkit-textbook
+ops история SDLC → session-recall
+media видео animation → manimgl-3b1b
+inbox правила notes → standards
 <!-- catalog:end -->
 
 ## Find a guide

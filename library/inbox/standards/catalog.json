@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "standards",
+  "tier": "library",
+  "cluster": "inbox",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Check a project decision against the relevant engineering standard and record any approved exception.",
+  "aliases": [],
+  "tags": {
+    "en": ["engineering standards", "technical decisions", "exception review"],
+    "ru": ["стандарты разработки", "инженерные решения", "исключение из правил"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}
