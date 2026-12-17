@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "workflow-worker",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Carry out one assigned workflow task within its allowed paths and return a verified JSON handoff.",
+  "aliases": ["workflow task"],
+  "tags": {
+    "en": ["bounded worker", "task handoff", "worker contract", "artifact verification"],
+    "ru": ["задача исполнителя", "контракт воркера", "передача результата", "проверка артефакта"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

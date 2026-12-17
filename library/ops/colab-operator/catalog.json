@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "id": "colab-operator",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "0.8.0",
+  "entry": "SKILL.md",
+  "summary": "Plan Google Colab sessions, verify the requested accelerator and diagnose a notebook run.",
+  "aliases": ["colab"],
+  "tags": {
+    "en": ["Colab CLI", "Jupyter kernel", "GPU session", "TPU notebook", "remote compute"],
+    "ru": ["сессия Colab", "ноутбук Jupyter", "ускоритель GPU", "облачные вычисления"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/googlecolab/google-colab-cli",
+    "commit": "6045e34cd9b50319ab92e38e200ceaf411d8b96c",
+    "tree": "c67f0f52c03bce75fd0dc63fa470033f4e9b43ca",
+    "entry": "skills/colab-operator/SKILL.md",
+    "license": "Apache-2.0",
+    "notices": ["LICENSE"],
+    "include": ["LICENSE", "skills/colab-operator/SKILL.md"],
+    "sha256": "41f7a7de25ef83b9109d50c9805897a20fd7dc7d4e4c87a022a1ac138c743711"
+  },
+  "runtime": {
+    "kind": "tool",
+    "requires": ["colab==0.8.0"],
+    "commands": {"help": ["colab", "help"]},
+    "hosts": ["worker", "hub"]
+  },
+  "network": "deny",
+  "effects": "read"
+}

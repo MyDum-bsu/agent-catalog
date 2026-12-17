@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "id": "session-recall",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Retrieve an earlier session or find the decision behind a change using read-only session recall.",
+  "aliases": ["recallsvc"],
+  "tags": {
+    "en": ["retrieve", "earlier session", "conversation history", "prior decision", "session search"],
+    "ru": ["история сессий", "прошлой сессии", "найди решение", "история переписки", "прошлый разговор"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {
+    "kind": "tool",
+    "requires": ["session-recall"],
+    "commands": {"stats": ["session-recall", "stats"], "search": ["session-recall", "search"]},
+    "hosts": ["worker", "laptop", "hub"]
+  },
+  "network": "explicit",
+  "effects": "read"
+}

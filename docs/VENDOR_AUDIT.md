@@ -289,3 +289,27 @@ Both records require an exact ID. Neither defines a broader alias. Their tags an
 - Commit `7f35809d54865fa3227d1109a63c2e5dd2580e7a`, tree `769f6a7bf59ba8d673d4af8cfbb59f2a7cac0284`, entry `skills/antiplagiat/SKILL.md`.
 - The laptop entry SHA-256 `ee2e1bf68e0a77a19ec76e520e1d83867ccac7ddac4a932da8399446fff01c21` matches the Git blob in the [Russian editor's pinned tree](#avoid-ai-writing-russian). The external [MIT license](https://github.com/ormeilu/avoid-ai-writing-russian/blob/7f35809d54865fa3227d1109a63c2e5dd2580e7a/LICENSE) and [adaptation notice](https://github.com/ormeilu/avoid-ai-writing-russian/blob/7f35809d54865fa3227d1109a63c2e5dd2580e7a/NOTICE.md) stay with that source.
 - **Security review.** Only a local attribution and quotation guide is distributed. No manuscript, report, upstream tool grants, scanner, calibration command or sibling runtime is included. Reading this record cannot activate a plugin or modify a document.
+
+## Session, compute and workflow guides
+
+Runtime declarations identify the narrow operations a host may bind. No credentials, endpoints, client configuration, search results or session contents ship. Review host policies independently of catalog discovery.
+
+### session-recall
+
+- [Catalog package](../library/ops/session-recall/INDEX.md) · local · `worker-skills/session-recall/`.
+- Reconstructed tree `9e3e316c7cf233e949b01d46bbe39c12f48ac15c`, `SKILL.md` SHA-256 `469b810fed2f6da47157b288463795aa65c2f4ab69def5b4dfcd25a34d92bf70`.
+- **License and security review.** [Local MIT guide](../LICENSE) for the private read-only CLI. Replaced personal searches with a generic cache example and removed hostnames, dates, archive counts, local paths and user identifiers. Only `stats` and bounded `search` are declared. Endpoint-scoped permission is required. The availability check validates the schema without printing the response and reports `service_unavailable` on a connection error. No transcript operation is bound.
+
+### colab-operator
+
+- [Catalog package](../library/ops/colab-operator/INDEX.md) · vendor · [googlecolab/google-colab-cli](https://github.com/googlecolab/google-colab-cli) · [Apache-2.0 and credits](../library/ops/colab-operator/vendor/LICENSE).
+- Commit `6045e34cd9b50319ab92e38e200ceaf411d8b96c`, tree `c67f0f52c03bce75fd0dc63fa470033f4e9b43ca`, entry `skills/colab-operator/SKILL.md`.
+- Vendor SHA-256 `41f7a7de25ef83b9109d50c9805897a20fd7dc7d4e4c87a022a1ac138c743711`.
+- Staged `worker-skills/colab-operator/SKILL.md` SHA-256 `13996bb8fe152ab02072e3025fa3d2945fba77ef05a4d72cee9fee9fae8c6683`. The worker copy matches v0.8.0 apart from a trailing empty line. Selected L22-26 and L71-75. The local guide summarizes the operating constraints.
+- **Security review.** Only offline `colab help` is declared, subject to a separate host policy. Excluded sign-in steps, remote execution recipes, accelerator provisioning, provider setup, storage mounts and paid actions. No CLI or account state ships.
+
+### workflow-worker
+
+- [Catalog package](../library/ops/workflow-worker/INDEX.md) · local · `laptop-skills/workflow-worker/`.
+- Reconstructed tree `76e92a3684c9fb50f1053a45eef1848cfcd6efd2`, `SKILL.md` SHA-256 `de8fc1a4e6243f1b0b99321bd77ed673d02d8dccd49cd06e28b700196217550e`.
+- **License and security review.** The laptop snapshot has no independent license or repository pin. Only a new [MIT](../LICENSE) description of the bounded task and JSON handoff format ships. No copied worker prompt, runtime, delegated task, private path or harness configuration is included. The existing Pi installation remains harness-owned.

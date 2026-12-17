@@ -24,3 +24,12 @@
 | Cross-family sparring | Seek an independent second opinion on an architectural decision and test the disputed assumptions. | [sparring/INDEX.md](sparring/INDEX.md) |
 | Fable review | Use an adversarial check to find where a delivery claim exceeds the observed evidence. | [fable-review/INDEX.md](fable-review/INDEX.md) |
 | Code quality audit | Audit changed code against project standards for complexity, coverage and test integrity. | [code-quality/INDEX.md](code-quality/INDEX.md) |
+| Session recall | Retrieve an earlier session or find the decision behind a change using read-only session recall. | [session-recall/INDEX.md](session-recall/INDEX.md) |
+| Colab operations | Plan Google Colab sessions, verify the requested accelerator and diagnose a notebook run. | [colab-operator/INDEX.md](colab-operator/INDEX.md) |
+| Workflow worker | Carry out one assigned workflow task within its allowed paths and return a verified JSON handoff. | [workflow-worker/INDEX.md](workflow-worker/INDEX.md) |
+
+## Related project standard
+
+| Topic | Use | Reference |
+|---|---|---|
+| Service stack · `стек сервиса` | Select Go, Rust or a documented ML exception and review the React UI boundary before assigning a new service. | [Go, Rust and React service standard](../inbox/go-rust-react-service-standard.md) |
