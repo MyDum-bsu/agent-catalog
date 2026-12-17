@@ -149,3 +149,26 @@ Each package preserves the complete repository license, including its third-part
 - Commit `e7c6c14d31d51d3c72675ff5b504f78d6eacc6ba`, tree `fe16e59dd45ea4405eb69a7f033340c316da9d14`, entry `skills/engineering/blast-radius/SKILL.md`.
 - Vendor SHA-256 `be016196cf812c7d2b777c1c5dc98c05f8a6fd5d27f43e7978de43de8a00079f`. Excerpts from `SKILL.md` L6-34, L37-43, L47.
 - **Security review.** Kept the impact analysis, evidence scale and reporting criteria. Excluded the external model request. The license retains the upstream adaptation credit. No repository, service or test execution is bound.
+
+## Second opinions and quality checks
+
+### sparring
+
+- [Catalog package](../library/ops/sparring/INDEX.md) · vendor · [nyxandro/sparring-skill](https://github.com/nyxandro/sparring-skill) · [MIT and credits](../library/ops/sparring/vendor/LICENSE).
+- Commit `f22acf49d9a0ad441520c0aa447f19cd76e6ce35`, tree `d0a2b045214fa20a6e19ac4be0a3ac235aa71169`, entry `sparring/SKILL.md`.
+- Vendor SHA-256 `c2d0c8144dc07c268944dc1999a4b22a9c825ea74a5712a2156bba6291546c76`. Excerpts from `SKILL.md` L8, L113-135, L203-211, L214.
+- **Security review.** Only the discussion protocol, stopping criteria and synthesis guidance are included. The optional `sparctl` runtime, provider calls, shell libraries, session state, transcript commands and distribution bundle are excluded. Execution is disabled.
+
+### fable-review
+
+- [Catalog package](../library/ops/fable-review/INDEX.md) · vendor · [tdesc/fable-review](https://github.com/tdesc/fable-review) · [MIT and credits](../library/ops/fable-review/vendor/LICENSE).
+- Commit `14a93a06a356f41352c2023098fe5e921365dd11`, tree `cb7312eaa227330d576fd7b9c96fec2b396ad46d`, entry `SKILL.md`.
+- Vendor SHA-256 `4bae45e3d4889b9eb4a5294a80d9d029b4882e610ae5718a4ae23f24cd070c94`. Excerpts from `SKILL.md` L6-52, L57-59, L64-83 and `delegated-evidence.md` L1-24.
+- **Security review.** Kept the stage-specific evidence tests, verdict criteria and delegated evidence checklist. Excluded hosted review operations, remediation, JSON validation scripts, agent configuration and optional integrations.
+
+### code-quality
+
+- [Catalog package](../library/ops/code-quality/INDEX.md) · vendor · [smixs/code-quality-skill](https://github.com/smixs/code-quality-skill) · [MIT and credits](../library/ops/code-quality/vendor/LICENSE).
+- Commit `0e160eadf7d1bfffb75a14bed88876d6f7bffbc7`, tree `ebea467dc709f4cd947c6bf05575151373a4c350`, entry `skills/code-quality/SKILL.md`.
+- Vendor SHA-256 `2ebf1807b72174e84ad6d3fe64941442f058f281e66a45ba59c25c98afcc7be2`. Excerpts from `SKILL.md` L6, L66-82, L95-107, L124-128, L131, L135 and `checks.md` L1, L16-32, L77-85, L90-97. The plugin and package manifests both declare version 1.3.3.
+- **Security review.** Kept rule descriptions, example thresholds, common mistakes and the complexity formula. Excluded plugin wiring, hook and bypass instructions, remote classifiers, scripts, binaries and links to resources outside this package.

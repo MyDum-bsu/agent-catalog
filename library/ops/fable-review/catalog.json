@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "fable-review",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Use an adversarial check to find where a delivery claim exceeds the observed evidence.",
+  "aliases": ["evidence review"],
+  "tags": {
+    "en": ["adversarial check", "fable review", "unknowns", "acceptance evidence", "claim verification"],
+    "ru": ["проверка доказательств", "критическое ревью", "проверка результата", "контрпример"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/tdesc/fable-review",
+    "commit": "14a93a06a356f41352c2023098fe5e921365dd11",
+    "tree": "cb7312eaa227330d576fd7b9c96fec2b396ad46d",
+    "entry": "SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "SKILL.md",
+      "references/delegated-evidence.md"
+    ],
+    "sha256": "4bae45e3d4889b9eb4a5294a80d9d029b4882e610ae5718a4ae23f24cd070c94"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

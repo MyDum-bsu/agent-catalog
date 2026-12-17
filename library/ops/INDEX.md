@@ -21,3 +21,6 @@
 | Parallel blind code review | Review a pinned change independently for behavior, regressions, tests and project standards. | [review/INDEX.md](review/INDEX.md) |
 | Pull request review | Explain a pull request diff, its effect on callers and the evidence behind the merge verdict. | [pr-review/INDEX.md](pr-review/INDEX.md) |
 | Change impact analysis | Analyze the blast radius of a change across callers, data formats and deployment boundaries. | [blast-radius/INDEX.md](blast-radius/INDEX.md) |
+| Cross-family sparring | Seek an independent second opinion on an architectural decision and test the disputed assumptions. | [sparring/INDEX.md](sparring/INDEX.md) |
+| Fable review | Use an adversarial check to find where a delivery claim exceeds the observed evidence. | [fable-review/INDEX.md](fable-review/INDEX.md) |
+| Code quality audit | Audit changed code against project standards for complexity, coverage and test integrity. | [code-quality/INDEX.md](code-quality/INDEX.md) |

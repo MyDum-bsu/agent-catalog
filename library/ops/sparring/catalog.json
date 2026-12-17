@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "sparring",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Seek an independent second opinion on an architectural decision and test the disputed assumptions.",
+  "aliases": ["architecture sparring"],
+  "tags": {
+    "en": ["cross-family review", "second opinion", "architecture critique", "design trade-offs"],
+    "ru": ["спарринг моделей", "второе мнение", "независимая проверка архитектуры"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/nyxandro/sparring-skill",
+    "commit": "f22acf49d9a0ad441520c0aa447f19cd76e6ce35",
+    "tree": "d0a2b045214fa20a6e19ac4be0a3ac235aa71169",
+    "entry": "sparring/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "sparring/SKILL.md"
+    ],
+    "sha256": "c2d0c8144dc07c268944dc1999a4b22a9c825ea74a5712a2156bba6291546c76"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

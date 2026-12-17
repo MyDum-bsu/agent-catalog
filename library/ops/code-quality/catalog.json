@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "code-quality",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.3.3",
+  "entry": "SKILL.md",
+  "summary": "Audit changed code against project standards for complexity, coverage and test integrity.",
+  "aliases": ["quality gate review"],
+  "tags": {
+    "en": ["code quality", "standards audit", "diff coverage", "complexity", "test integrity"],
+    "ru": ["качество кода", "аудит стандартов", "сложность кода", "покрытие изменений"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/smixs/code-quality-skill",
+    "commit": "0e160eadf7d1bfffb75a14bed88876d6f7bffbc7",
+    "tree": "ebea467dc709f4cd947c6bf05575151373a4c350",
+    "entry": "skills/code-quality/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "skills/code-quality/SKILL.md",
+      "skills/code-quality/references/checks.md"
+    ],
+    "sha256": "2ebf1807b72174e84ad6d3fe64941442f058f281e66a45ba59c25c98afcc7be2"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}
