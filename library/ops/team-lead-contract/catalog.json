@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "team-lead-contract",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Plan, review, and verify software changes in a standalone chat or through Darkfactory.",
+  "aliases": ["team lead role contract", "регламент тимлида"],
+  "tags": {
+    "en": ["team lead responsibilities", "SDLC", "acceptance evidence", "fast-track"],
+    "ru": ["контракт тимлида", "руководитель разработки", "приёмка изменений"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}
