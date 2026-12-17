@@ -1,0 +1,52 @@
+{
+  "schema": 2,
+  "id": "skill-conductor",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Design and evaluate reusable skills with positive and negative trigger cases, grading rubrics and offline review.",
+  "aliases": ["skill evaluation"],
+  "tags": {
+    "en": ["skill authoring", "skill evaluation", "trigger testing", "skill packaging", "benchmark review"],
+    "ru": ["создать навык", "проверка скиллов", "оценка навыка", "тесты активации"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/smixs/skill-conductor",
+    "commit": "ad50b22403c6a160c8147cb2994aa3a15c0181a1",
+    "tree": "163bf1b5b7898176f8a42221199d72b53f34d892",
+    "entry": "skills/skill-conductor/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "skills/skill-conductor/SKILL.md",
+      "skills/skill-conductor/agents/analyzer.md",
+      "skills/skill-conductor/agents/comparator.md",
+      "skills/skill-conductor/agents/grader.md",
+      "skills/skill-conductor/assets/eval_review.html",
+      "skills/skill-conductor/eval-viewer/generate_review.py",
+      "skills/skill-conductor/eval-viewer/viewer.html",
+      "skills/skill-conductor/references/patterns.md",
+      "skills/skill-conductor/references/schemas.md",
+      "skills/skill-conductor/references/sop-practices.md",
+      "skills/skill-conductor/scripts/aggregate_benchmark.py",
+      "skills/skill-conductor/scripts/eval_skill.py",
+      "skills/skill-conductor/scripts/generate_report.py",
+      "skills/skill-conductor/scripts/improve_description.py",
+      "skills/skill-conductor/scripts/init_skill.py",
+      "skills/skill-conductor/scripts/package_skill.py",
+      "skills/skill-conductor/scripts/quick_validate.py",
+      "skills/skill-conductor/scripts/run_eval.py",
+      "skills/skill-conductor/scripts/run_loop.py",
+      "skills/skill-conductor/scripts/test_smoke.py",
+      "skills/skill-conductor/scripts/utils.py"
+    ],
+    "sha256": "1a26624e5948e7c3bc2b8faadfae9622777bf59609502cac6f7ef56383c4eef4"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

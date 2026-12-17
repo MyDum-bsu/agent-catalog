@@ -27,6 +27,8 @@
 | Session recall | Retrieve an earlier session or find the decision behind a change using read-only session recall. | [session-recall/INDEX.md](session-recall/INDEX.md) |
 | Colab operations | Plan Google Colab sessions, verify the requested accelerator and diagnose a notebook run. | [colab-operator/INDEX.md](colab-operator/INDEX.md) |
 | Workflow worker | Carry out one assigned workflow task within its allowed paths and return a verified JSON handoff. | [workflow-worker/INDEX.md](workflow-worker/INDEX.md) |
+| Iva · metadata only | Identify the private Iva installation guide pending a separate access and setup review. | [install-iva/INDEX.md](install-iva/INDEX.md) |
+| Skill Conductor | Design and evaluate reusable skills with positive and negative trigger cases, grading rubrics and offline review. | [skill-conductor/INDEX.md](skill-conductor/INDEX.md) |
 
 ## Related project standard
 

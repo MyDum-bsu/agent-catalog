@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "install-iva",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "explicit",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Identify the private Iva installation guide pending a separate access and setup review.",
+  "aliases": [],
+  "tags": {
+    "en": ["Iva setup", "installation record"],
+    "ru": ["установка Ива", "настройка помощника"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

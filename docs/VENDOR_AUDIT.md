@@ -313,3 +313,22 @@ Runtime declarations identify the narrow operations a host may bind. No credenti
 - [Catalog package](../library/ops/workflow-worker/INDEX.md) · local · `laptop-skills/workflow-worker/`.
 - Reconstructed tree `76e92a3684c9fb50f1053a45eef1848cfcd6efd2`, `SKILL.md` SHA-256 `de8fc1a4e6243f1b0b99321bd77ed673d02d8dccd49cd06e28b700196217550e`.
 - **License and security review.** The laptop snapshot has no independent license or repository pin. Only a new [MIT](../LICENSE) description of the bounded task and JSON handoff format ships. No copied worker prompt, runtime, delegated task, private path or harness configuration is included. The existing Pi installation remains harness-owned.
+
+## Laptop tool records
+
+The host owns its OpenCode installations. Neither entry enables an installation, provider request, agent launch or benchmark.
+
+### install-iva
+
+- [Catalog package](../library/ops/install-iva/INDEX.md) · local metadata only · `laptop-skills/install-iva/`.
+- Reconstructed tree `4c9e3a6ee2146ea121e1c40b579eb61e3c68db39`, `SKILL.md` SHA-256 `258b15a61f147162e79dc7d44a10e1cda87152866217809ba28aa6ddde0de13a`.
+- **License and security review.** The private snapshot provides no verified redistribution grant. Only new [MIT](../LICENSE) catalog metadata is included. The original guide, all eight references, installers and access details are excluded. Exact ID lookup only. No commands, host bindings, network access or side effects.
+
+### skill-conductor
+
+- [Catalog package](../library/ops/skill-conductor/INDEX.md) · vendor · [smixs/skill-conductor](https://github.com/smixs/skill-conductor) · [MIT and credits](../library/ops/skill-conductor/vendor/LICENSE).
+- Commit `ad50b22403c6a160c8147cb2994aa3a15c0181a1`, tree `163bf1b5b7898176f8a42221199d72b53f34d892`, entry `skills/skill-conductor/SKILL.md`.
+- Vendor SHA-256 `1a26624e5948e7c3bc2b8faadfae9622777bf59609502cac6f7ef56383c4eef4`.
+- The 21 staged files under `laptop-skills/skill-conductor/` matched the pinned source blobs before review. Laptop tree `cc69a7f124a5f38939404088fe8737b7a67dfe57`. Kept the MIT license, three agent rubrics, three references, query editor, two viewer files, eleven Python files including the smoke tests, and selected guide sections (L12-14, L73-83, L95-113, L230-235, L241-260, L331-346 with a local safety check).
+- **Security review.** Removed provider setup, model pins, private paths and credential examples. The scripts are non-executable resources. The three provider-dependent modules retain offline scoring, error classification and holdout splitting only. Tests use the active interpreter without package installation. The archive helper rejects linked inputs and existing outputs. New examples have no executable grant.
+- The viewer accepts reviewed text and writes a new static file. Removed the server, process termination, transcript fallback, CDN assets, browser launch and feedback requests. Escaped embedded data and kept the query editor and report local. No benchmark or agent starts automatically. The source install stays under its original manager.
