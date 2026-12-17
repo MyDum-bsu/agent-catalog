@@ -53,3 +53,37 @@ Only original descriptions and search metadata ship under the catalog's [MIT lic
 - [Catalog package](../library/ops/matt-code-review/INDEX.md) · local metadata only · archive `laptop-archive-matt/matt-code-review/`.
 - Reconstructed tree `d0348c4d86cc46e8c564aab5bee97ce47239a024`, `SKILL.md` SHA-256 `f13b0c3b34604e96ac232d94196107a1907e6f172b78bba28871df1e18e35f40`.
 - **License and security review.** No upstream license. The archived reviewer prompts and delegation instructions are excluded. The record cannot inspect a workspace or start reviewers.
+
+## Planning and tracking
+
+For all vendor packages below, the repository and commit match the staging manifest. Each `vendor/` directory contains the complete upstream `LICENSE` and an allowlist of non-executable Markdown files at their original paths. The package index lists every file. Where excerpts are marked, line ranges are inclusive at the pin, with a blank line between selections. Other files are byte-identical. Version fields use the skill version where available and a dated catalog revision otherwise.
+
+The vendor SHA-256 covers sorted UTF-8 rows of relative path, executable bit and file SHA-256 separated by tabs and ending in LF. The local wrapper is the only catalog entry. All these packages use `runtime.kind = none`, empty commands, read-only effects and denied network access. Distribution archives, build outputs, plugin configuration, executable helpers and private data stay outside the catalog.
+
+### feature-blueprint
+
+- [Catalog package](../library/ops/feature-blueprint/INDEX.md) · vendor · [nyxandro/feature-blueprint-skill](https://github.com/nyxandro/feature-blueprint-skill) · [MIT and credits](../library/ops/feature-blueprint/vendor/LICENSE).
+- Commit `3bb5ba926882ab8d2688a15dc98d6d0eda6ea904`, tree `7d888f19a20961acea0ed963141339ee9a8a977e`, entry `feature-blueprint/SKILL.md`.
+- Vendor SHA-256 `caf80fc55012d4e2ad4ba6ead40fecc21f0b214bfa624bd21eb9ac6fa0f13eb7`. Excerpts from `SKILL.md` L18-25, L32-40, L145-155, L207-277 and `document-template.md` L1-365.
+- **Security review.** Kept the feature classification, goal and risk analysis, checklist and template. Excluded deployment and tracker instructions, browser actions, evaluation material and packaged builds.
+
+### owner-decisions
+
+- [Catalog package](../library/ops/owner-decisions/INDEX.md) · vendor · [nyxandro/owner-decisions-skill](https://github.com/nyxandro/owner-decisions-skill) · [MIT and credits](../library/ops/owner-decisions/vendor/LICENSE).
+- Commit `f3ee5903296119cc54b94e22ef4ff22e9d523300`, tree `d63a05cbd1b3911932ab39e25cc1f47600a6a88a`, entry `owner-decisions/SKILL.md`.
+- Vendor SHA-256 `fb61ddba4bbdfae7947100253b1f8c897dbaad99b95c28da384fce28ed42bda0`. Excerpts from `SKILL.md` L20, L32-42, L115-157 and `record.md` L26-54.
+- **Security review.** Kept the precedent criteria and a blank decision format. Excluded repository setup, synchronization, ledger writes and the shell utility. No owner records are bundled.
+
+### skill-picker
+
+- [Catalog package](../library/ops/skill-picker/INDEX.md) · vendor · [nyxandro/skill-picker-skill](https://github.com/nyxandro/skill-picker-skill) · [MIT and credits](../library/ops/skill-picker/vendor/LICENSE).
+- Commit `78dd2c56fef7562101471203c69ca42b5020497a`, tree `2fc2a3bb26008a42ebf2db13dca71cac6d762ecc`, entry `skill-picker/SKILL.md`.
+- Vendor SHA-256 `c1b5e19b84cac833e0c1843ba8e0d08b9612f4345cb4dc4876becda147826100`. Excerpts from `SKILL.md` L18, L139-173, L217-221, L235-243, L249-252, L348-360 and `layers.md` L1, L7-110.
+- **Security review.** Kept dependency signals, candidate checks and coverage criteria. Excluded registry lookups, installation recipes, layout scripts, symlink operations, telemetry and project-specific examples.
+
+### issue-register
+
+- [Catalog package](../library/ops/issue-register/INDEX.md) · vendor · [nyxandro/issue-register-skill](https://github.com/nyxandro/issue-register-skill) · [MIT and credits](../library/ops/issue-register/vendor/LICENSE).
+- Commit `519d6234e47b2ee9e361a907ba818d5da79c19f3`, tree `f9677d723227224b06cd9f8b9bc3175a8ad6b9cd`, entry `issue-register/SKILL.md`.
+- Vendor SHA-256 `67b1dd2be057a1cf1bfa8587cd612cca5cabc8fe83d492fb8eb3978b41e8f8bc`. Excerpts from `SKILL.md` L18, L29-40, L51-60, L81-108, L116-125, L133-139.
+- **Security review.** Kept assessment depth, verification, triage and reporting criteria. Excluded file deletion and automatic cleanup instructions. There is no tracker client or write operation.

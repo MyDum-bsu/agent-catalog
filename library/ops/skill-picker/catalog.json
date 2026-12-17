@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "skill-picker",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.1.0",
+  "entry": "SKILL.md",
+  "summary": "Select relevant skills for a task by checking project dependencies, coverage and risk.",
+  "aliases": ["skill selection"],
+  "tags": {
+    "en": ["select skills", "skill inventory", "project stack", "coverage gaps", "before implementation"],
+    "ru": ["подбор навыков", "выбор скиллов", "проверка покрытия", "стек проекта"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/nyxandro/skill-picker-skill",
+    "commit": "78dd2c56fef7562101471203c69ca42b5020497a",
+    "tree": "2fc2a3bb26008a42ebf2db13dca71cac6d762ecc",
+    "entry": "skill-picker/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "skill-picker/SKILL.md",
+      "skill-picker/references/layers.md"
+    ],
+    "sha256": "c1b5e19b84cac833e0c1843ba8e0d08b9612f4345cb4dc4876becda147826100"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

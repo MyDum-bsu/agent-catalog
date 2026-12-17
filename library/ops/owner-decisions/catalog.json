@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "owner-decisions",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.3.2",
+  "entry": "SKILL.md",
+  "summary": "Check the decision ledger for an applicable precedent before asking the owner.",
+  "aliases": ["decision ledger"],
+  "tags": {
+    "en": ["owner decisions", "precedent check", "standing instructions", "decision rationale"],
+    "ru": ["решения владельца", "журнал решений", "проверить прецедент", "ограничения проекта"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/nyxandro/owner-decisions-skill",
+    "commit": "f3ee5903296119cc54b94e22ef4ff22e9d523300",
+    "tree": "d63a05cbd1b3911932ab39e25cc1f47600a6a88a",
+    "entry": "owner-decisions/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "owner-decisions/SKILL.md",
+      "owner-decisions/references/record.md"
+    ],
+    "sha256": "fb61ddba4bbdfae7947100253b1f8c897dbaad99b95c28da384fce28ed42bda0"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

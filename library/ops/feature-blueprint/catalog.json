@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "id": "feature-blueprint",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.8.0",
+  "entry": "SKILL.md",
+  "summary": "Turn a feature idea into a spec and implementation plan with explicit failure cases.",
+  "aliases": ["feature specification"],
+  "tags": {
+    "en": ["feature design", "blueprint", "spec writing", "implementation plan", "recovery scenarios"],
+    "ru": ["проектирование фичи", "спецификация функции", "план реализации", "сценарии отказа"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/nyxandro/feature-blueprint-skill",
+    "commit": "3bb5ba926882ab8d2688a15dc98d6d0eda6ea904",
+    "tree": "7d888f19a20961acea0ed963141339ee9a8a977e",
+    "entry": "feature-blueprint/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "feature-blueprint/SKILL.md",
+      "feature-blueprint/references/checklists.md",
+      "feature-blueprint/references/document-template.md"
+    ],
+    "sha256": "caf80fc55012d4e2ad4ba6ead40fecc21f0b214bfa624bd21eb9ac6fa0f13eb7"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

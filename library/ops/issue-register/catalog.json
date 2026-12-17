@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "issue-register",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.1.0",
+  "entry": "SKILL.md",
+  "summary": "Track open findings, verify their current status and define the evidence needed for closure.",
+  "aliases": ["findings register"],
+  "tags": {
+    "en": ["issue register", "track findings", "defect triage", "open issues", "technical debt"],
+    "ru": ["реестр проблем", "учёт замечаний", "открытые дефекты", "технический долг"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/nyxandro/issue-register-skill",
+    "commit": "519d6234e47b2ee9e361a907ba818d5da79c19f3",
+    "tree": "f9677d723227224b06cd9f8b9bc3175a8ad6b9cd",
+    "entry": "issue-register/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "issue-register/SKILL.md"
+    ],
+    "sha256": "67b1dd2be057a1cf1bfa8587cd612cca5cabc8fe83d492fb8eb3978b41e8f8bc"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

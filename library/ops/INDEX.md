@@ -9,3 +9,7 @@
 | Matt · Draft a spec | Turn agreed requirements and interview answers into a draft specification. | [matt-to-spec/INDEX.md](matt-to-spec/INDEX.md) |
 | Matt · Split a spec | Split a spec into atomic tickets with testable outcomes and explicit dependencies. | [matt-to-tickets/INDEX.md](matt-to-tickets/INDEX.md) |
 | Matt · Review checklist | Compare a change with its specification and the repository's review checklist. | [matt-code-review/INDEX.md](matt-code-review/INDEX.md) |
+| Feature blueprint | Turn a feature idea into a spec and implementation plan with explicit failure cases. | [feature-blueprint/INDEX.md](feature-blueprint/INDEX.md) |
+| Owner decisions | Check the decision ledger for an applicable precedent before asking the owner. | [owner-decisions/INDEX.md](owner-decisions/INDEX.md) |
+| Skill selection | Select relevant skills for a task by checking project dependencies, coverage and risk. | [skill-picker/INDEX.md](skill-picker/INDEX.md) |
+| Issue register | Track open findings, verify their current status and define the evidence needed for closure. | [issue-register/INDEX.md](issue-register/INDEX.md) |
