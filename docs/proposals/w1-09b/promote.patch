@@ -1,0 +1,215 @@
+diff --git a/active/catalog-router/SKILL.md b/active/catalog-router/SKILL.md
+index ca5d585..73ce8cd 100644
+--- a/active/catalog-router/SKILL.md
++++ b/active/catalog-router/SKILL.md
+@@ -7,13 +7,13 @@ description: Find and read reusable guides in English or Russian.
+ 
+ <!-- catalog:begin -->
+ Find reusable skills before answering or assuming absence. Run catalog search "<intent>" then catalog show <id>. Read the full match.
+-writing текст humanizer RU
+-design дизайн slides PDF
+-research поиск forecasts
+-academic учёба БГУ books proofs
+-ops сессии разработка SDLC recall tools
+-media медиа animation audio
+-inbox заметки standards
++writing текст humanizer RU → avoid-ai-writing-russian
++design дизайн slides → visual-story
++research поиск forecasts → frontier-forecast
++academic книги study → bookkit-textbook
++ops история SDLC → session-recall
++media видео animation → manimgl-3b1b
++inbox правила notes → standards
+ <!-- catalog:end -->
+ 
+ ## Find a guide
+diff --git a/library/academic/INDEX.md b/library/academic/INDEX.md
+index 6c9a4f5..18fa9b9 100644
+--- a/library/academic/INDEX.md
++++ b/library/academic/INDEX.md
+@@ -1,6 +1,6 @@
+ # Academic
+ 
+-<!-- catalog-map {"cluster":"academic","hint_ru":"учёба БГУ","hint_en":"books proofs"} -->
++<!-- catalog-map {"cluster":"academic","hint_ru":"книги","hint_en":"study","example_id":"bookkit-textbook"} -->
+ 
+ Use this cluster for teaching tools, textbooks, study guides, and formal proofs.
+ 
+diff --git a/library/design/INDEX.md b/library/design/INDEX.md
+index 464870b..a0b21cd 100644
+--- a/library/design/INDEX.md
++++ b/library/design/INDEX.md
+@@ -1,6 +1,6 @@
+ # Design and Publishing Catalog (`library/design/INDEX.md`)
+ 
+-<!-- catalog-map {"cluster":"design","hint_ru":"дизайн","hint_en":"slides PDF"} -->
++<!-- catalog-map {"cluster":"design","hint_ru":"дизайн","hint_en":"slides","example_id":"visual-story"} -->
+ 
+ Open only the preset and palette needed for the current document, then verify output against `pdf-craft-checklist.md`.
+ 
+diff --git a/library/inbox/INDEX.md b/library/inbox/INDEX.md
+index 2738a15..18c8264 100644
+--- a/library/inbox/INDEX.md
++++ b/library/inbox/INDEX.md
+@@ -1,9 +1,10 @@
+ # Cluster Index: `inbox` (`library/inbox/INDEX.md`)
+ 
+-<!-- catalog-map {"cluster":"inbox","hint_ru":"заметки","hint_en":"standards"} -->
++<!-- catalog-map {"cluster":"inbox","hint_ru":"правила","hint_en":"notes","example_id":"standards"} -->
+ 
+ | Entry | Summary | File |
+ |---|---|---|
+ | Classic Cs Reductions And Standards Prompting | Classical CS/math reductions (Pandora stopping, Five-Minute Rule, Ski Rental, Knapsack, Bandit) and ISO/RFC standards prompting for AI agents (nobilix/336+187) | [classic-cs-reductions-and-standards-prompting.md](classic-cs-reductions-and-standards-prompting.md) |
+ | GPT-6.3 Astra Prompting Best Practices | Official OpenAI GPT-6.3 Astra prompting & cache-safe runtime playbook (trimmed prompts, medium default + positional configuration_update, post-compaction anti-fabrication guard, conflict-free instructions) | [gpt-6.3-astra-prompting-best-practices.md](gpt-6.3-astra-prompting-best-practices.md) |
+ | Go / Rust + React 19 Service Standard | Canonical decision matrix (`Go` for non-ML backends/daemons/CLI/ETL, `Rust` for Tauri/systems/DSP/PyO3, `Python` strictly via `ML_DSP_EXCEPTION`), `//go:embed` React 19 SPA template, and mechanical Spec Gate | [go-rust-react-service-standard.md](go-rust-react-service-standard.md) |
++| Engineering standards | Check a project decision against the relevant engineering standard and record any approved exception. | [standards/INDEX.md](standards/INDEX.md) |
+diff --git a/library/inbox/standards/INDEX.md b/library/inbox/standards/INDEX.md
+new file mode 100644
+index 0000000..01d2551
+--- /dev/null
++++ b/library/inbox/standards/INDEX.md
+@@ -0,0 +1,4 @@
++# Engineering standards
++
++- [Catalog guide](SKILL.md)
++- [Catalog metadata](catalog.json)
+diff --git a/library/inbox/standards/SKILL.md b/library/inbox/standards/SKILL.md
+new file mode 100644
+index 0000000..02e9822
+--- /dev/null
++++ b/library/inbox/standards/SKILL.md
+@@ -0,0 +1,14 @@
++---
++name: standards
++description: Check a project decision against the relevant engineering standard and record any approved exception.
++---
++
++# Check a project decision
++
++State the constraint and find the rule that covers it. Start with the applicable project instructions. Check the version and scope of the reference before treating a recommendation as a requirement.
++
++- For a new service, use the [technology decision matrix](../go-rust-react-service-standard.md) to classify the workload and identify any exception that needs documentation.
++- For a choice between acting now and waiting, check the assumptions in the [decision models](../classic-cs-reductions-and-standards-prompting.md) against the observed costs and available evidence.
++- For model-specific instructions, compare the [prompting guide](../gpt-6.3-astra-prompting-best-practices.md) with the model and interface actually in use.
++
++Cite the applicable section, explain the decision and name the check that would show whether it works. Flag unresolved conflicts. Opening a note grants no permission to run a command.
+diff --git a/library/inbox/standards/catalog.json b/library/inbox/standards/catalog.json
+new file mode 100644
+index 0000000..de346a5
+--- /dev/null
++++ b/library/inbox/standards/catalog.json
+@@ -0,0 +1,19 @@
++{
++  "schema": 2,
++  "id": "standards",
++  "tier": "library",
++  "cluster": "inbox",
++  "discovery": "search",
++  "version": "2026-12-17",
++  "entry": "SKILL.md",
++  "summary": "Check a project decision against the relevant engineering standard and record any approved exception.",
++  "aliases": [],
++  "tags": {
++    "en": ["engineering standards", "technical decisions", "exception review"],
++    "ru": ["стандарты разработки", "инженерные решения", "исключение из правил"]
++  },
++  "source": {"mode": "local", "license": "MIT", "notices": []},
++  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
++  "network": "deny",
++  "effects": "read"
++}
+diff --git a/library/media/INDEX.md b/library/media/INDEX.md
+index e7b3690..91c4810 100644
+--- a/library/media/INDEX.md
++++ b/library/media/INDEX.md
+@@ -1,6 +1,6 @@
+ # Media
+ 
+-<!-- catalog-map {"cluster":"media","hint_ru":"медиа","hint_en":"animation audio"} -->
++<!-- catalog-map {"cluster":"media","hint_ru":"видео","hint_en":"animation","example_id":"manimgl-3b1b"} -->
+ 
+ Use this cluster for animation, audio production, and video workflows.
+ 
+diff --git a/library/ops/INDEX.md b/library/ops/INDEX.md
+index cfec4cc..9a1ab62 100644
+--- a/library/ops/INDEX.md
++++ b/library/ops/INDEX.md
+@@ -1,6 +1,6 @@
+ # Operations
+ 
+-<!-- catalog-map {"cluster":"ops","hint_ru":"сессии разработка","hint_en":"SDLC recall tools"} -->
++<!-- catalog-map {"cluster":"ops","hint_ru":"история","hint_en":"SDLC","example_id":"session-recall"} -->
+ 
+ | Entry | Summary | File |
+ |---|---|---|
+diff --git a/library/research/INDEX.md b/library/research/INDEX.md
+index 61a411f..0a28604 100644
+--- a/library/research/INDEX.md
++++ b/library/research/INDEX.md
+@@ -1,6 +1,6 @@
+ # Cluster Index: `research` (`library/research/INDEX.md`)
+ 
+-<!-- catalog-map {"cluster":"research","hint_ru":"поиск","hint_en":"forecasts"} -->
++<!-- catalog-map {"cluster":"research","hint_ru":"поиск","hint_en":"forecasts","example_id":"frontier-forecast"} -->
+ 
+ | Entry | Summary | File |
+ |---|---|---|
+diff --git a/library/writing/INDEX.md b/library/writing/INDEX.md
+index 3cb4f54..eb74269 100644
+--- a/library/writing/INDEX.md
++++ b/library/writing/INDEX.md
+@@ -1,6 +1,6 @@
+ # Writing
+ 
+-<!-- catalog-map {"cluster":"writing","hint_ru":"текст","hint_en":"humanizer RU"} -->
++<!-- catalog-map {"cluster":"writing","hint_ru":"текст","hint_en":"humanizer RU","example_id":"avoid-ai-writing-russian"} -->
+ 
+ Use this cluster for editing prose, choosing a style guide, and checking revisions.
+ 
+diff --git a/scripts/lint.py b/scripts/lint.py
+index b489595..64eafb8 100755
+--- a/scripts/lint.py
++++ b/scripts/lint.py
+@@ -50,8 +50,6 @@ FORBIDDEN_SUFFIXES = {".pem", ".key"}
+ # Match internal/schema and internal/lint/startup.go without a Go installation.
+ CLUSTERS = ("writing", "design", "research", "academic", "ops", "media", "inbox")
+ ACTIVE_CLUSTERS = {"catalog-router": "ops", "design-router": "design", "sdlc-router": "ops"}
+-# Remove this exception at W1-09b-promote. A present manifest is always checked.
+-LEGACY_DESIGN = {"engineering-sketchnote", "frontend-design-craft", "ml-cv-architect", "visual-skills"}
+ MAP_BEGIN = "<!-- catalog:begin -->"
+ MAP_END = "<!-- catalog:end -->"
+ MAP_INTRO = (
+@@ -411,12 +409,8 @@ def check_skill(folder: Path, body: str) -> str:
+     return name
+ 
+ 
+-def read_manifest(folder: Path, name: str) -> dict | None:
++def read_manifest(folder: Path, name: str) -> dict:
+     path = folder / "catalog.json"
+-    legacy = folder.parent == ROOT / "library/design" and folder.name in LEGACY_DESIGN
+-    if legacy and not path.exists() and not path.is_symlink():
+-        reject_vendor(folder)
+-        return None
+     regular_file(path)
+     manifest = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+     check_manifest(folder, manifest)
+@@ -446,15 +440,10 @@ def check_packages(folders: set[Path], markdown: dict[Path, str], errors: list[s
+         except (OSError, ValueError, RecursionError) as exc:
+             errors.append(f"{path.relative_to(ROOT)}: {exc}")
+             continue
+-        if manifest is None:
+-            # Reserve legacy IDs and aliases (notably visual-skills / image).
+-            values = sorted({folder.name, name})
+-        else:
+-            values = [manifest["id"], *manifest["aliases"]]
+-            needs_audit |= manifest["source"]["mode"] != "local"
+-            if manifest["discovery"] == "search":
+-                examples[manifest["id"]] = manifest["cluster"]
+-        for value in values:
++        needs_audit |= manifest["source"]["mode"] != "local"
++        if manifest["discovery"] == "search":
++            examples[manifest["id"]] = manifest["cluster"]
++        for value in [manifest["id"], *manifest["aliases"]]:
+             key = normalize(value)
+             if key in names:
+                 errors.append(f"{folder.relative_to(ROOT)}: duplicate ID or alias (also in {names[key]})")
