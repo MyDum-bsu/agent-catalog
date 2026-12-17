@@ -1,0 +1,29 @@
+{
+  "schema": 2,
+  "id": "pohuy",
+  "tier": "library",
+  "cluster": "writing",
+  "discovery": "explicit",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Use a requested colloquial Russian register with profanity in a specific private reply.",
+  "aliases": [],
+  "tags": {
+    "en": ["Russian register", "colloquial language", "profanity"],
+    "ru": ["разговорный стиль", "русский мат", "лексика"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/smixs/pohuy",
+    "commit": "56a6277d44c91a8a102607f60fbc08aa0eaa99f2",
+    "tree": "bdc5a8600fa7312031e656f4c21f891da2fda317",
+    "entry": "skills/pohuy/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": ["LICENSE", "skills/pohuy/SKILL.md", "skills/pohuy/references/huenitiv.md", "skills/pohuy/references/ontologia.md", "skills/pohuy/references/sceny.md", "skills/pohuy/references/slovar.md"],
+    "sha256": "25ca15decfce25d204520527e9cca615238d24bd1ee9dff3a9effc5c8669eed5"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

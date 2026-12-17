@@ -7,3 +7,5 @@ Use this cluster for editing prose, choosing a style guide, and checking revisio
 | Entry | Summary | File |
 |---|---|---|
 | Russian prose editor | Edit Russian prose and check revisions for changes to protected text. | [avoid-ai-writing-russian/INDEX.md](avoid-ai-writing-russian/INDEX.md) |
+| `pohuy` · explicit only | Use a requested colloquial Russian register with profanity in a specific private reply. | [pohuy/INDEX.md](pohuy/INDEX.md) |
+| `antiplagiat` · explicit only | Review citations, quotations and attribution in a Russian academic draft against a supplied similarity report. | [antiplagiat/INDEX.md](antiplagiat/INDEX.md) |

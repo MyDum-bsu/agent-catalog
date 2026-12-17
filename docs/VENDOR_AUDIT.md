@@ -270,3 +270,22 @@ Each entry is readable offline. The catalog neither launches researchers nor run
 - Vendor SHA-256 `feaf8be983a4a8d2cf6261289aab25e223dc5470eb724f32ef6eb8bf9d12430b`.
 - The laptop OpenCode entry and all eight references match the v0.9.1 source blobs before selection. Laptop tree `1ba5270eafc28d13f5ac601297609f1e3f8e8d9c`. The original [version marker](../library/research/graphify/.graphify_version) is local installation metadata. The extension retains ownership of its installation.
 - **Security review.** Retained overview and evidence rules (entry L6-8, L45-47, L468-470, L663-669) and selected passages from all eight references. The merge snippet has a code fence and update comments are prose. Adjusted headings and transitions to remove dependencies on omitted sections. The hooks and watcher notes describe existing behavior only. No installers, credentials, remote writes, automatic delegation, persistent configuration changes or runtime bindings are included.
+
+## Explicit writing requests
+
+Both records require an exact ID. Neither defines a broader alias. Their tags and bodies are excluded from implicit retrieval. They have no commands, host bindings, network access or write effects. A request for a style change grants no permission to install a plugin, extension, hook or output style.
+
+### pohuy
+
+- [Catalog package](../library/writing/pohuy/INDEX.md) · vendor · [smixs/pohuy](https://github.com/smixs/pohuy) · [MIT and credits](../library/writing/pohuy/vendor/LICENSE).
+- Commit `56a6277d44c91a8a102607f60fbc08aa0eaa99f2`, tree `bdc5a8600fa7312031e656f4c21f891da2fda317`, entry `skills/pohuy/SKILL.md`.
+- Vendor SHA-256 `25ca15decfce25d204520527e9cca615238d24bd1ee9dff3a9effc5c8669eed5`.
+- Laptop tree `0bb32a12a981d45384c8a7de4a2481920145eb9d`, staged entry SHA-256 `b971b320894ec163a10a9009f224a506cc2b57c279b338c5e8aa1c36ad1419e2`. Comparing against the pin confirmed only the description differed. The vendor entry preserves the local header and language rules (staged L1-4, L37-58). The four references match the upstream blobs, including the dictionary credit.
+- **Security review.** Omitted implicit activation, persistence rules, the network update check and installation suggestions. No plugin configuration, extension, hooks or output styles ship. Only the English wrapper is a catalog entry.
+
+### antiplagiat
+
+- [Catalog package](../library/writing/antiplagiat/INDEX.md) · external · version 2.2.0 · [ormeilu/avoid-ai-writing-russian](https://github.com/ormeilu/avoid-ai-writing-russian).
+- Commit `7f35809d54865fa3227d1109a63c2e5dd2580e7a`, tree `769f6a7bf59ba8d673d4af8cfbb59f2a7cac0284`, entry `skills/antiplagiat/SKILL.md`.
+- The laptop entry SHA-256 `ee2e1bf68e0a77a19ec76e520e1d83867ccac7ddac4a932da8399446fff01c21` matches the Git blob in the [Russian editor's pinned tree](#avoid-ai-writing-russian). The external [MIT license](https://github.com/ormeilu/avoid-ai-writing-russian/blob/7f35809d54865fa3227d1109a63c2e5dd2580e7a/LICENSE) and [adaptation notice](https://github.com/ormeilu/avoid-ai-writing-russian/blob/7f35809d54865fa3227d1109a63c2e5dd2580e7a/NOTICE.md) stay with that source.
+- **Security review.** Only a local attribution and quotation guide is distributed. No manuscript, report, upstream tool grants, scanner, calibration command or sibling runtime is included. Reading this record cannot activate a plugin or modify a document.

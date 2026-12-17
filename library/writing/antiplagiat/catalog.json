@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "id": "antiplagiat",
+  "tier": "library",
+  "cluster": "writing",
+  "discovery": "explicit",
+  "version": "2.2.0",
+  "entry": "SKILL.md",
+  "summary": "Review citations, quotations and attribution in a Russian academic draft against a supplied similarity report.",
+  "aliases": [],
+  "tags": {
+    "en": ["similarity report", "source attribution", "citation review"],
+    "ru": ["проверка заимствований", "оформление цитат", "отчёт о совпадениях"]
+  },
+  "source": {
+    "mode": "external",
+    "repo": "https://github.com/ormeilu/avoid-ai-writing-russian",
+    "commit": "7f35809d54865fa3227d1109a63c2e5dd2580e7a",
+    "tree": "769f6a7bf59ba8d673d4af8cfbb59f2a7cac0284",
+    "entry": "skills/antiplagiat/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE", "NOTICE.md"]
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}
