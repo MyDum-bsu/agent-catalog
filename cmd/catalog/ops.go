@@ -4,7 +4,6 @@ import (
 	"errors"
 	"flag"
 	"fmt"
-	"os"
 	"path/filepath"
 	"strings"
 	"time"
@@ -459,6 +458,3 @@ func (c *cli) doctorCmd(o doctorFlags) int {
 	}
 	return 0
 }
-
-// Ensure os is referenced cleanly if needed.
-var _ = os.ErrNotExist

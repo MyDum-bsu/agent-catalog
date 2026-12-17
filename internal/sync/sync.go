@@ -137,7 +137,8 @@ type ApplyOptions struct {
 	ApproveQuarantine string                            // must equal PlanID when quarantine ops are present
 	ForbidQuarantine  bool                              // true during --auto-update (0 conflicts & 0 quarantines)
 	ClearRollbackPin  bool                              // true for manual apply or newer seq auto-update
-	AfterOp           func(idx int, op JournalOp) error // crash-injection test hook
+	BeforePostOpSave  func(idx int, op JournalOp) error // fault-injection hook strictly between executeOp and post-op SaveJournal
+	AfterOp           func(idx int, op JournalOp) error // crash-injection test hook after post-op SaveJournal
 }
 
 // ApplyResult summarizes a completed sync apply transaction.
@@ -1280,6 +1281,18 @@ func applyLocked(paths runtime.Paths, opts ApplyOptions) (ApplyResult, error) {
 			}
 		}
 
+		var recPath string
+		switch op.Action {
+		case ActionRelink, ActionAdopt:
+			recPath = filepath.Join(recoveryDir, fmt.Sprintf("displaced-%04d-%s", len(j.Ops), base))
+		case ActionQuarantine:
+			clientSub := op.Client
+			if clientSub == "" {
+				clientSub = "shared"
+			}
+			recPath = filepath.Join(recoveryDir, "quarantine", clientSub, base)
+		}
+
 		jop := JournalOp{
 			Index:          len(j.Ops),
 			Action:         op.Action,
@@ -1290,6 +1303,7 @@ func applyLocked(paths runtime.Paths, opts ApplyOptions) (ApplyResult, error) {
 			BaseName:       base,
 			IntendedTarget: op.IntendedSource,
 			IntendedSHA:    op.IntendedSHA,
+			RecoveryPath:   recPath,
 			Preimage: Preimage{
 				Exists:     op.Current.Exists,
 				IsSymlink:  op.Current.IsSymlink,
@@ -1329,12 +1343,26 @@ func applyLocked(paths runtime.Paths, opts ApplyOptions) (ApplyResult, error) {
 
 	for _, step := range steps {
 		jop := &j.Ops[step.jIdx]
+		// WAL intent: persist InFlight=true BEFORE mutating disk so a crash between
+		// executeOp and post-op SaveJournal is deterministically reconciled on rollback.
+		jop.InFlight = true
+		if err := SaveJournal(paths.StateDir, j); err != nil {
+			_, rbErr := rollbackLocked(paths, txID, true)
+			return ApplyResult{}, wrapSyncErr(runtime.ErrConflict, fmt.Sprintf("persist WAL intent step %d: %v (rollback: %v)", step.jIdx, err, rbErr), nil)
+		}
 		if err := executeOp(paths.Home, recFile, recoveryDir, txID, step.planOp, jop); err != nil {
-			// Automatically roll back completed prefix on apply error!
+			// Automatically roll back completed prefix (including any partial in-flight step) on apply error!
 			_, rbErr := rollbackLocked(paths, txID, true)
 			return ApplyResult{}, wrapSyncErr(runtime.ErrConflict, fmt.Sprintf("apply failed at %s: %v (rollback: %v)", jop.Destination, err, rbErr), nil)
 		}
-		// Persist post-apply identity to journal immediately after each step.
+		// Fault-injection hook strictly between executeOp and post-op SaveJournal.
+		if opts.BeforePostOpSave != nil {
+			if hookErr := opts.BeforePostOpSave(step.jIdx, *jop); hookErr != nil {
+				return ApplyResult{}, wrapSyncErr(runtime.ErrConflict, fmt.Sprintf("interrupted before post-op journal flush at op %d (tx %s left pending): %v", step.jIdx, txID, hookErr), nil)
+			}
+		}
+		// Persist post-apply identity and clear InFlight immediately after each step.
+		jop.InFlight = false
 		if err := SaveJournal(paths.StateDir, j); err != nil {
 			_, rbErr := rollbackLocked(paths, txID, true)
 			return ApplyResult{}, wrapSyncErr(runtime.ErrConflict, fmt.Sprintf("persist journal step %d: %v (rollback: %v)", step.jIdx, err, rbErr), nil)
@@ -1594,21 +1622,31 @@ func rollbackLocked(paths runtime.Paths, txID string, fromFailedApply bool) (Rol
 	restored := 0
 	for i := len(j.Ops) - 1; i >= 0; i-- {
 		op := &j.Ops[i]
-		// Clean up any leftover temp sibling from a crash mid-step.
-		if pDir, _, pErr := openSafeDir(paths.Home, op.ParentDir); pErr == nil {
-			tmpName := fmt.Sprintf(".catalog-sync-%s-%d", txID, op.Index)
-			_ = unix.Unlinkat(int(pDir.Fd()), tmpName, 0)
-			pDir.Close()
-		}
-		if !op.Applied {
+		if op.Applied {
+			cleanupStrayTemp(paths.Home, txID, op)
+			if err := undoOp(paths.Home, trashDir, txID, op); err != nil {
+				return RollbackResult{}, wrapSyncErr(runtime.ErrConflict, fmt.Sprintf("rollback conflict at %s (preserving both versions): %v", op.Destination, err), nil)
+			}
+			op.Applied = false
+			op.InFlight = false
+			restored++
+			_ = SaveJournal(paths.StateDir, j)
 			continue
 		}
-		if err := undoOp(paths.Home, trashDir, txID, op); err != nil {
-			return RollbackResult{}, wrapSyncErr(runtime.ErrConflict, fmt.Sprintf("rollback conflict at %s (preserving both versions): %v", op.Destination, err), nil)
+		if op.InFlight || opHasMutationEvidence(paths.Home, txID, op) {
+			undone, err := reconcileInFlightOp(paths.Home, trashDir, txID, op)
+			if err != nil {
+				return RollbackResult{}, wrapSyncErr(runtime.ErrConflict, fmt.Sprintf("crash-recovery conflict at %s (preserving both versions): %v", op.Destination, err), nil)
+			}
+			op.Applied = false
+			op.InFlight = false
+			if undone {
+				restored++
+			}
+			_ = SaveJournal(paths.StateDir, j)
+			continue
 		}
-		op.Applied = false
-		restored++
-		_ = SaveJournal(paths.StateDir, j)
+		cleanupStrayTemp(paths.Home, txID, op)
 	}
 
 	// Restore previous ledger, desired_revision, and set rollback_pin_seq when rolling back a committed release.
@@ -1736,6 +1774,193 @@ func undoOp(home string, trashDir *os.File, txID string, op *JournalOp) error {
 	}
 }
 
+func matchesPreimage(st EntryStat, pre Preimage, isRuleBlock bool) bool {
+	if !st.Exists || st.Dev != pre.Dev || st.Ino != pre.Ino {
+		return false
+	}
+	if isRuleBlock {
+		return st.IsRegular && st.ContentSHA == pre.ContentSHA
+	}
+	return st.IsSymlink && st.RawTarget == pre.RawTarget
+}
+
+func matchesIntended(st EntryStat, op *JournalOp) bool {
+	if !st.Exists {
+		return false
+	}
+	if op.Kind == "rule_block" {
+		return st.IsRegular && st.ContentSHA == op.IntendedSHA
+	}
+	return st.IsSymlink && st.RawTarget == op.IntendedTarget
+}
+
+// cleanupStrayTemp removes a leftover .catalog-sync-<tx>-<idx> temp sibling ONLY when
+// it does NOT hold the displaced preimage.
+func cleanupStrayTemp(home, txID string, op *JournalOp) {
+	pDir, _, err := openSafeDir(home, op.ParentDir)
+	if err != nil {
+		return
+	}
+	defer pDir.Close()
+	tmpName := fmt.Sprintf(".catalog-sync-%s-%d", txID, op.Index)
+	tmpSt, err := inspectEntry(pDir, op.ParentDir, tmpName, op.Kind == "rule_block")
+	if err != nil || !tmpSt.Exists {
+		return
+	}
+	if op.Preimage.Exists && matchesPreimage(tmpSt, op.Preimage, op.Kind == "rule_block") {
+		// Never delete a temp slot holding a displaced preimage!
+		return
+	}
+	_ = unix.Unlinkat(int(pDir.Fd()), tmpName, 0)
+}
+
+// opHasMutationEvidence detects whether a nominally unapplied op left recovery/destination
+// evidence of a completed or partial mutation.
+func opHasMutationEvidence(home, txID string, op *JournalOp) bool {
+	if op.RecoveryPath != "" {
+		if _, err := os.Lstat(op.RecoveryPath); err == nil {
+			return true
+		}
+	}
+	pDir, _, err := openSafeDir(home, op.ParentDir)
+	if err != nil {
+		return false
+	}
+	defer pDir.Close()
+	tmpName := fmt.Sprintf(".catalog-sync-%s-%d", txID, op.Index)
+	if tmpSt, err := inspectEntry(pDir, op.ParentDir, tmpName, op.Kind == "rule_block"); err == nil && tmpSt.Exists {
+		if op.Preimage.Exists && matchesPreimage(tmpSt, op.Preimage, op.Kind == "rule_block") {
+			return true
+		}
+	}
+	cur, err := inspectEntry(pDir, op.ParentDir, op.BaseName, op.Kind == "rule_block")
+	if err != nil {
+		return false
+	}
+	switch op.Action {
+	case ActionCreate:
+		return cur.Exists && matchesIntended(cur, op)
+	case ActionRelink, ActionAdopt:
+		return cur.Exists && !matchesPreimage(cur, op.Preimage, op.Kind == "rule_block") && matchesIntended(cur, op)
+	case ActionQuarantine:
+		return !cur.Exists
+	}
+	return false
+}
+
+// reconcileInFlightOp reconciles an operation that crashed before post-op SaveJournal
+// (either before mutation, between RENAME_EXCHANGE and recovery move, or after executeOp)
+// cleanly back to its exact preimage.
+func reconcileInFlightOp(home string, trashDir *os.File, txID string, op *JournalOp) (bool, error) {
+	isRule := op.Kind == "rule_block"
+	parent, _, err := openSafeDir(home, op.ParentDir)
+	if err != nil {
+		if op.Action == ActionCreate && (errors.Is(err, os.ErrNotExist) || errors.Is(err, syscall.ENOENT)) {
+			return false, nil
+		}
+		return false, err
+	}
+	defer parent.Close()
+
+	cur, err := inspectEntry(parent, op.ParentDir, op.BaseName, isRule)
+	if err != nil {
+		return false, err
+	}
+	tmpName := fmt.Sprintf(".catalog-sync-%s-%d", txID, op.Index)
+	tmpSt, _ := inspectEntry(parent, op.ParentDir, tmpName, isRule)
+
+	switch op.Action {
+	case ActionCreate:
+		if tmpSt.Exists {
+			_ = unix.Unlinkat(int(parent.Fd()), tmpName, 0)
+		}
+		if !cur.Exists {
+			return false, nil
+		}
+		if !matchesIntended(cur, op) {
+			return false, errors.New("destination holds unrecognized third-party entry during create recovery")
+		}
+		trashName := fmt.Sprintf("undone-%04d-%s", op.Index, op.BaseName)
+		if err := atomicMoveNoReplace(parent, op.BaseName, trashDir, trashName); err != nil {
+			return false, err
+		}
+		return true, nil
+
+	case ActionRelink, ActionAdopt:
+		// Subcase 1: crash happened before RENAME_EXCHANGE (destination still equals exact preimage).
+		if matchesPreimage(cur, op.Preimage, isRule) {
+			if tmpSt.Exists && !matchesPreimage(tmpSt, op.Preimage, isRule) {
+				_ = unix.Unlinkat(int(parent.Fd()), tmpName, 0)
+			}
+			return false, nil
+		}
+		// Subcase 2: crash happened strictly between RENAME_EXCHANGE and move to RecoveryPath
+		// (preimage sits at tmpName, our intended entry sits at op.BaseName).
+		if tmpSt.Exists && matchesPreimage(tmpSt, op.Preimage, isRule) {
+			if !matchesIntended(cur, op) {
+				return false, errors.New("destination modified by third party after exchange; preserving both copies")
+			}
+			pfd := int(parent.Fd())
+			if err := unix.Renameat2(pfd, tmpName, pfd, op.BaseName, unix.RENAME_EXCHANGE); err != nil {
+				return false, err
+			}
+			trashName := fmt.Sprintf("undone-%04d-%s", op.Index, op.BaseName)
+			if err := atomicMoveNoReplace(parent, tmpName, trashDir, trashName); err != nil {
+				return false, err
+			}
+			return true, parent.Sync()
+		}
+		// Subcase 3: crash happened strictly between executeOp (displaced moved to RecoveryPath) and post-op SaveJournal.
+		if op.RecoveryPath != "" {
+			if recParent, _, rerr := openSafeDir(home, filepath.Dir(op.RecoveryPath)); rerr == nil {
+				recSt, ierr := inspectEntry(recParent, filepath.Dir(op.RecoveryPath), filepath.Base(op.RecoveryPath), isRule)
+				recParent.Close()
+				if ierr == nil && matchesPreimage(recSt, op.Preimage, isRule) {
+					if !matchesIntended(cur, op) {
+						return false, errors.New("destination modified by third party after exchange; preserving both copies")
+					}
+					if tmpSt.Exists && !matchesPreimage(tmpSt, op.Preimage, isRule) {
+						_ = unix.Unlinkat(int(parent.Fd()), tmpName, 0)
+					}
+					op.PostDev = cur.Dev
+					op.PostIno = cur.Ino
+					op.PostMode = cur.Mode
+					op.PostRawTarget = cur.RawTarget
+					op.PostContentSHA = cur.ContentSHA
+					if err := undoOp(home, trashDir, txID, op); err != nil {
+						return false, err
+					}
+					return true, nil
+				}
+			}
+		}
+		return false, errors.New("in-flight relink/adopt state does not match preimage or recovery; preserving both copies")
+
+	case ActionQuarantine:
+		// Subcase 1: crash happened before quarantine Renameat2.
+		if matchesPreimage(cur, op.Preimage, false) {
+			return false, nil
+		}
+		// Subcase 2: crash happened strictly between quarantine Renameat2 and post-op SaveJournal.
+		if !cur.Exists && op.RecoveryPath != "" {
+			if recParent, _, rerr := openSafeDir(home, filepath.Dir(op.RecoveryPath)); rerr == nil {
+				qSt, ierr := inspectEntry(recParent, filepath.Dir(op.RecoveryPath), filepath.Base(op.RecoveryPath), false)
+				recParent.Close()
+				if ierr == nil && matchesPreimage(qSt, op.Preimage, false) {
+					if err := undoOp(home, trashDir, txID, op); err != nil {
+						return false, err
+					}
+					return true, nil
+				}
+			}
+		}
+		return false, errors.New("in-flight quarantine state does not match preimage or recovery; preserving both copies")
+
+	default:
+		return false, fmt.Errorf("cannot reconcile unknown action %q", op.Action)
+	}
+}
+
 // Verify checks live symlink/rule/CLI/ledger state without mutating disk.
 func Verify(opts VerifyOptions) (VerifyResult, error) {
 	paths, err := runtime.ResolvePaths()
@@ -1826,8 +2051,11 @@ func AutoUpdate(opts AutoUpdateOptions) (AutoUpdateResult, error) {
 		return AutoUpdateResult{}, wrapSyncErr(runtime.ErrUsage, "profile requires release_descriptor_path for --auto-update", nil)
 	}
 	pubPath := profile.TrustedPubkeyPath
-	if pubPath == "" {
-		pubPath = filepath.Join(profile.CatalogPath, "keys", "release-pub.ed25519")
+	if err := runtime.ValidateTrustedPubkeyOutsideCatalog(profile.CatalogPath, pubPath); err != nil {
+		return AutoUpdateResult{}, wrapSyncErr(runtime.ErrIntegrity, fmt.Sprintf("untrusted release public key configuration: %v", err), nil)
+	}
+	if err := runtime.ValidateTrustedPubkeyOutsideCatalog(paths.Releases, pubPath); err != nil {
+		return AutoUpdateResult{}, wrapSyncErr(runtime.ErrIntegrity, fmt.Sprintf("release public key must reside outside staged releases: %v", err), nil)
 	}
 
 	// 1. Verify Ed25519 signature on out-of-tree release descriptor.

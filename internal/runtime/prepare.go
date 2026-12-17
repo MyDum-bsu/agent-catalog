@@ -93,6 +93,9 @@ func Prepare(rec schema.Record, opts PrepareOptions) (PrepareResult, error) {
 	if rec.Runtime.Kind == "" || rec.Runtime.Kind == "none" {
 		return PrepareResult{ID: rec.ID, Status: "instructions-only"}, nil
 	}
+	if !ValidHostRole(role) {
+		return PrepareResult{}, fail(ErrUsage, "unknown-host-role", "prepare requires a valid host role (hub, worker, laptop) via --profile or CATALOG_HOST", nil)
+	}
 	if rec.Runtime.Kind == "tool" {
 		return prepareTool(rec, opts, paths, role, profile, hasProfile)
 	}
@@ -123,7 +126,7 @@ func Prepare(rec schema.Record, opts PrepareOptions) (PrepareResult, error) {
 		return PrepareResult{}, err
 	}
 	srcDigest := srcTree.Digest()
-	envDir := computeEnvDir(paths.Envs, rec, srcDigest, tc)
+	envDir := computeEnvDir(paths.Envs, role, rec, srcDigest, tc)
 
 	// Exclusive lock per environment directory.
 	lockDir := filepath.Dir(envDir)
@@ -662,13 +665,13 @@ func checkPythonRequires(actualVer string, requires []string) error {
 	return nil
 }
 
-func computeEnvDir(envRoot string, rec schema.Record, srcDigest string, tc resolvedToolchain) string {
+func computeEnvDir(envRoot, hostRole string, rec schema.Record, srcDigest string, tc resolvedToolchain) string {
 	lockHash := rec.Runtime.SHA256
 	if lockHash == "" {
 		lockHash = srcDigest
 	}
 	idSum := sha256.Sum256([]byte(strings.Join([]string{
-		srcDigest, runtime.GOOS, runtime.GOARCH, rec.Runtime.Kind, tc.version, tc.toolSHA, tc.interpreterSHA,
+		hostRole, srcDigest, runtime.GOOS, runtime.GOARCH, rec.Runtime.Kind, tc.version, tc.toolSHA, tc.interpreterSHA,
 	}, "\x00")))
 	platRuntime := fmt.Sprintf("%s-%s-%s-%s", runtime.GOOS, runtime.GOARCH, rec.Runtime.Kind, hex.EncodeToString(idSum[:8]))
 	return filepath.Join(envRoot, rec.ID, lockHash, platRuntime)
@@ -1002,6 +1005,13 @@ func FindReadiness(rec schema.Record, catalogRoot, hostRole, hostsPath string) (
 		}, "ready"
 	}
 
+	currentRole := strings.TrimSpace(hostRole)
+	if currentRole == "" {
+		currentRole = HostRole()
+	}
+	if currentRole == "" {
+		return nil, "needs-prepare"
+	}
 	paths, err := ResolvePaths()
 	if err != nil {
 		return nil, "needs-prepare"
@@ -1010,14 +1020,14 @@ func FindReadiness(rec schema.Record, catalogRoot, hostRole, hostsPath string) (
 	if rec.Runtime.SHA256 != "" {
 		pkgEnvBase = filepath.Join(pkgEnvBase, rec.Runtime.SHA256)
 	}
-	recFound := scanReadinessDir(pkgEnvBase, rec)
+	recFound := scanReadinessDir(pkgEnvBase, rec, currentRole)
 	if recFound == nil {
 		return nil, "needs-prepare"
 	}
 	return recFound, "ready"
 }
 
-func scanReadinessDir(base string, rec schema.Record) *ReadinessRecord {
+func scanReadinessDir(base string, rec schema.Record, currentRole string) *ReadinessRecord {
 	var best *ReadinessRecord
 	_ = filepath.WalkDir(base, func(p string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() || d.Name() != "readiness.json" {
@@ -1031,7 +1041,7 @@ func scanReadinessDir(base string, rec schema.Record) *ReadinessRecord {
 		if err := schema.Decode(data, &rr); err != nil {
 			return nil
 		}
-		if err := validateReadinessRecord(&rr, rec); err != nil {
+		if err := validateReadinessRecord(&rr, rec, currentRole); err != nil {
 			return nil
 		}
 		if best == nil || rr.PreparedAt > best.PreparedAt {
@@ -1043,9 +1053,12 @@ func scanReadinessDir(base string, rec schema.Record) *ReadinessRecord {
 	return best
 }
 
-func validateReadinessRecord(rr *ReadinessRecord, rec schema.Record) error {
+func validateReadinessRecord(rr *ReadinessRecord, rec schema.Record, currentRole string) error {
 	if rr.Schema != schema.Version || rr.ID != rec.ID || rr.RuntimeKind != rec.Runtime.Kind {
 		return errors.New("readiness metadata mismatch")
+	}
+	if rr.HostRole == "" || currentRole == "" || rr.HostRole != currentRole {
+		return errors.New("readiness host role mismatch; reprepare on this host")
 	}
 	if rr.Platform != runtime.GOOS || rr.Arch != runtime.GOARCH {
 		return errors.New("platform mismatch")

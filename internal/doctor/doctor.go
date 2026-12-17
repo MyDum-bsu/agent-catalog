@@ -190,13 +190,12 @@ func Check(tree schema.Tree, opts Options) (Report, error) {
 	}
 	if hasCurrentProf && currentProf.ReleaseDescriptorPath != "" {
 		pubPath := currentProf.TrustedPubkeyPath
-		if pubPath == "" {
-			pubPath = filepath.Join(currentProf.CatalogPath, "keys", "release-pub.ed25519")
-		}
-		if desc, derr := catsync.LoadAndVerifyDescriptor(currentProf.ReleaseDescriptorPath, pubPath); derr == nil {
-			desiredRev = desc.Commit
-			if releaseSeq == 0 {
-				releaseSeq = desc.ReleaseSeq
+		if err := runtime.ValidateTrustedPubkeyOutsideCatalog(currentProf.CatalogPath, pubPath); err == nil {
+			if desc, derr := catsync.LoadAndVerifyDescriptor(currentProf.ReleaseDescriptorPath, pubPath); derr == nil {
+				desiredRev = desc.Commit
+				if releaseSeq == 0 {
+					releaseSeq = desc.ReleaseSeq
+				}
 			}
 		}
 	}

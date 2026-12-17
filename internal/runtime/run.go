@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/MyDum-bsu/agent-catalog/internal/schema"
-	"golang.org/x/sys/unix"
 )
 
 const (
@@ -23,10 +22,16 @@ const (
 )
 
 // SandboxProvider optionally overrides network-denied sandbox detection for hermetic tests.
-// In production this is always nil (fail-closed bwrap / unshare detection).
+// In production this is always nil (fail-closed bwrap enforcement).
 type SandboxProvider interface {
 	WrapNetworkDeny(spec SandboxSpec) (string, []string, error)
 }
+
+// Injectable seams for host-independent bwrap availability testing.
+var (
+	lookupBwrapFn = func() (string, error) { return exec.LookPath("bwrap") }
+	probeBwrapFn  = probeBwrap
+)
 
 // SandboxSpec describes the mounts and command to run inside a network-denied sandbox.
 type SandboxSpec struct {
@@ -48,7 +53,7 @@ type RunOptions struct {
 	Args            []string
 	Timeout         time.Duration
 	BwrapBin        string          // optional override for bwrap binary path (testing)
-	Sandbox         SandboxProvider // nil in production; fail-closed real bwrap/unshare
+	Sandbox         SandboxProvider // nil in production; fail-closed real bwrap
 }
 
 // RunResult captures bounded execution output and child exit status.
@@ -143,8 +148,8 @@ func Run(rec schema.Record, opts RunOptions) (RunResult, error) {
 		if err := VerifyBinding(b); err != nil {
 			return RunResult{}, err
 		}
-		if rec.Network == "explicit" && len(b.AllowedEndpoints) == 0 {
-			return RunResult{}, fail(ErrPolicy, "blocked", fmt.Sprintf("network=explicit operation %s:%s requires scoped allowed_endpoints in binding", rec.ID, opts.Operation), nil)
+		if rec.Network == "explicit" {
+			return RunResult{}, fail(ErrPolicy, "blocked", fmt.Sprintf("network=explicit operation %s:%s blocked: endpoint-scoped network mediation is not yet active", rec.ID, opts.Operation), nil)
 		}
 		skillDir := filepath.Join(opts.CatalogRoot, filepath.Dir(rec.Path))
 		roots = PackageRoots{SkillDir: skillDir, PackageRoot: skillDir, EntryDir: skillDir}
@@ -252,29 +257,33 @@ func Run(rec schema.Record, opts RunOptions) (RunResult, error) {
 		}
 	}
 
-	// 8. Enforce network-denied sandbox by default (network == "deny").
-	finalBin := execBin
-	finalArgs := execArgs
-	sandboxed := false
-	if rec.Network == "deny" {
-		roPaths := dedupPaths(append([]string{roots.SkillDir, roots.PackageRoot, roots.EntryDir, envDir}, append(extraRO, validated.ReadOnlyIn...)...))
-		spec := SandboxSpec{
-			Exe:           execBin,
-			Args:          execArgs,
-			ScratchDir:    scratchDir,
-			ReadOnlyPaths: roPaths,
-			WritablePaths: dedupPaths(validated.WritableOut),
-		}
-		if opts.Sandbox != nil {
-			finalBin, finalArgs, err = opts.Sandbox.WrapNetworkDeny(spec)
-		} else {
-			finalBin, finalArgs, err = wrapLinuxNetworkDeny(opts.BwrapBin, spec)
-		}
-		if err != nil {
-			return RunResult{}, fail(ErrUnavailable, "blocked", "network-denied sandbox unavailable", err)
-		}
-		sandboxed = true
+	// 8. Enforce network-denied mount/network sandbox fail-closed for ALL operations.
+	// Explicit network grants require endpoint-scoped proxy mediation, which is not yet
+	// active; fail closed with "blocked" so no operation can contact unapproved endpoints.
+	if rec.Network != "deny" {
+		return RunResult{}, fail(ErrPolicy, "blocked", fmt.Sprintf("network=%q operation %s:%s blocked: endpoint-scoped network mediation is not yet active", rec.Network, rec.ID, opts.Operation), nil)
 	}
+	roPaths := dedupPaths(append([]string{roots.SkillDir, roots.PackageRoot, roots.EntryDir, envDir}, append(extraRO, validated.ReadOnlyIn...)...))
+	spec := SandboxSpec{
+		Exe:           execBin,
+		Args:          execArgs,
+		ScratchDir:    scratchDir,
+		ReadOnlyPaths: roPaths,
+		WritablePaths: dedupPaths(validated.WritableOut),
+	}
+	var (
+		finalBin  string
+		finalArgs []string
+	)
+	if opts.Sandbox != nil {
+		finalBin, finalArgs, err = opts.Sandbox.WrapNetworkDeny(spec)
+	} else {
+		finalBin, finalArgs, err = wrapLinuxNetworkDeny(opts.BwrapBin, spec)
+	}
+	if err != nil {
+		return RunResult{}, fail(ErrUnavailable, "blocked", "network-denied sandbox unavailable (bwrap required)", err)
+	}
+	sandboxed := true
 
 	// 9. Determine bounded timeout and output cap.
 	timeout := opts.Timeout
@@ -359,46 +368,33 @@ func wrapLinuxNetworkDeny(bwrapOverride string, spec SandboxSpec) (string, []str
 	bwrapBin := bwrapOverride
 	if bwrapBin == "" {
 		var err error
-		bwrapBin, err = exec.LookPath("bwrap")
+		bwrapBin, err = lookupBwrapFn()
 		if err != nil {
-			bwrapBin = ""
+			return "", nil, fmt.Errorf("bwrap not found: %w", err)
 		}
 	}
-	if bwrapBin != "" {
-		if probeBwrap(bwrapBin) == nil {
-			args := []string{
-				"--die-with-parent",
-				"--new-session",
-				"--unshare-net",
-				"--ro-bind", "/", "/",
-				"--dev", "/dev",
-				"--proc", "/proc",
-				"--tmpfs", "/tmp",
-			}
-			for _, ro := range spec.ReadOnlyPaths {
-				args = append(args, "--ro-bind", ro, ro)
-			}
-			args = append(args, "--bind", spec.ScratchDir, spec.ScratchDir)
-			for _, rw := range spec.WritablePaths {
-				args = append(args, "--bind", rw, rw)
-			}
-			args = append(args, "--chdir", spec.ScratchDir, "--", spec.Exe)
-			args = append(args, spec.Args...)
-			return bwrapBin, args, nil
-		}
+	if err := probeBwrapFn(bwrapBin); err != nil {
+		return "", nil, fmt.Errorf("bwrap probe failed: %w", err)
 	}
-	// Fallback probe: unshare -rn if user namespaces allow it.
-	if bwrapOverride == "" {
-		if unshareBin, err := exec.LookPath("unshare"); err == nil {
-			probe := exec.Command(unshareBin, "-rn", "/bin/true")
-			probe.Env = []string{"PATH=/usr/bin:/bin"}
-			if probe.Run() == nil {
-				args := append([]string{"-rn", "--", spec.Exe}, spec.Args...)
-				return unshareBin, args, nil
-			}
-		}
+	args := []string{
+		"--die-with-parent",
+		"--new-session",
+		"--unshare-net",
+		"--ro-bind", "/", "/",
+		"--dev", "/dev",
+		"--proc", "/proc",
+		"--tmpfs", "/tmp",
 	}
-	return "", nil, errors.New("neither bwrap --unshare-net nor unshare -rn is available")
+	for _, ro := range spec.ReadOnlyPaths {
+		args = append(args, "--ro-bind", ro, ro)
+	}
+	args = append(args, "--bind", spec.ScratchDir, spec.ScratchDir)
+	for _, rw := range spec.WritablePaths {
+		args = append(args, "--bind", rw, rw)
+	}
+	args = append(args, "--chdir", spec.ScratchDir, "--", spec.Exe)
+	args = append(args, spec.Args...)
+	return bwrapBin, args, nil
 }
 
 func probeBwrap(bwrapBin string) error {
@@ -411,11 +407,11 @@ func probeBwrap(bwrapBin string) error {
 
 // BwrapAvailable reports whether real Linux bwrap --unshare-net works on this host.
 func BwrapAvailable() bool {
-	b, err := exec.LookPath("bwrap")
+	b, err := lookupBwrapFn()
 	if err != nil {
 		return false
 	}
-	return probeBwrap(b) == nil
+	return probeBwrapFn(b) == nil
 }
 
 func dedupPaths(paths []string) []string {
@@ -458,6 +454,3 @@ func (b *limitedBuffer) Write(p []byte) (int, error) {
 	}
 	return b.buf.Write(p)
 }
-
-// Force reference to unix so package compiles cleanly across files.
-var _ = unix.LOCK_EX

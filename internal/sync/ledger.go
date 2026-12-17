@@ -67,6 +67,7 @@ type JournalOp struct {
 	IntendedSHA    string   `json:"intended_sha,omitempty"`
 	Preimage       Preimage `json:"preimage"`
 	RecoveryPath   string   `json:"recovery_path,omitempty"`
+	InFlight       bool     `json:"in_flight,omitempty"`
 	Applied        bool     `json:"applied"`
 	PostDev        uint64   `json:"post_dev,omitempty"`
 	PostIno        uint64   `json:"post_ino,omitempty"`

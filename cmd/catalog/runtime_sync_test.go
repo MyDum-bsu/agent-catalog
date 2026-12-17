@@ -116,7 +116,10 @@ func TestCLIRuntimePrepareAndRun(t *testing.T) {
 		t.Fatalf("show did not report ready after binding: %s", showOut)
 	}
 
-	// 4. Execute through CLI with real bwrap (when available on Linux host)!
+	// 4. Disallowed flag policy check runs unconditionally on ALL hosts (before sandbox)!
+	invoke(t, integrity, "", "run", "bsu-cabinet", "parse", "--profile", "worker", "--", "--evil", sample)
+
+	// 5. Execute through CLI with real bwrap (when available on Linux host)!
 	if runtime.BwrapAvailable() {
 		runOut := invoke(t, 0, "", "run", "bsu-cabinet", "parse", "--profile", "worker", "--json", "--", sample)
 		var res runtime.RunResult
@@ -126,8 +129,6 @@ func TestCLIRuntimePrepareAndRun(t *testing.T) {
 		if res.ExitCode != 0 || !res.Sandboxed || !strings.Contains(res.Stdout, "ok:parse:"+sample) {
 			t.Fatalf("unexpected CLI run result: %+v", res)
 		}
-		// Disallowed flag rejected fail-closed (exit 5)!
-		invoke(t, integrity, "", "run", "bsu-cabinet", "parse", "--profile", "worker", "--", "--evil", sample)
 	}
 }
 

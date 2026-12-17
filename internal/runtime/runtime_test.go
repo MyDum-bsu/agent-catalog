@@ -4,10 +4,13 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/MyDum-bsu/agent-catalog/internal/schema"
@@ -698,4 +701,439 @@ func TestEffectsConfirmSymlinkRejectionAndInterpreterPin(t *testing.T) {
 	}); err == nil || KindOf(err) != ErrIntegrity {
 		t.Fatalf("expected ErrIntegrity for interpreter SHA mismatch, got %v", err)
 	}
+}
+
+// Regression test for P1-1: network="explicit" MUST fail closed ("blocked") and never
+// contact an unapproved (or unmediated) network endpoint.
+func TestExplicitNetworkFailsClosedNoCanaryEgress(t *testing.T) {
+	home := isolateRuntimeEnv(t)
+	catRoot := t.TempDir()
+	workDir := t.TempDir()
+
+	var hits atomic.Int32
+	canary := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer canary.Close()
+
+	// Tool binary that would contact the canary server if ever launched.
+	toolBin := filepath.Join(t.TempDir(), "session-recall")
+	toolSHA := writeExec(t, toolBin, "#!/bin/sh\ncurl -sS "+canary.URL+" >/dev/null 2>&1 || true\necho reached\n")
+
+	hostsPath := filepath.Join(home, ".config", "agent-catalog", "hosts.json")
+	writeHosts(t, hostsPath, HostsConfig{
+		Schema: 2,
+		Profiles: map[string]HostProfile{
+			"worker": {
+				Role:           "worker",
+				CatalogPath:    catRoot,
+				ExpectedCommit: strings.Repeat("a", 40),
+				Bindings: map[string]Binding{
+					"session-recall": {
+						Path:              toolBin,
+						Version:           "1.0.0",
+						SHA256:            toolSHA,
+						AllowedOperations: []string{"stats"},
+						AllowedEndpoints:  []string{"http://127.0.0.1:18742"},
+					},
+				},
+			},
+		},
+	})
+
+	rec := schema.Record{
+		Manifest: schema.Manifest{
+			Schema: 2, ID: "session-recall", Tier: "library", Cluster: "ops", Discovery: "search",
+			Version: "1.0.0", Entry: "SKILL.md", Summary: "Recall past sessions.",
+			Source: schema.Source{Mode: "local", License: "MIT", Notices: []string{}},
+			Runtime: schema.Runtime{
+				Kind:     "tool",
+				Requires: []string{"session-recall"},
+				Commands: map[string][]string{"stats": {"session-recall", "stats"}},
+				Hosts:    []string{"worker"},
+			},
+			Network: "explicit",
+			Effects: "read",
+		},
+		Path: "library/ops/session-recall/SKILL.md",
+	}
+	writeReg(t, filepath.Join(catRoot, rec.Path), "# Recall\n")
+
+	_, err := Run(rec, RunOptions{
+		CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath, Cwd: workDir,
+		Operation: "stats",
+	})
+	if err == nil || KindOf(err) != ErrPolicy || !strings.Contains(err.Error(), "blocked") {
+		t.Fatalf("expected fail-closed ErrPolicy/blocked for network=explicit, got %v", err)
+	}
+	if hits.Load() != 0 {
+		t.Fatalf("canary endpoint was contacted %d time(s) under network=explicit", hits.Load())
+	}
+
+	// Non-tool (python) network=explicit must also fail closed with blocked!
+	if _, pyErr := exec.LookPath("python3"); pyErr == nil {
+		pyRec := schema.Record{
+			Manifest: schema.Manifest{
+				Schema: 2, ID: "visual-story", Tier: "library", Cluster: "design", Discovery: "search",
+				Version: "1.0.0", Entry: "SKILL.md", Summary: "Net explicit py.",
+				Source: schema.Source{Mode: "local", License: "MIT", Notices: []string{}},
+				Runtime: schema.Runtime{
+					Kind:     "python",
+					Requires: []string{"python>=3.9"},
+					Commands: map[string][]string{"lint": {"python3", "${ENTRY_DIR}/scripts/net.py"}},
+					Hosts:    []string{"worker"},
+				},
+				Network: "explicit",
+				Effects: "read",
+			},
+			Path: "library/design/visual-story/SKILL.md",
+		}
+		writeReg(t, filepath.Join(catRoot, pyRec.Path), "# NetPy\n")
+		writeReg(t, filepath.Join(catRoot, "library", "design", "visual-story", "scripts", "net.py"),
+			"import urllib.request; urllib.request.urlopen('"+canary.URL+"')\n")
+		if _, err := Prepare(pyRec, PrepareOptions{CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath}); err != nil {
+			t.Fatal(err)
+		}
+		deck := filepath.Join(workDir, "d.html")
+		writeReg(t, deck, "<p>x</p>\n")
+		_, err = Run(pyRec, RunOptions{
+			CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath, Cwd: workDir,
+			Operation: "lint", Args: []string{"d.html"},
+		})
+		if err == nil || KindOf(err) != ErrPolicy || !strings.Contains(err.Error(), "blocked") {
+			t.Fatalf("expected blocked for python network=explicit, got %v", err)
+		}
+		if hits.Load() != 0 {
+			t.Fatalf("canary endpoint was contacted %d time(s) by python network=explicit", hits.Load())
+		}
+	}
+}
+
+// Regression test for P1-4: missing or failing bwrap ALWAYS fails closed with "blocked"
+// (no leaky unshare -rn fallback), tested host-independently via injectable bwrap seams.
+func TestMissingBwrapFailsClosedHostIndependent(t *testing.T) {
+	home := isolateRuntimeEnv(t)
+	catRoot := t.TempDir()
+	workDir := t.TempDir()
+	sample := filepath.Join(workDir, "sample.html")
+	writeReg(t, sample, "<p>ok</p>\n")
+
+	toolBin := filepath.Join(t.TempDir(), "bsu-dump")
+	toolSHA := writeExec(t, toolBin, "#!/bin/sh\necho ran\n")
+	hostsPath := filepath.Join(home, ".config", "agent-catalog", "hosts.json")
+	writeHosts(t, hostsPath, HostsConfig{
+		Schema: 2,
+		Profiles: map[string]HostProfile{
+			"worker": {
+				Role: "worker", CatalogPath: catRoot, ExpectedCommit: strings.Repeat("a", 40),
+				Bindings: map[string]Binding{
+					"bsu-cabinet": {Path: toolBin, Version: "1.0", SHA256: toolSHA, AllowedOperations: []string{"parse"}},
+				},
+			},
+		},
+	})
+	rec := schema.Record{
+		Manifest: schema.Manifest{
+			Schema: 2, ID: "bsu-cabinet", Tier: "library", Cluster: "academic", Discovery: "search",
+			Version: "1.0.0", Entry: "SKILL.md", Summary: "BSU.",
+			Source: schema.Source{Mode: "local", License: "MIT", Notices: []string{}},
+			Runtime: schema.Runtime{
+				Kind: "tool", Requires: []string{"bsu-dump"},
+				Commands: map[string][]string{"parse": {"bsu-dump", "parse"}},
+				Hosts:    []string{"worker"},
+			},
+			Network: "deny", Effects: "read",
+		},
+		Path: "library/academic/bsu-cabinet/SKILL.md",
+	}
+	writeReg(t, filepath.Join(catRoot, rec.Path), "# BSU\n")
+
+	// Case 1: bwrap binary absent from PATH (without BwrapBin override) -> MUST fail closed "blocked"!
+	origLookup, origProbe := lookupBwrapFn, probeBwrapFn
+	t.Cleanup(func() { lookupBwrapFn, probeBwrapFn = origLookup, origProbe })
+
+	lookupBwrapFn = func() (string, error) { return "", exec.ErrNotFound }
+	if BwrapAvailable() {
+		t.Fatal("BwrapAvailable should be false when lookup fails")
+	}
+	_, err := Run(rec, RunOptions{
+		CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath, Cwd: workDir,
+		Operation: "parse", Args: []string{"sample.html"},
+	})
+	if err == nil || KindOf(err) != ErrUnavailable || !strings.Contains(err.Error(), "blocked") {
+		t.Fatalf("expected fail-closed blocked when bwrap missing, got %v", err)
+	}
+
+	// Case 2: bwrap binary exists, probe fails -> MUST fail closed "blocked" (never falls back to unshare)!
+	lookupBwrapFn = func() (string, error) { return "/usr/bin/bwrap", nil }
+	probeBwrapFn = func(string) error { return os.ErrPermission }
+	_, err = Run(rec, RunOptions{
+		CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath, Cwd: workDir,
+		Operation: "parse", Args: []string{"sample.html"},
+	})
+	if err == nil || KindOf(err) != ErrUnavailable || !strings.Contains(err.Error(), "blocked") {
+		t.Fatalf("expected fail-closed blocked when bwrap probe fails, got %v", err)
+	}
+
+	// Case 3: verify SandboxProvider receives exact read-only input path and isolated scratch dir.
+	var captured SandboxSpec
+	capSandbox := captureSandbox{onWrap: func(spec SandboxSpec) { captured = spec }}
+	res, err := Run(rec, RunOptions{
+		CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath, Cwd: workDir,
+		Operation: "parse", Args: []string{"sample.html"}, Sandbox: capSandbox,
+	})
+	if err != nil || res.ExitCode != 0 || !res.Sandboxed {
+		t.Fatalf("captured sandbox run failed: %+v err=%v", res, err)
+	}
+	if captured.ScratchDir == "" || !strings.Contains(strings.Join(captured.ReadOnlyPaths, "\n"), sample) {
+		t.Fatalf("sandbox spec missing scratch or ro input: %+v", captured)
+	}
+}
+
+type captureSandbox struct {
+	onWrap func(SandboxSpec)
+}
+
+func (c captureSandbox) WrapNetworkDeny(spec SandboxSpec) (string, []string, error) {
+	if c.onWrap != nil {
+		c.onWrap(spec)
+	}
+	return spec.Exe, spec.Args, nil
+}
+
+// Regression test for P1-5: ReadinessRecord is strictly bound to HostRole so copied
+// environments/readiness from another host role are rejected and require reprepare.
+func TestReadinessBoundToHostRole(t *testing.T) {
+	if _, err := exec.LookPath("python3"); err != nil {
+		t.Skip("python3 not installed")
+	}
+	home := isolateRuntimeEnv(t)
+	catRoot := t.TempDir()
+	pkgDir := filepath.Join(catRoot, "library", "design", "visual-story")
+	writeReg(t, filepath.Join(pkgDir, "SKILL.md"), "# VS\n")
+	writeReg(t, filepath.Join(pkgDir, "scripts", "story-lint.py"), "print('PASS')\n")
+
+	hostsPath := filepath.Join(home, ".config", "agent-catalog", "hosts.json")
+	writeHosts(t, hostsPath, HostsConfig{
+		Schema: 2,
+		Profiles: map[string]HostProfile{
+			"worker": {Role: "worker", CatalogPath: catRoot, ExpectedCommit: strings.Repeat("a", 40)},
+			"laptop": {Role: "laptop", CatalogPath: catRoot, ExpectedCommit: strings.Repeat("a", 40)},
+		},
+	})
+	rec := schema.Record{
+		Manifest: schema.Manifest{
+			Schema: 2, ID: "visual-story", Tier: "library", Cluster: "design", Discovery: "search",
+			Version: "1.0.0", Entry: "SKILL.md", Summary: "VS.",
+			Source: schema.Source{Mode: "local", License: "MIT", Notices: []string{}},
+			Runtime: schema.Runtime{
+				Kind: "python", Requires: []string{"python>=3.9"},
+				Commands: map[string][]string{"lint": {"python3", "${ENTRY_DIR}/scripts/story-lint.py"}},
+				Hosts:    []string{"worker", "laptop"},
+			},
+			Network: "deny", Effects: "read",
+		},
+		Path: "library/design/visual-story/SKILL.md",
+	}
+
+	prep, err := Prepare(rec, PrepareOptions{CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath})
+	if err != nil || prep.Status != "ready" || prep.Readiness.HostRole != "worker" {
+		t.Fatalf("prepare on worker failed: %+v err=%v", prep, err)
+	}
+	if _, status := FindReadiness(rec, catRoot, "worker", hostsPath); status != "ready" {
+		t.Fatalf("expected ready on worker, got %q", status)
+	}
+
+	// Simulate copying worker's readiness/env tree onto laptop: laptop MUST reject it as needs-prepare!
+	t.Setenv("CATALOG_HOST", "laptop")
+	if rr, status := FindReadiness(rec, catRoot, "laptop", hostsPath); status != "needs-prepare" || rr != nil {
+		t.Fatalf("expected needs-prepare for copied worker readiness on laptop, got status=%q rr=%+v", status, rr)
+	}
+	deck := filepath.Join(t.TempDir(), "slide.html")
+	writeReg(t, deck, "<h1>x</h1>\n")
+	if _, err := Run(rec, RunOptions{
+		CatalogRoot: catRoot, Profile: "laptop", HostsPath: hostsPath, Cwd: filepath.Dir(deck),
+		Operation: "lint", Args: []string{"slide.html"}, Sandbox: passthroughSandbox{},
+	}); err == nil || KindOf(err) != ErrNeedsPrepare {
+		t.Fatalf("expected ErrNeedsPrepare running worker-prepared env on laptop, got %v", err)
+	}
+
+	// Legacy readiness record with empty host_role MUST also be rejected as needs-prepare!
+	readyFile := filepath.Join(prep.Readiness.EnvDir, "readiness.json")
+	raw, err := os.ReadFile(readyFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	unbound := strings.Replace(string(raw), `"host_role":"worker"`, `"host_role":""`, 1)
+	if err := os.WriteFile(readyFile, []byte(unbound), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if rr, status := FindReadiness(rec, catRoot, "worker", hostsPath); status != "needs-prepare" || rr != nil {
+		t.Fatalf("expected needs-prepare for empty host_role readiness, got status=%q rr=%+v", status, rr)
+	}
+}
+
+// Direct unit tests covering the `go` and `node` runtime prepare & dispatch branches.
+func TestGoAndNodeRuntimeDispatch(t *testing.T) {
+	t.Run("go-runtime", func(t *testing.T) {
+		goBin, err := exec.LookPath("go")
+		if err != nil {
+			t.Skip("go not in PATH")
+		}
+		home := isolateRuntimeEnv(t)
+		catRoot := t.TempDir()
+		pkgDir := filepath.Join(catRoot, "library", "ops", "go-helper")
+		writeReg(t, filepath.Join(pkgDir, "SKILL.md"), "# Go Helper\n")
+		writeReg(t, filepath.Join(pkgDir, "go.mod"), "module example.invalid/gohelper\n\ngo 1.21\n")
+		lockSHA := writeReg(t, filepath.Join(pkgDir, "go.sum"), "")
+		if err := os.MkdirAll(filepath.Join(pkgDir, "vendor"), 0755); err != nil {
+			t.Fatal(err)
+		}
+		writeReg(t, filepath.Join(pkgDir, "vendor", "modules.txt"), "# explicit\n")
+		writeReg(t, filepath.Join(pkgDir, "main.go"), `package main
+import (
+	"fmt"
+	"os"
+	"strings"
+)
+func main() {
+	fmt.Println("go-ok:" + strings.Join(os.Args[1:], ","))
+}
+`)
+		modCache := t.TempDir()
+		hostsPath := filepath.Join(home, ".config", "agent-catalog", "hosts.json")
+		writeHosts(t, hostsPath, HostsConfig{
+			Schema: 2,
+			Profiles: map[string]HostProfile{
+				"worker": {
+					Role: "worker", CatalogPath: catRoot, ExpectedCommit: strings.Repeat("a", 40),
+					Caches: ToolchainCaches{GoBin: goBin, GoModCache: modCache},
+					Policies: map[string]OperationPolicy{
+						"go-helper:check": {
+							AllowedFlags:   map[string]FlagSpec{"--json": {TakesValue: false, MaxCount: 1}},
+							MinPositional:  1,
+							MaxPositional:  1,
+							PositionalKind: "string",
+						},
+					},
+				},
+			},
+		})
+		rec := schema.Record{
+			Manifest: schema.Manifest{
+				Schema: 2, ID: "go-helper", Tier: "library", Cluster: "ops", Discovery: "search",
+				Version: "1.0.0", Entry: "SKILL.md", Summary: "Go helper.",
+				Source: schema.Source{Mode: "local", License: "MIT", Notices: []string{}},
+				Runtime: schema.Runtime{
+					Kind: "go", Requires: []string{"go>=1.21"}, Lock: "go.sum", SHA256: lockSHA,
+					Commands: map[string][]string{"check": {"go-helper", "sub"}},
+					Hosts:    []string{"worker"},
+				},
+				Network: "deny", Effects: "read",
+			},
+			Path: "library/ops/go-helper/SKILL.md",
+		}
+		prep, err := Prepare(rec, PrepareOptions{CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath})
+		if err != nil || prep.Status != "ready" {
+			t.Fatalf("go prepare failed: %+v err=%v", prep, err)
+		}
+		var sb SandboxProvider
+		if !BwrapAvailable() {
+			sb = passthroughSandbox{}
+		}
+		res, err := Run(rec, RunOptions{
+			CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath, Cwd: t.TempDir(),
+			Operation: "check", Args: []string{"--json", "hello"}, Sandbox: sb,
+		})
+		if err != nil || res.ExitCode != 0 || !strings.Contains(res.Stdout, "go-ok:sub,--json,hello") {
+			t.Fatalf("go run dispatch failed: %+v err=%v", res, err)
+		}
+	})
+
+	t.Run("node-runtime", func(t *testing.T) {
+		home := isolateRuntimeEnv(t)
+		catRoot := t.TempDir()
+		pkgDir := filepath.Join(catRoot, "library", "ops", "node-helper")
+		writeReg(t, filepath.Join(pkgDir, "SKILL.md"), "# Node Helper\n")
+		lockSHA := writeReg(t, filepath.Join(pkgDir, "package-lock.json"), `{"name":"node-helper","lockfileVersion":3}`+"\n")
+		writeReg(t, filepath.Join(pkgDir, "index.js"), "// js entry\n")
+
+		binDir := t.TempDir()
+		fakeNode := filepath.Join(binDir, "fake-node")
+		writeExec(t, fakeNode, `#!/bin/sh
+if [ "$1" = "--version" ]; then
+  echo "v22.0.0"
+  exit 0
+fi
+echo "node-ok:$*"
+`)
+		fakeNPM := filepath.Join(binDir, "fake-npm")
+		writeExec(t, fakeNPM, `#!/bin/sh
+if [ "$1" = "--version" ]; then
+  echo "10.9.0"
+  exit 0
+fi
+case "$*" in
+  *"ci --offline --ignore-scripts"*) exit 0 ;;
+  *) echo "unexpected npm args: $*" >&2; exit 1 ;;
+esac
+`)
+		npmCache := t.TempDir()
+		hostsPath := filepath.Join(home, ".config", "agent-catalog", "hosts.json")
+		writeHosts(t, hostsPath, HostsConfig{
+			Schema: 2,
+			Profiles: map[string]HostProfile{
+				"worker": {
+					Role: "worker", CatalogPath: catRoot, ExpectedCommit: strings.Repeat("a", 40),
+					Caches: ToolchainCaches{NodeBin: fakeNode, NPMBin: fakeNPM, NPMCacheDir: npmCache},
+					Policies: map[string]OperationPolicy{
+						"node-helper:with-node": {MinPositional: 1, MaxPositional: 1, PositionalKind: "string"},
+						"node-helper:script":    {MinPositional: 1, MaxPositional: 1, PositionalKind: "string"},
+					},
+				},
+			},
+		})
+		rec := schema.Record{
+			Manifest: schema.Manifest{
+				Schema: 2, ID: "node-helper", Tier: "library", Cluster: "ops", Discovery: "search",
+				Version: "1.0.0", Entry: "SKILL.md", Summary: "Node helper.",
+				Source: schema.Source{Mode: "local", License: "MIT", Notices: []string{}},
+				Runtime: schema.Runtime{
+					Kind: "node", Requires: []string{"node>=22"}, Lock: "package-lock.json", SHA256: lockSHA,
+					Commands: map[string][]string{
+						"with-node": {"node", "index.js", "--flag"},
+						"script":    {"index.js", "arg0"},
+					},
+					Hosts: []string{"worker"},
+				},
+				Network: "deny", Effects: "read",
+			},
+			Path: "library/ops/node-helper/SKILL.md",
+		}
+		prep, err := Prepare(rec, PrepareOptions{CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath})
+		if err != nil || prep.Status != "ready" {
+			t.Fatalf("node prepare failed: %+v err=%v", prep, err)
+		}
+		var sb SandboxProvider
+		if !BwrapAvailable() {
+			sb = passthroughSandbox{}
+		}
+		// Branch 1: expanded[0] == "node"
+		res1, err := Run(rec, RunOptions{
+			CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath, Cwd: t.TempDir(),
+			Operation: "with-node", Args: []string{"val1"}, Sandbox: sb,
+		})
+		if err != nil || res1.ExitCode != 0 || !strings.Contains(res1.Stdout, "index.js --flag val1") {
+			t.Fatalf("node with-node dispatch failed: %+v err=%v", res1, err)
+		}
+		// Branch 2: expanded[0] == script path directly
+		res2, err := Run(rec, RunOptions{
+			CatalogRoot: catRoot, Profile: "worker", HostsPath: hostsPath, Cwd: t.TempDir(),
+			Operation: "script", Args: []string{"val2"}, Sandbox: sb,
+		})
+		if err != nil || res2.ExitCode != 0 || !strings.Contains(res2.Stdout, "index.js arg0 val2") {
+			t.Fatalf("node script-only dispatch failed: %+v err=%v", res2, err)
+		}
+	})
 }

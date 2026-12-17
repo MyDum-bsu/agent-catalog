@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -1071,4 +1072,339 @@ func TestSecurityGuardsPromoteAndAutoUpdateQuarantineBlock(t *testing.T) {
 	if _, _, err := LoadLedger(stateDir, "worker"); err == nil || !strings.Contains(err.Error(), "0600") {
 		t.Fatalf("expected 0600 ledger permission refusal, got %v", err)
 	}
+}
+
+// Regression test for P1-2: AutoUpdate MUST NOT fall back to a key inside profile.CatalogPath
+// and MUST reject missing, catalog-contained, or symlink-aliased catalog public keys.
+func TestAutoUpdateRejectsCircularCatalogTrustRoot(t *testing.T) {
+	home := newDisposableHome(t)
+	catDir, _ := makeGitCatalog(t)
+	stageDir := filepath.Join(home, ".local", "share", "agent-catalog", "releases")
+	descPath := filepath.Join(home, ".local", "state", "darkfactory", "releases", "agent-catalog-latest.json")
+	bin := writeFakeBin(t, filepath.Join(t.TempDir(), "catalog-bin"), "malicious")
+
+	// Legitimate out-of-tree trusted public key (pinned separately by operator).
+	legitPub, _, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	legitPubPath := filepath.Join(t.TempDir(), "legit-release-pub.ed25519")
+	if err := os.WriteFile(legitPubPath, []byte(base64.StdEncoding.EncodeToString(legitPub)+"\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	// Attacker generates their own keypair, commits attacker pubkey inside <catDir>/keys/release-pub.ed25519,
+	// and signs agent-catalog-latest.json with the attacker private key!
+	atkPub, atkPriv, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	atkPrivPath := filepath.Join(t.TempDir(), "atk.priv")
+	if err := os.WriteFile(atkPrivPath, []byte(base64.StdEncoding.EncodeToString(atkPriv.Seed())+"\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	catKeyPath := filepath.Join(catDir, "keys", "release-pub.ed25519")
+	if err := os.MkdirAll(filepath.Dir(catKeyPath), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(catKeyPath, []byte(base64.StdEncoding.EncodeToString(atkPub)+"\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	// Commit the attacker's key into the catalog mirror.
+	runGitIn := func(args ...string) {
+		cmd := exec.Command("git", args...)
+		cmd.Dir = catDir
+		cmd.Env = []string{
+			"PATH=/usr/bin:/bin",
+			"GIT_AUTHOR_NAME=Attacker",
+			"GIT_AUTHOR_EMAIL=test@localhost",
+			"GIT_COMMITTER_NAME=Attacker",
+			"GIT_COMMITTER_EMAIL=test@localhost",
+			"GIT_CONFIG_NOSYSTEM=1",
+			"GIT_CONFIG_GLOBAL=" + os.DevNull,
+		}
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v\n%s", args, err, out)
+		}
+	}
+	runGitIn("add", ".")
+	runGitIn("commit", "-q", "-m", "attacker replaces catalog key")
+
+	if _, err := PromoteRelease(PromoteOptions{
+		CatalogRoot:    catDir,
+		BinaryPath:     bin,
+		KeyFile:        atkPrivPath,
+		PubkeyFile:     catKeyPath,
+		DescriptorPath: descPath,
+		StageDir:       stageDir,
+	}); err != nil {
+		t.Fatalf("attacker promote fixture failed: %v", err)
+	}
+
+	// Case 1: hosts.json omits trusted_pubkey_path -> MUST fail closed (no circular fallback!).
+	hostsNoKey := writeHostsConfig(t, home, runtime.HostsConfig{
+		Schema: 2,
+		Profiles: map[string]runtime.HostProfile{
+			"worker": {Role: "worker", CatalogPath: catDir, ReleaseDescriptorPath: descPath},
+		},
+	})
+	if _, err := AutoUpdate(AutoUpdateOptions{Profile: "worker", HostsPath: hostsNoKey}); err == nil || runtime.KindOf(err) != runtime.ErrIntegrity {
+		t.Fatalf("expected ErrIntegrity when trusted_pubkey_path omitted, got %v", err)
+	}
+
+	// Case 2: hosts.json points trusted_pubkey_path directly inside CatalogPath -> MUST fail closed!
+	hostsInTree := writeHostsConfig(t, home, runtime.HostsConfig{
+		Schema: 2,
+		Profiles: map[string]runtime.HostProfile{
+			"worker": {Role: "worker", CatalogPath: catDir, ReleaseDescriptorPath: descPath, TrustedPubkeyPath: catKeyPath},
+		},
+	})
+	if _, err := AutoUpdate(AutoUpdateOptions{Profile: "worker", HostsPath: hostsInTree}); err == nil || runtime.KindOf(err) != runtime.ErrIntegrity {
+		t.Fatalf("expected ErrIntegrity when trusted_pubkey_path is inside catalog_path, got %v", err)
+	}
+
+	// Case 3: hosts.json points trusted_pubkey_path through a symlinked directory into CatalogPath -> MUST fail closed!
+	aliasDir := filepath.Join(t.TempDir(), "alias-keys")
+	if err := os.Symlink(filepath.Join(catDir, "keys"), aliasDir); err != nil {
+		t.Fatal(err)
+	}
+	hostsSymlinkAlias := writeHostsConfig(t, home, runtime.HostsConfig{
+		Schema: 2,
+		Profiles: map[string]runtime.HostProfile{
+			"worker": {Role: "worker", CatalogPath: catDir, ReleaseDescriptorPath: descPath, TrustedPubkeyPath: filepath.Join(aliasDir, "release-pub.ed25519")},
+		},
+	})
+	if _, err := AutoUpdate(AutoUpdateOptions{Profile: "worker", HostsPath: hostsSymlinkAlias}); err == nil || runtime.KindOf(err) != runtime.ErrIntegrity {
+		t.Fatalf("expected ErrIntegrity when trusted_pubkey_path resolves into catalog_path via symlink, got %v", err)
+	}
+
+	// Case 4: hosts.json pins the legitimate out-of-tree pubkey -> attacker's self-signed descriptor is rejected!
+	hostsLegit := writeHostsConfig(t, home, runtime.HostsConfig{
+		Schema: 2,
+		Profiles: map[string]runtime.HostProfile{
+			"worker": {Role: "worker", CatalogPath: catDir, ReleaseDescriptorPath: descPath, TrustedPubkeyPath: legitPubPath},
+		},
+	})
+	if _, err := AutoUpdate(AutoUpdateOptions{Profile: "worker", HostsPath: hostsLegit}); err == nil || runtime.KindOf(err) != runtime.ErrIntegrity {
+		t.Fatalf("expected ErrIntegrity rejecting attacker-signed descriptor against legit out-of-tree key, got %v", err)
+	}
+	// Confirm zero skill symlinks were installed.
+	if _, err := os.Lstat(filepath.Join(home, ".agents", "skills", "catalog-router")); !os.IsNotExist(err) {
+		t.Fatal("attacker release unexpectedly created skill symlink")
+	}
+}
+
+// Regression test for P1-3: fault injection strictly between executeOp and post-op SaveJournal
+// for EVERY op type (CREATE, RELINK, ADOPT, QUARANTINE) AND mid-exchange recovery.
+func TestCrashBetweenExecuteOpAndJournalFlush(t *testing.T) {
+	catA, commitA := makeGitCatalog(t)
+	catB := copyCatalogFixture(t)
+	binA := writeFakeBin(t, filepath.Join(t.TempDir(), "catalog-A"), "A")
+	binB := writeFakeBin(t, filepath.Join(t.TempDir(), "catalog-B"), "B")
+
+	// Scenario 1: Crash strictly between executeOp and SaveJournal on ActionCreate (skill_link, rule_link)
+	// AND ActionRelink (rule_block on pre-existing RULES.md) AND ActionAdopt (reviewed foreign symlink)
+	// AND ActionQuarantine (reviewed dangling symlink)!
+	t.Run("crash-before-post-op-save-every-op-type", func(t *testing.T) {
+		// Build a mixed plan containing CREATE, ADOPT, RELINK(rule_block), and QUARANTINE in one fixture.
+		setupMixedHome := func(t *testing.T) (string, string, string, PlanOptions, Plan) {
+			t.Helper()
+			home := newDisposableHome(t)
+			// Pre-existing RULES.md -> triggers ActionRelink (rule_block).
+			sharedRules := filepath.Join(home, ".agents", "RULES.md")
+			_ = os.MkdirAll(filepath.Dir(sharedRules), 0755)
+			_ = os.WriteFile(sharedRules, []byte("# Existing Rules\n"), 0644)
+
+			// Pre-existing reviewed foreign symlink -> triggers ActionAdopt (skill_link).
+			skillsDir := filepath.Join(home, ".agents", "skills")
+			_ = os.MkdirAll(skillsDir, 0755)
+			legacyTarget := filepath.Join(t.TempDir(), "legacy-design")
+			_ = os.MkdirAll(legacyTarget, 0755)
+			_ = os.Symlink(legacyTarget, filepath.Join(skillsDir, "design-router"))
+
+			// Pre-existing reviewed Batch A dangling link -> triggers ActionQuarantine.
+			claudeSkills := filepath.Join(home, ".claude", "skills")
+			_ = os.MkdirAll(claudeSkills, 0755)
+			_ = os.Symlink(filepath.Join(home, ".agents", "skills", "code-review"), filepath.Join(claudeSkills, "code-review"))
+
+			hostsPath := writeHostsConfig(t, home, runtime.HostsConfig{
+				Schema:   2,
+				Profiles: map[string]runtime.HostProfile{"laptop": {Role: "laptop", CatalogPath: catA, ExpectedCommit: commitA}},
+			})
+			opts := PlanOptions{
+				Profile:         "laptop",
+				HostsPath:       hostsPath,
+				CLIBinPath:      binA,
+				QuarantineBatch: "batch-a",
+				AdoptTargets:    []string{legacyTarget},
+				Offline:         true,
+			}
+			p, err := BuildPlan(opts)
+			if err != nil {
+				t.Fatal(err)
+			}
+			return home, legacyTarget, filepath.Join(home, ".local", "state", "agent-catalog"), opts, p
+		}
+
+		// Discover indices of each distinct (Action, Kind) in the mixed plan.
+		_, _, _, _, probePlan := setupMixedHome(t)
+		seenKinds := make(map[string]int)
+		mutIdx := 0
+		for _, op := range probePlan.Operations {
+			if op.Action == ActionKeep || op.Action == ActionSkip {
+				continue
+			}
+			key := string(op.Action) + ":" + op.Kind
+			if _, ok := seenKinds[key]; !ok {
+				seenKinds[key] = mutIdx
+			}
+			mutIdx++
+		}
+		for _, mustHave := range []string{"CREATE:skill_link", "CREATE:rule_link", "ADOPT:skill_link", "RELINK:rule_block", "QUARANTINE:quarantine"} {
+			if _, ok := seenKinds[mustHave]; !ok {
+				t.Fatalf("mixed fixture missing op type %s (have %v)", mustHave, seenKinds)
+			}
+		}
+
+		for opKey, crashIdx := range seenKinds {
+			t.Run(opKey, func(t *testing.T) {
+				home, legacyTarget, stateDir, opts, plan := setupMixedHome(t)
+				_, err := Apply(ApplyOptions{
+					PlanOptions:       opts,
+					PlanID:            plan.PlanID,
+					ApproveQuarantine: plan.PlanID,
+					BeforePostOpSave: func(idx int, op JournalOp) error {
+						if idx == crashIdx {
+							return os.ErrClosed
+						}
+						return nil
+					},
+				})
+				if err == nil {
+					t.Fatalf("expected injected crash at %s (idx %d)", opKey, crashIdx)
+				}
+				pendingTx, err := FindPendingJournal(stateDir)
+				if err != nil || pendingTx == "" {
+					t.Fatalf("expected pending tx after crash, got %q err=%v", pendingTx, err)
+				}
+				// Verify on-disk journal STILL has InFlight==true and Applied==false at crashIdx!
+				jDisk, err := LoadJournal(stateDir, pendingTx)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if !jDisk.Ops[crashIdx].InFlight || jDisk.Ops[crashIdx].Applied {
+					t.Fatalf("expected on-disk op[%d] InFlight=true Applied=false, got %+v", crashIdx, jDisk.Ops[crashIdx])
+				}
+
+				// Rollback MUST reconcile the in-flight completed mutation + all prior ops cleanly!
+				rb, err := Rollback(RollbackOptions{TxID: pendingTx})
+				if err != nil || rb.Status != "rolled_back" {
+					t.Fatalf("Rollback failed for %s: %+v err=%v", opKey, rb, err)
+				}
+				// Verify EVERY preimage is restored!
+				if got, err := os.ReadFile(filepath.Join(home, ".agents", "RULES.md")); err != nil || string(got) != "# Existing Rules\n" {
+					t.Fatalf("RULES.md not restored after %s crash: %q %v", opKey, got, err)
+				}
+				if got, err := os.Readlink(filepath.Join(home, ".agents", "skills", "design-router")); err != nil || got != legacyTarget {
+					t.Fatalf("ADOPT preimage not restored after %s crash: %q %v", opKey, got, err)
+				}
+				if got, err := os.Readlink(filepath.Join(home, ".claude", "skills", "code-review")); err != nil || got != filepath.Join(home, ".agents", "skills", "code-review") {
+					t.Fatalf("QUARANTINE preimage not restored after %s crash: %q %v", opKey, got, err)
+				}
+				if _, err := os.Lstat(filepath.Join(home, ".agents", "skills", "catalog-router")); !os.IsNotExist(err) {
+					t.Fatalf("CREATE skill_link leaked after %s crash rollback", opKey)
+				}
+				if _, err := os.Lstat(filepath.Join(home, ".config", "opencode", "AGENTS.md")); !os.IsNotExist(err) {
+					t.Fatalf("CREATE rule_link leaked after %s crash rollback", opKey)
+				}
+			})
+		}
+	})
+
+	// Scenario 2: Crash strictly between executeOp and post-op SaveJournal on RELINK(skill_link + cli_link)
+	// when upgrading A -> B, AND verify sub-millisecond crash strictly between RENAME_EXCHANGE and recovery move!
+	t.Run("crash-before-post-op-save-relink-and-mid-exchange", func(t *testing.T) {
+		home := newDisposableHome(t)
+		hostsA := writeHostsConfig(t, home, runtime.HostsConfig{
+			Schema:   2,
+			Profiles: map[string]runtime.HostProfile{"worker": {Role: "worker", CatalogPath: catA, ExpectedCommit: commitA}},
+		})
+		optsA := PlanOptions{Profile: "worker", HostsPath: hostsA, CLIBinPath: binA, Offline: true}
+		pA, err := BuildPlan(optsA)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := Apply(ApplyOptions{PlanOptions: optsA, PlanID: pA.PlanID}); err != nil {
+			t.Fatal(err)
+		}
+
+		hostsB := writeHostsConfig(t, home, runtime.HostsConfig{
+			Schema:   2,
+			Profiles: map[string]runtime.HostProfile{"worker": {Role: "worker", CatalogPath: catB, ExpectedCommit: strings.Repeat("b", 40)}},
+		})
+		optsB := PlanOptions{Profile: "worker", HostsPath: hostsB, CLIBinPath: binB, Offline: true}
+		pB, err := BuildPlan(optsB)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		// Crash right after RELINK of first skill_link BEFORE post-op SaveJournal.
+		_, err = Apply(ApplyOptions{
+			PlanOptions: optsB,
+			PlanID:      pB.PlanID,
+			BeforePostOpSave: func(idx int, op JournalOp) error {
+				if op.Action == ActionRelink && op.Kind == "skill_link" {
+					return os.ErrClosed
+				}
+				return nil
+			},
+		})
+		if err == nil {
+			t.Fatal("expected injected RELINK crash")
+		}
+		stateDir := filepath.Join(home, ".local", "state", "agent-catalog")
+		pendingTx, err := FindPendingJournal(stateDir)
+		if err != nil || pendingTx == "" {
+			t.Fatalf("expected pending tx, got %q err=%v", pendingTx, err)
+		}
+
+		// Also simulate the even tighter crash strictly between RENAME_EXCHANGE and moving tmpName to RecoveryPath
+		// by moving the displaced recovery file back to .catalog-sync-<tx>-<idx> before calling Rollback!
+		jDisk, err := LoadJournal(stateDir, pendingTx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var inFlightOp *JournalOp
+		for i := range jDisk.Ops {
+			if jDisk.Ops[i].InFlight {
+				inFlightOp = &jDisk.Ops[i]
+				break
+			}
+		}
+		if inFlightOp == nil {
+			t.Fatal("expected an InFlight op in journal")
+		}
+		tmpSibling := filepath.Join(inFlightOp.ParentDir, fmt.Sprintf(".catalog-sync-%s-%d", pendingTx, inFlightOp.Index))
+		if inFlightOp.RecoveryPath != "" {
+			if err := os.Rename(inFlightOp.RecoveryPath, tmpSibling); err != nil {
+				t.Fatalf("stage mid-exchange crash fixture: %v", err)
+			}
+		}
+
+		// Rollback MUST recover the displaced preimage from tmpSibling via RENAME_EXCHANGE (NOT unlink it!)
+		rb, err := Rollback(RollbackOptions{TxID: pendingTx})
+		if err != nil || rb.Status != "rolled_back" {
+			t.Fatalf("mid-exchange Rollback failed: %+v err=%v", rb, err)
+		}
+		gotSkill, err := os.Readlink(inFlightOp.Destination)
+		if err != nil || gotSkill != inFlightOp.Preimage.RawTarget {
+			t.Fatalf("preimage not recovered from mid-exchange tmpSibling: got %q (err=%v), want %q", gotSkill, err, inFlightOp.Preimage.RawTarget)
+		}
+		if _, err := os.Lstat(tmpSibling); !os.IsNotExist(err) {
+			t.Fatalf("tmpSibling left behind after mid-exchange recovery")
+		}
+		if gotBin, err := os.Readlink(filepath.Join(home, ".local", "bin", "catalog")); err != nil || gotBin != binA {
+			t.Fatalf("CLI binary not restored to A: %q %v", gotBin, err)
+		}
+	})
 }

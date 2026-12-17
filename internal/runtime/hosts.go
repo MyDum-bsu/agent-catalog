@@ -148,8 +148,13 @@ func ParseHosts(data []byte) (HostsConfig, error) {
 		if prof.ReleaseDescriptorPath != "" && !filepath.IsAbs(prof.ReleaseDescriptorPath) {
 			return HostsConfig{}, fail(ErrIntegrity, "invalid-hosts-config", fmt.Sprintf("profile %q release_descriptor_path must be absolute", name), nil)
 		}
-		if prof.TrustedPubkeyPath != "" && !filepath.IsAbs(prof.TrustedPubkeyPath) {
-			return HostsConfig{}, fail(ErrIntegrity, "invalid-hosts-config", fmt.Sprintf("profile %q trusted_pubkey_path must be absolute", name), nil)
+		if prof.ReleaseDescriptorPath != "" && prof.TrustedPubkeyPath == "" {
+			return HostsConfig{}, fail(ErrIntegrity, "invalid-hosts-config", fmt.Sprintf("profile %q with release_descriptor_path requires explicit trusted_pubkey_path outside catalog_path", name), nil)
+		}
+		if prof.TrustedPubkeyPath != "" {
+			if err := ValidateTrustedPubkeyOutsideCatalog(prof.CatalogPath, prof.TrustedPubkeyPath); err != nil {
+				return HostsConfig{}, fail(ErrIntegrity, "invalid-hosts-config", fmt.Sprintf("profile %q invalid trusted_pubkey_path", name), err)
+			}
 		}
 		for i, cl := range prof.Clients {
 			if !slices.Contains(AllClients, cl.Client) {
@@ -375,4 +380,55 @@ func verifyExecutableFile(absPath, wantSHA, label string) error {
 		return fail(ErrIntegrity, "blocked", fmt.Sprintf("%s %s sha256 mismatch: got %s, want %s", label, absPath, gotSHA, wantSHA), nil)
 	}
 	return nil
+}
+
+// ValidateTrustedPubkeyOutsideCatalog enforces that a release signing public key is
+// explicitly configured, absolute, not a symlink, and resolves strictly outside treePath
+// (checked both lexically and after realpath symlink resolution).
+func ValidateTrustedPubkeyOutsideCatalog(treePath, pubkeyPath string) error {
+	if strings.TrimSpace(pubkeyPath) == "" {
+		return errors.New("trusted_pubkey_path is required")
+	}
+	if !filepath.IsAbs(pubkeyPath) {
+		return fmt.Errorf("trusted_pubkey_path %q must be absolute", pubkeyPath)
+	}
+	cleanTree := filepath.Clean(treePath)
+	cleanPub := filepath.Clean(pubkeyPath)
+	if isInside(cleanTree, cleanPub) {
+		return fmt.Errorf("trusted_pubkey_path %q must reside strictly outside %q", cleanPub, cleanTree)
+	}
+	if info, err := os.Lstat(cleanPub); err == nil && info.Mode()&os.ModeSymlink != 0 {
+		return fmt.Errorf("trusted_pubkey_path %q must not be a symlink", cleanPub)
+	}
+	realTree := resolveRealPathBestEffort(cleanTree)
+	realPub := resolveRealPathBestEffort(cleanPub)
+	if isInside(realTree, realPub) {
+		return fmt.Errorf("trusted_pubkey_path %q resolves to %q inside %q", cleanPub, realPub, realTree)
+	}
+	return nil
+}
+
+// resolveRealPathBestEffort resolves symlinks for as much of absPath as currently exists on disk.
+func resolveRealPathBestEffort(absPath string) string {
+	clean := filepath.Clean(absPath)
+	if real, err := filepath.EvalSymlinks(clean); err == nil {
+		return filepath.Clean(real)
+	}
+	cur := clean
+	var tail []string
+	for {
+		parent := filepath.Dir(cur)
+		if parent == cur {
+			return clean
+		}
+		tail = append(tail, filepath.Base(cur))
+		cur = parent
+		if real, err := filepath.EvalSymlinks(cur); err == nil {
+			out := real
+			for i := len(tail) - 1; i >= 0; i-- {
+				out = filepath.Join(out, tail[i])
+			}
+			return filepath.Clean(out)
+		}
+	}
 }
