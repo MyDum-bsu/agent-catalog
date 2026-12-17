@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "session-handoff",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.1.0",
+  "entry": "SKILL.md",
+  "summary": "Prepare a clean handoff before context compaction and verify the starting point on receipt.",
+  "aliases": ["handover note"],
+  "tags": {
+    "en": ["session handoff", "context compaction", "resume work", "unfinished tasks", "repository state"],
+    "ru": ["передача сессии", "сжатие контекста", "продолжить работу", "состояние репозитория"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/nyxandro/session-handoff-skill",
+    "commit": "8b1f4650db5b6a93a100938c037e8169a03bdaa8",
+    "tree": "19bdc4eb4ba9fc1bf1146690e210bb6c56ab1485",
+    "entry": "session-handoff/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "session-handoff/SKILL.md"
+    ],
+    "sha256": "f7899ec3a563262bd1c36e0dfbf14dccb29b5203fee8f9f8a18a2852314bb4a7"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

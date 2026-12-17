@@ -87,3 +87,33 @@ The vendor SHA-256 covers sorted UTF-8 rows of relative path, executable bit and
 - Commit `519d6234e47b2ee9e361a907ba818d5da79c19f3`, tree `f9677d723227224b06cd9f8b9bc3175a8ad6b9cd`, entry `issue-register/SKILL.md`.
 - Vendor SHA-256 `67b1dd2be057a1cf1bfa8587cd612cca5cabc8fe83d492fb8eb3978b41e8f8bc`. Excerpts from `SKILL.md` L18, L29-40, L51-60, L81-108, L116-125, L133-139.
 - **Security review.** Kept assessment depth, verification, triage and reporting criteria. Excluded file deletion and automatic cleanup instructions. There is no tracker client or write operation.
+
+## Intake, operations and bot development
+
+### decision-brief
+
+- [Catalog package](../library/ops/decision-brief/INDEX.md) · vendor · [sglibiciuc/skills](https://github.com/sglibiciuc/skills) · [MIT and credits](../library/ops/decision-brief/vendor/LICENSE).
+- Commit `ac97b3a824722fba3b81691eee2c6af073d9d72d`, tree `0a7ce4e82fde0b1b5eae495dcacb8fbe5937400c`, entry `skills/decision-brief/SKILL.md`.
+- Vendor SHA-256 `cab90e1f5cc143a110b123f2ce2962fbe8f57b48f053edc4e74ffc6d741b1370`. Excerpts from `SKILL.md` L6-17, L21-33 and `critique.md` L1, L5-12, L16 and `research.md` L1-3, L7-17.
+- **Security review.** Selected the decision outline and five research and critique references under the root MIT grant. Excluded external lookup instructions, worked examples, unrelated plugins and their separate licenses.
+
+### prod-recon
+
+- [Catalog package](../library/ops/prod-recon/INDEX.md) · vendor · [nyxandro/prod-recon-skill](https://github.com/nyxandro/prod-recon-skill) · [MIT and credits](../library/ops/prod-recon/vendor/LICENSE).
+- Commit `908e66c3a98233dd2f7015ae0194eacf33b4c971`, tree `dbfc0b8c3776dda9ee51b4c650c3ea3bb9b04f8d`, entry `prod-recon/SKILL.md`.
+- Vendor SHA-256 `5c0cf588c8c9f31d8fa19b31dcffda688b182c070f82509f4e4e4ee72f8510ff`. Excerpts from `SKILL.md` L16, L25-28, L41-44, L88-115, L146-153, L157-165, L169-183.
+- **Security review.** Kept environment identification, release checks and reporting guidance. Omitted access discovery, credential handling, remote command sequences and database probes. No target identifiers or bindings ship.
+
+### session-handoff
+
+- [Catalog package](../library/ops/session-handoff/INDEX.md) · vendor · [nyxandro/session-handoff-skill](https://github.com/nyxandro/session-handoff-skill) · [MIT and credits](../library/ops/session-handoff/vendor/LICENSE).
+- Commit `8b1f4650db5b6a93a100938c037e8169a03bdaa8`, tree `19bdc4eb4ba9fc1bf1146690e210bb6c56ab1485`, entry `session-handoff/SKILL.md`.
+- Vendor SHA-256 `f7899ec3a563262bd1c36e0dfbf14dccb29b5203fee8f9f8a18a2852314bb4a7`. Excerpts from `SKILL.md` L18-24, L37-44, L57-77, L79, L87-90, L104-144, L146-149.
+- **Security review.** Retained focus, scope, evidence, the handoff template and the initial receiving check. Omitted the repository collector, persistent memory edits and transcript transfer. No session data is bundled.
+
+### telegram-bot-development
+
+- [Catalog package](../library/ops/telegram-bot-development/INDEX.md) · vendor · [nyxandro/telegram-bot-development-skill](https://github.com/nyxandro/telegram-bot-development-skill) · [MIT and credits](../library/ops/telegram-bot-development/vendor/LICENSE).
+- Commit `3d6c53739924957d35b3d1b327022ee5b0a10dfc`, tree `1a71b4259f49b531a04dca4b4ac01a7a53dd791d`, entry `telegram-bot-development/SKILL.md`.
+- Vendor SHA-256 `6b6bca86a46639a566aa58bd47bd0e91bbe39858d6866978f9484c5f8413db11`. Excerpts from `SKILL.md` L17, L21, L67-73, L77, L101-104, L106-107 and `review-checklist.md` L1, L11-18, L29-35 and `security-and-privacy.md` L1, L11-13, L15, L17-28 and `updates-and-delivery.md` L1-3, L7-26, L28-31, L35-38.
+- **Security review.** Selected version checks, delivery, privacy and review guidance. The protocol field names are public. No credential values, account identifiers, requests, documentation fetchers, client code or delivery helpers ship.

@@ -1,0 +1,37 @@
+{
+  "schema": 2,
+  "id": "decision-brief",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Compare existing workflows and open-source options before a requirements interview.",
+  "aliases": ["OSS comparison"],
+  "tags": {
+    "en": ["OSS", "decision brief", "requirements grill", "trade-offs", "research alternatives"],
+    "ru": ["записка для решения", "сравнение вариантов", "открытые решения", "подготовка к интервью"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/sglibiciuc/skills",
+    "commit": "ac97b3a824722fba3b81691eee2c6af073d9d72d",
+    "tree": "0a7ce4e82fde0b1b5eae495dcacb8fbe5937400c",
+    "entry": "skills/decision-brief/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "skills/decision-brief/SKILL.md",
+      "skills/decision-brief/references/branches.md",
+      "skills/decision-brief/references/contradiction.md",
+      "skills/decision-brief/references/critique.md",
+      "skills/decision-brief/references/framing.md",
+      "skills/decision-brief/references/research.md"
+    ],
+    "sha256": "cab90e1f5cc143a110b123f2ce2962fbe8f57b48f053edc4e74ffc6d741b1370"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

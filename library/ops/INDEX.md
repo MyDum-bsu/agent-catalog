@@ -13,3 +13,7 @@
 | Owner decisions | Check the decision ledger for an applicable precedent before asking the owner. | [owner-decisions/INDEX.md](owner-decisions/INDEX.md) |
 | Skill selection | Select relevant skills for a task by checking project dependencies, coverage and risk. | [skill-picker/INDEX.md](skill-picker/INDEX.md) |
 | Issue register | Track open findings, verify their current status and define the evidence needed for closure. | [issue-register/INDEX.md](issue-register/INDEX.md) |
+| Decision brief | Compare existing workflows and open-source options before a requirements interview. | [decision-brief/INDEX.md](decision-brief/INDEX.md) |
+| Production reconnaissance | Establish the deployed version and user impact before changes using read-only evidence. | [prod-recon/INDEX.md](prod-recon/INDEX.md) |
+| Session handoff | Prepare a clean handoff before context compaction and verify the starting point on receipt. | [session-handoff/INDEX.md](session-handoff/INDEX.md) |
+| Telegram bot development | Design and review Telegram bot webhook delivery, retries and authorization boundaries. | [telegram-bot-development/INDEX.md](telegram-bot-development/INDEX.md) |

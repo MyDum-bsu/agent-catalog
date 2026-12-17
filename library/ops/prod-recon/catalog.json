@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "prod-recon",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.1.0",
+  "entry": "SKILL.md",
+  "summary": "Establish the deployed version and user impact before changes using read-only evidence.",
+  "aliases": ["production recon"],
+  "tags": {
+    "en": ["production diagnostics", "read only", "incident triage", "release verification", "service health"],
+    "ru": ["проверка продакшена", "диагностика без изменений", "версия развёртывания", "состояние сервиса"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/nyxandro/prod-recon-skill",
+    "commit": "908e66c3a98233dd2f7015ae0194eacf33b4c971",
+    "tree": "dbfc0b8c3776dda9ee51b4c650c3ea3bb9b04f8d",
+    "entry": "prod-recon/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "prod-recon/SKILL.md"
+    ],
+    "sha256": "5c0cf588c8c9f31d8fa19b31dcffda688b182c070f82509f4e4e4ee72f8510ff"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 2,
+  "id": "telegram-bot-development",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Design and review Telegram bot webhook delivery, retries and authorization boundaries.",
+  "aliases": ["Telegram Bot API"],
+  "tags": {
+    "en": ["telegram bot development", "webhook delivery", "long polling", "duplicate updates", "bot handlers"],
+    "ru": ["разработка телеграм-бота", "вебхук", "повторные обновления", "обработка сообщений"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/nyxandro/telegram-bot-development-skill",
+    "commit": "3d6c53739924957d35b3d1b327022ee5b0a10dfc",
+    "tree": "1a71b4259f49b531a04dca4b4ac01a7a53dd791d",
+    "entry": "telegram-bot-development/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "telegram-bot-development/SKILL.md",
+      "telegram-bot-development/references/review-checklist.md",
+      "telegram-bot-development/references/security-and-privacy.md",
+      "telegram-bot-development/references/updates-and-delivery.md"
+    ],
+    "sha256": "6b6bca86a46639a566aa58bd47bd0e91bbe39858d6866978f9484c5f8413db11"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}
