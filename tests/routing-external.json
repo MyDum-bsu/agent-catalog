@@ -1,0 +1,16 @@
+{
+  "name": "External library packages",
+  "required_ids": ["avoid-ai-writing-russian", "visual-story"],
+  "cases": [
+    {"query": "очеловечить", "expect": "avoid-ai-writing-russian", "top_k": 1},
+    {"query": "humanizer RU", "expect": "avoid-ai-writing-russian", "top_k": 1},
+    {"query": "aiw_ru", "expect": "avoid-ai-writing-russian", "top_k": 1},
+    {"query": "avoid-ai-writing-russian", "expect": "avoid-ai-writing-russian", "top_k": 1},
+    {"query": "убрать ИИ-стиль", "expect": "avoid-ai-writing-russian", "top_k": 1},
+    {"query": "remove AI style", "expect": "avoid-ai-writing-russian", "top_k": 1},
+    {"query": "канцелярит", "expect": "avoid-ai-writing-russian", "top_k": 1},
+    {"query": "нейросетевые штампы", "expect": "avoid-ai-writing-russian", "top_k": 1},
+    {"query": "humanize Russian", "expect": "avoid-ai-writing-russian", "top_k": 1},
+    {"query": "Build a slide deck", "expect": "visual-story", "top_k": 1}
+  ]
+}

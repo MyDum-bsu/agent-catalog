@@ -18,6 +18,7 @@ Open only the preset and palette needed for the current document, then verify ou
 
 | Resource | Summary | File |
 |---|---|---|
+| Visual Story | Plan animated slide decks, keynotes and visual narratives. Lint a local deck offline. | [visual-story/INDEX.md](visual-story/INDEX.md) |
 | Palette Registry | Comparison table and machine-readable YAML files for 8 light, dark, and chart palettes | [palettes/INDEX.md](palettes/INDEX.md) |
 | Florilegium Rose Ornament (PDF) | Vector botanical vignette `17/rose` in `#486052` for LaTeX covers | [assets/florilegium-17-rose.pdf](assets/florilegium-17-rose.pdf) |
 | Florilegium Rose Ornament (PNG) | 300 DPI transparent PNG for HTML-to-Chromium PDF covers | [assets/florilegium-17-rose.png](assets/florilegium-17-rose.png) |

@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "id": "avoid-ai-writing-russian",
+  "tier": "library",
+  "cluster": "writing",
+  "discovery": "search",
+  "version": "2.2.0",
+  "entry": "SKILL.md",
+  "summary": "Review and edit Russian prose. Check that revisions preserve protected content.",
+  "aliases": ["aiw-ru", "humanizer ru"],
+  "tags": {
+    "en": ["humanize Russian", "remove AI style", "Russian prose"],
+    "ru": ["очеловечить", "убрать ии-стиль", "канцелярит", "нейросетевые штампы"]
+  },
+  "source": {
+    "mode": "external",
+    "repo": "https://github.com/ormeilu/avoid-ai-writing-russian",
+    "commit": "7f35809d54865fa3227d1109a63c2e5dd2580e7a",
+    "tree": "769f6a7bf59ba8d673d4af8cfbb59f2a7cac0284",
+    "entry": "skills/avoid-ai-writing-russian/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE", "NOTICE.md"]
+  },
+  "runtime": {
+    "kind": "uv",
+    "requires": ["uv==0.13.9", "python>=3.12"],
+    "lock": "uv.lock",
+    "sha256": "8beef2e5a4e73cffb08ed9ac01e23d749e9503e63355a49dc15f6bf7e2c1b25a",
+    "commands": {"scan": ["aiw-ru", "scan"], "validate": ["aiw-ru", "validate"]},
+    "hosts": ["worker", "laptop"]
+  },
+  "network": "deny",
+  "effects": "read"
+}

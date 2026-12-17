@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "visual-story",
+  "tier": "library",
+  "cluster": "design",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Build a slide deck, animated keynote or interactive visual story and check the deck offline.",
+  "aliases": ["animated presentation", "pitch deck"],
+  "tags": {
+    "en": ["slide deck", "keynote slides", "visual storytelling", "motion explainer", "scrollytelling"],
+    "ru": ["презентация", "презентацию с анимацией", "слайды", "визуальная история"]
+  },
+  "source": {
+    "mode": "external",
+    "repo": "https://github.com/smixs/visual-story",
+    "commit": "963accd6eb37888e54adfbe8ea211a4c0ed80565",
+    "tree": "244a14fcbc43c622b25736210e5e499c71cdd766",
+    "entry": "visual-story/SKILL.md",
+    "license": "CC-BY-4.0",
+    "notices": ["LICENSE", "NOTICE"]
+  },
+  "runtime": {
+    "kind": "python",
+    "requires": ["python>=3.9"],
+    "commands": {"lint": ["python3", "${ENTRY_DIR}/scripts/story-lint.py"]},
+    "hosts": ["worker"]
+  },
+  "network": "deny",
+  "effects": "read"
+}
