@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "matt-to-tickets",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Split a spec into atomic tickets with testable outcomes and explicit dependencies.",
+  "aliases": [],
+  "tags": {
+    "en": ["ticket breakdown", "vertical slices", "blocking dependencies", "implementation tasks"],
+    "ru": ["разбить спецификацию", "атомарные задачи", "зависимости тикетов"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

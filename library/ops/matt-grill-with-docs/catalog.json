@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "matt-grill-with-docs",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Identify open requirements and document design decisions during an interview.",
+  "aliases": [],
+  "tags": {
+    "en": ["requirements interview", "grill with docs", "domain glossary", "decision records"],
+    "ru": ["уточнение требований", "интервью по документации", "словарь проекта"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "matt-code-review",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Compare a change with its specification and the repository's review checklist.",
+  "aliases": [],
+  "tags": {
+    "en": ["structured code review", "checklist", "standards compliance", "specification coverage"],
+    "ru": ["чек-лист ревью", "проверка соответствия кода", "стандарты проекта"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

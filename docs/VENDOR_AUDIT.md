@@ -23,3 +23,33 @@ These packages retain the complete source tree and its notices in a private, off
 - Visual Story © 2025–2026 [Serge Shima](https://sergeshima.com) ([channel](https://t.me/aimastersme), [AI Masters](https://aimasters.me)). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [pinned LICENSE](https://github.com/smixs/visual-story/blob/963accd6eb37888e54adfbe8ea211a4c0ed80565/LICENSE) and [NOTICE with third-party credits](https://github.com/smixs/visual-story/blob/963accd6eb37888e54adfbe8ea211a4c0ed80565/NOTICE). The local guide summarizes the workflow and restricts execution. The external tree is unmodified.
 - `visual-story/scripts/story-lint.py` SHA-256 `e5a2261083755b9e01089f2e8a2b19a7ffc23212e8a3735fd230671218d484d1`. This standard-library script has no dependency lock. Preparation pins the script and Python interpreter by digest.
 - **Security review.** Only `lint` is enabled, read-only on worker with Python 3.9 or later. Require a nonempty deck and a positive file count alongside exit 0 and PASS. The 15 primary references, keynote kit, fonts, gallery and other tools stay external. No redistribution of assets. Deployment helpers including `visual-story/keynote/scripts/deploy.sh` are disabled.
+
+## Archived Matt skills
+
+The four laptop snapshots contain only `SKILL.md` and `agents/openai.yaml`. Neither file provides a redistribution grant, a verifiable repository URL or an upstream commit. The tree IDs below are Git SHA-1 fingerprints reconstructed from those two regular files at mode `100644`. They identify inputs without claiming a source revision.
+
+Only original descriptions and search metadata ship under the catalog's [MIT license](../LICENSE). The archive content remains unlicensed for this import. No copied prose, agent configuration, commands or network access are included.
+
+### matt-grill-with-docs
+
+- [Catalog package](../library/ops/matt-grill-with-docs/INDEX.md) · local metadata only · archive `laptop-archive-matt/matt-grill-with-docs/`.
+- Reconstructed tree `db6009d916f8d74b8867fe34b4f68a929905c44f`, `SKILL.md` SHA-256 `e0644ca19b748302063fe3b8f9da3642fc441f0e9a87d525351e13390550b107`.
+- **License and security review.** No upstream license. The interview and documentation prompts stay private. The entry cannot start an interview or edit project records.
+
+### matt-to-spec
+
+- [Catalog package](../library/ops/matt-to-spec/INDEX.md) · local metadata only · archive `laptop-archive-matt/matt-to-spec/`.
+- Reconstructed tree `47918eb4dfcf10e615168384bfb1d25f28c1314a`, `SKILL.md` SHA-256 `62c19abab30d54647395ce0f55fe1134b3e30856a2249e2ca791616ebf28d455`.
+- **License and security review.** No upstream license. The original template and tracker instructions are excluded. No conversation is stored and no draft is published.
+
+### matt-to-tickets
+
+- [Catalog package](../library/ops/matt-to-tickets/INDEX.md) · local metadata only · archive `laptop-archive-matt/matt-to-tickets/`.
+- Reconstructed tree `f3c4f30013b219644e44a2e9b86c2e4209328011`, `SKILL.md` SHA-256 `548ac7e5ed33b5675fcc7142984aaa5dc44a2975a9727a8856b0a6cf0704a671`.
+- **License and security review.** No upstream license. The ticket template and publication workflow are excluded. No issues or dependency links are created.
+
+### matt-code-review
+
+- [Catalog package](../library/ops/matt-code-review/INDEX.md) · local metadata only · archive `laptop-archive-matt/matt-code-review/`.
+- Reconstructed tree `d0348c4d86cc46e8c564aab5bee97ce47239a024`, `SKILL.md` SHA-256 `f13b0c3b34604e96ac232d94196107a1907e6f172b78bba28871df1e18e35f40`.
+- **License and security review.** No upstream license. The archived reviewer prompts and delegation instructions are excluded. The record cannot inspect a workspace or start reviewers.

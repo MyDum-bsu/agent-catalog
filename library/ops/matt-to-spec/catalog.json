@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "matt-to-spec",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Turn agreed requirements and interview answers into a draft specification.",
+  "aliases": [],
+  "tags": {
+    "en": ["grill answers", "spec drafting", "acceptance criteria", "requirements synthesis"],
+    "ru": ["из ответов в спецификацию", "техническое задание", "критерии приёмки"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}
