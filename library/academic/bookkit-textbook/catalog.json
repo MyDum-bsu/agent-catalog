@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "bookkit-textbook",
+  "tier": "library",
+  "cluster": "academic",
+  "discovery": "search",
+  "version": "2.0.0",
+  "entry": "SKILL.md",
+  "summary": "Typeset an illustrated A4 textbook with Bookkit and check its mathematics, page layout and embedded fonts.",
+  "aliases": ["bookkit"],
+  "tags": {
+    "en": [
+      "textbook",
+      "typeset",
+      "calculus",
+      "course handbook",
+      "Ligne-Claire",
+      "KaTeX",
+      "layout gate"
+    ],
+    "ru": ["учебник", "сверстай", "вёрстка", "анализу", "пособие", "проверка формул"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {
+    "kind": "tool",
+    "requires": ["engine-v2", "Playwright Chromium", "KaTeX", "Poppler", "SymPy"],
+    "commands": {"build": ["bookkit-build"], "layout-gate": ["bookkit-layout-gate"]},
+    "hosts": ["worker"]
+  },
+  "network": "deny",
+  "effects": "workspace"
+}

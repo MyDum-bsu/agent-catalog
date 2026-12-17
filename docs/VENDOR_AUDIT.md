@@ -202,3 +202,28 @@ The three local guides below retain the catalog content from [the original impor
 - Vendor SHA-256 `95e397bf52c0fcd83df9a1e73d54ab08bc10ac8fb27a51628394438709cafcd7`.
 - Visual Skills © 2026 [Serge Shima](https://sergeshima.com). See the [notice and third-party credits](../library/design/visual-skills/vendor/NOTICE) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The catalog import at `7fb847200e40b54f532a1fb73cbf7f2abdb8ebef` matches all 26 upstream image files. The guide and 25 references moved intact under `vendor/image/`. The license text omits a trailing blank line. A local entry preserves `image` as an alias. No equivalence with another archive is assumed.
 - **Security review.** Only the image material and notices are included. No video package, plugin configuration, network access or generation commands.
+
+## Academic guides
+
+Worker snapshots are authoritative for this import. Unless an upstream revision is given, a reconstructed tree records the staged input with Git file modes and the entry digest covers the input before edits. These identifiers describe content, not upstream commits. The [MIT license](../LICENSE) applies to catalog-authored material. Private programs, data, environments and service bindings remain on their hosts.
+
+### bookkit-textbook
+
+- [Catalog package](../library/academic/bookkit-textbook/INDEX.md) · local · `worker-skills/bookkit-textbook/`.
+- Reconstructed tree `bd5ece7f8407f2f9d3ed78740dd20f654a3750cc`, `SKILL.md` SHA-256 `814974fac4a06351dc0da9738f3edc32f4f4afde1572c9b6dc0d37a670b4e25b`.
+- **License and security review.** Local publishing workflow under MIT. The worker design template (`539d0b732f7f641079bf901683cbc801d8658d0f2a5a5083b0c9e3724a62f3bb`) and layout contract (`615df7929463b38401250dfc50b3e6e67d32e5f5f63a35eb026b17f405bb5134`) are unchanged. The guide keeps its design credit and replaces private engine and pilot paths with worker bindings.
+- Only offline `build` and `layout-gate` operations in a writable workspace are declared. No course drafts, engine, virtual environment, fonts, PDF or other generated output ships.
+
+### interview-coach-study
+
+- [Catalog package](../library/academic/interview-coach-study/INDEX.md) · local · `worker-skills/interview-coach-study/`.
+- Reconstructed tree `a171ac7c4fc9a432165f264720e5567e94b025bd`, `SKILL.md` SHA-256 `87664ded76c24a7c8d371099744be827f78507803614bdc0b2d3fb5e54886565`.
+- **License and security review.** Local MIT guide to the native coach MCP interface. Kept the placement, oral rubric and scheduling workflow. Removed personal pack names, web endpoint, database path and host configuration. The catalog cannot access the MCP service, log attempts or send grades.
+
+### lean-verify
+
+- [Catalog package](../library/academic/lean-verify/INDEX.md) · vendor · [hirosassa/lean-verify](https://github.com/hirosassa/lean-verify) · [MIT and credits](../library/academic/lean-verify/vendor/LICENSE).
+- Commit `4ab3c516e2e118c16bb0d05db87dc87188ee1a77`, tree `c9ca4fd0fde1f7d32af5dc99beb6e6a86b3530c1`, entry `skills/lean-verify/SKILL.md`.
+- Vendor SHA-256 `89c032e6482bbdfe1c8a718a7064c12784c173fe5d6b34aa9101e1e2fa45f4fd`.
+- All nine files in `worker-skills/lean-verify/` matched the upstream blobs before adaptation. Worker tree `9a45ff4a2fce685a59a758e47c8532e79d9517ef`. The upstream license is included in full.
+- **Security review.** Preserved two examples and four references. Replaced the installer section in `setup.md` with an offline prerequisite and used explicit Bash invocation there and in the test runner. Both shell files ship without executable bits. The deliberate failing theorem demonstrates an overflow. No installation, project change or Lean execution is bound.

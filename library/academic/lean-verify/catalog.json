@@ -1,0 +1,40 @@
+{
+  "schema": 2,
+  "id": "lean-verify",
+  "tier": "library",
+  "cluster": "academic",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Use Lean 4 to find counterexamples and prove that two implementations agree under stated assumptions.",
+  "aliases": ["Lean 4"],
+  "tags": {
+    "en": ["formal verification", "Lean theorem prover", "proof", "bit vectors", "bv_decide", "optimization equivalence"],
+    "ru": ["формальная проверка", "доказательство", "контрпример", "переполнение", "эквивалентность программ"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/hirosassa/lean-verify",
+    "commit": "4ab3c516e2e118c16bb0d05db87dc87188ee1a77",
+    "tree": "c9ca4fd0fde1f7d32af5dc99beb6e6a86b3530c1",
+    "entry": "skills/lean-verify/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "skills/lean-verify/SKILL.md",
+      "skills/lean-verify/assets/examples/bv_overflow_and_strength_reduction.lean",
+      "skills/lean-verify/assets/examples/induction_decide_omega.lean",
+      "skills/lean-verify/references/bug-hunting.md",
+      "skills/lean-verify/references/perf-equivalence.md",
+      "skills/lean-verify/references/setup.md",
+      "skills/lean-verify/references/tactics.md",
+      "skills/lean-verify/scripts/check_lean.sh",
+      "skills/lean-verify/scripts/test_check_lean.sh"
+    ],
+    "sha256": "89c032e6482bbdfe1c8a718a7064c12784c173fe5d6b34aa9101e1e2fa45f4fd"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

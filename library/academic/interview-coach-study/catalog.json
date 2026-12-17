@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "interview-coach-study",
+  "tier": "library",
+  "cluster": "academic",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Practice ML interview questions with Socratic prompts, prerequisite placement and spaced repetition.",
+  "aliases": ["interview coach", "lh-interview-coach"],
+  "tags": {
+    "en": ["mock interview", "oral exam", "adaptive placement", "FIRe", "FSRS-6", "interview prep"],
+    "ru": ["собеседование", "устный экзамен", "тренировка вопросов", "повторение материала"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}
