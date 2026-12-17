@@ -44,7 +44,7 @@
       "skills/skill-conductor/scripts/test_smoke.py",
       "skills/skill-conductor/scripts/utils.py"
     ],
-    "sha256": "1a26624e5948e7c3bc2b8faadfae9622777bf59609502cac6f7ef56383c4eef4"
+    "sha256": "e4287fcf2ed5cb6d6724c104e777c04bcec71e6b1d7b62436a8927e1632e72f3"
   },
   "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
   "network": "deny",

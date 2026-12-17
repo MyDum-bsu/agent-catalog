@@ -18,7 +18,7 @@ Collect a few real requests the skill should handle and nearby requests it shoul
 
 **Run benchmarks only on explicit request.** Agree on the inputs, budget, environment and outputs first. No live model client, provider loop, installation or deployment is enabled. The catalog serves this material as text and never executes its resources.
 
-For an authorized offline check, use a clean disposable copy of `vendor/skills/skill-conductor/` with Python 3.10 or later and PyYAML already installed. Use only reviewed, public fixtures without links, secrets or transcripts. Keep outputs outside the skill. The local smoke tests create temporary examples and an archive.
+For an authorized offline check, use a clean disposable copy of `vendor/skills/skill-conductor/` with Python 3.10 or later and PyYAML already installed. The viewer smoke test also uses Node.js with no extra packages. Use only reviewed, public fixtures without links, secrets or transcripts. Keep outputs outside the skill. The local smoke tests create temporary examples and an archive.
 
 ```sh
 python3 scripts/test_smoke.py

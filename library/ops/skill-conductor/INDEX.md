@@ -34,5 +34,5 @@
 - [Check a skill header](vendor/skills/skill-conductor/scripts/quick_validate.py)
 - [Score previously recorded trigger observations](vendor/skills/skill-conductor/scripts/run_eval.py)
 - [Make a stratified holdout split](vendor/skills/skill-conductor/scripts/run_loop.py)
-- [Run the nine offline smoke tests](vendor/skills/skill-conductor/scripts/test_smoke.py)
+- [Run the offline smoke tests](vendor/skills/skill-conductor/scripts/test_smoke.py)
 - [Read a skill description](vendor/skills/skill-conductor/scripts/utils.py)
