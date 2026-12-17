@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "mr-add-album",
+  "tier": "library",
+  "cluster": "media",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Plan an album restoration, compare source editions and resume a previously authorized music job.",
+  "aliases": ["add-album"],
+  "tags": {
+    "en": ["music restoration", "add album", "restore audio", "album mastering", "resume audio job"],
+    "ru": ["добавить альбом", "реставрация аудио", "мастеринг", "восстановить запись"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

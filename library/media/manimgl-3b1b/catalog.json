@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "id": "manimgl-3b1b",
+  "tier": "library",
+  "cluster": "media",
+  "discovery": "search",
+  "version": "1.7.2",
+  "entry": "SKILL.md",
+  "summary": "Render a math animation with ManimGL on the worker and inspect the local video with ffprobe.",
+  "aliases": ["manimgl", "3b1b"],
+  "tags": {
+    "en": ["render math animation", "ManimGL", "mathematical visualization", "3Blue1Brown", "3D scene", "wgpu"],
+    "ru": ["отрисуй", "математическую анимацию", "математическая анимация", "рендер сцены", "анимацию"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {
+    "kind": "tool",
+    "requires": ["render-and-sync.sh", "ManimGL==1.7.2", "wgpu", "TeX", "FFmpeg", "ffprobe"],
+    "commands": {"render": ["manim-render", "--no-upload", "--no-sync"]},
+    "hosts": ["worker"]
+  },
+  "network": "deny",
+  "effects": "workspace"
+}

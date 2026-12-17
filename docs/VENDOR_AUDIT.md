@@ -227,3 +227,20 @@ Worker snapshots are authoritative for this import. Unless an upstream revision 
 - Vendor SHA-256 `89c032e6482bbdfe1c8a718a7064c12784c173fe5d6b34aa9101e1e2fa45f4fd`.
 - All nine files in `worker-skills/lean-verify/` matched the upstream blobs before adaptation. Worker tree `9a45ff4a2fce685a59a758e47c8532e79d9517ef`. The upstream license is included in full.
 - **Security review.** Preserved two examples and four references. Replaced the installer section in `setup.md` with an offline prerequisite and used explicit Bash invocation there and in the test runner. Both shell files ship without executable bits. The deliberate failing theorem demonstrates an overflow. No installation, project change or Lean execution is bound.
+
+## Media guides
+
+The worker snapshots identify the local workflows. The [MIT license](../LICENSE) covers the catalog guides. The rendering environment, music library and project tools remain under their own management.
+
+### manimgl-3b1b
+
+- [Catalog package](../library/media/manimgl-3b1b/INDEX.md) · local · `worker-skills/manimgl-3b1b/`.
+- Reconstructed tree `b69fca56911b37130693aba42a1b0d5b8588809d`, `SKILL.md` SHA-256 `df7e41d9bfbc87d8fd7360a20143c4e6972c1547cc1e7db833b8de9702043610`.
+- **License and security review.** The worker guide and both references inform the MIT catalog package. Retained the scene patterns with the private host removed. Replaced remote dispatch, system installation, project paths and default sync instructions with a local preview and verification procedure. No engine, scene archive, backup or video is included.
+- Only `render` on the worker is declared. The private adapter must enforce `--no-upload`, map it to the native `--no-sync` setting, serialize the TeX cache and check the local MP4. The network is denied.
+
+### mr-add-album
+
+- [Catalog package](../library/media/mr-add-album/INDEX.md) · local · `worker-skills/mr-add-album/`.
+- Reconstructed tree `b43eaee1e2c5817d32bfdbb22cae1cd83897b21b`, `SKILL.md` SHA-256 `8fd79b2f9919d7063505e19126eefd5cb970d7adb1fdab6906258f4f9bba68e2`.
+- **License and security review.** Local MIT summary with the original `add-album` name as an alias. Kept edition selection, recovery and listening checks. No acquisition, credentials, media files, external critic, budget configuration, installer or storage binding is included. The [eight related names](../library/media/INDEX.md) remain project-owned references, including the unresolved `restore-status` link.
