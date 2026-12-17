@@ -8,10 +8,10 @@ index ef0d72e..ca5d585 100644
 -description: Search, read, and add entries in the local agent-catalog (reusable playbooks, document templates, color palettes, and technical notes). Use when looking up stored reference material or saving a reusable note or template to the catalog.
 +description: Find and read reusable guides in English or Russian.
  ---
-
+ 
 -# Catalog Router
 +# Catalog router
-
+ 
 -Fetch stored reference material on demand instead of loading the library into context.
 +<!-- catalog:begin -->
 +Find reusable skills before answering or assuming absence. Run catalog search "<intent>" then catalog show <id>. Read the full match.
@@ -23,10 +23,10 @@ index ef0d72e..ca5d585 100644
 +media медиа animation audio
 +inbox заметки standards
 +<!-- catalog:end -->
-
+ 
 -## Search and read
 +## Find a guide
-
+ 
 -1. Search by keyword first:
 -   ```bash
 -   catalog search "<keywords>" --limit 10
@@ -37,10 +37,10 @@ index ef0d72e..ca5d585 100644
 +- Open the best one or two matches in full. Use `catalog show <id> --resource <name>` for a listed resource and `catalog show <id> --path` for the entry path.
 +- For ambiguous editing requests, infer the language from the text or ask. Use explicit-only styles only when requested by ID or alias.
 +- Check readiness before acting. You can read the guide offline even when a binding or dependency is missing. Report the missing prerequisite and stop before execution. Discovery grants no permission to install tools or contact services.
-
+ 
 -## Add or update an entry
 +## Save a reusable entry
-
+ 
 -When asked to store a reusable note, template, palette, or playbook in `library/<cluster>/`, run:
 -
 -```bash
@@ -97,13 +97,13 @@ index c332bc0..a683649 100644
 -description: Document, PDF, chart, and color-palette standards stored in agent-catalog. Use when designing, typesetting, or reviewing an A4 PDF report, monograph, technical explainer, or SVG chart.
 +description: Find PDF, chart, and palette standards.
  ---
-
+ 
 -# Design Router
 +# Design router
-
+ 
 -Load only the preset and palette needed for the current document.
 +For a report, monograph, slide deck, or chart, start with the intended format and audience.
-
+ 
 -1. Inspect available presets, palettes, and assets:
 -   ```bash
 -   catalog list design
@@ -140,10 +140,10 @@ index 0000000..565e3e0
 +}
 diff --git a/active/sdlc-router/SKILL.md b/active/sdlc-router/SKILL.md
 new file mode 100644
-index 0000000..0992d1c
+index 0000000..8e30485
 --- /dev/null
 +++ b/active/sdlc-router/SKILL.md
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,35 @@
 +---
 +name: sdlc-router
 +description: Route software changes through planning, review, and acceptance.
@@ -152,12 +152,19 @@ index 0000000..0992d1c
 +# Software delivery
 +
 +Read `catalog show team-lead-contract` in full. Choose by project enrollment.
-+Use workflow names when consulting Wave 1, where the mode letters are reversed.
 +
 +1. Check the request against repository rules, existing decisions, and the implementation. Resolve open choices with the owner.
 +2. Define acceptance tests, failure cases, rollback, and atomic tickets with explicit allowed paths.
 +
-+## Mode A — standalone chat
++## Mode A — Darkfactory (`dfc`)
++
++Use this path for enrolled projects. If the controller is unavailable, report `blocked`.
++
++3. Run `dfc spec-review` and resolve findings against the pinned spec. Use `dfc decide` for owner decisions.
++4. Run `dfc enqueue` with the approved plan. Workers use isolated worktrees and run L1, scope, and hygiene checks.
++5. Verify independent parallel 5A and 5B approvals and the exact candidate's `book.Proof` in `book.db`.
++
++## Mode B — standalone chat
 +
 +Use this path for ad hoc work outside the factory.
 +
@@ -166,14 +173,6 @@ index 0000000..0992d1c
 +5. Run two blind `review` reviewers in parallel on the same SHA for behavior and spec compliance, and for tests and standards. Include `fable-review`. Without independent review, report `blocked` and never self-approve.
 +
 +Keep evidence in a private `.sdlc-evidence/` directory outside Git.
-+
-+## Mode B — Darkfactory (`dfc`)
-+
-+Use this path for enrolled projects. If the controller is unavailable, report `blocked`.
-+
-+3. Run `dfc spec-review` and resolve findings against the pinned spec. Use `dfc decide` for owner decisions.
-+4. Run `dfc enqueue` with the approved plan. Workers use isolated worktrees and run L1, scope, and hygiene checks.
-+5. Verify independent parallel 5A and 5B approvals and the exact candidate's `book.Proof` in `book.db`.
 +
 +## Fast-track and acceptance
 +
@@ -217,24 +216,24 @@ index 8750559..56bdb1f 100644
 +| `bsu-cabinet` | [Instructions](../library/academic/bsu-cabinet/SKILL.md) and [map](../library/academic/bsu-cabinet/cabinet-map.md) are listed in the [package index](../library/academic/bsu-cabinet/INDEX.md). Separate `bsu-cabinet-skill` revision `af08978` provides the `bsu-cabinet/` Python 3.12+ uv project and `bsu-auth`, `bsu-http`, `bsu-dump`. Avoid the upstream installer during sync because it also changes links. | Offline parse a synthetic HTML table and workbook. Missing tools must disable operations. For a future authorized session require explicit authentication, preview, owner confirmation per change and read-back. Preserve the native write guard. Never index cookies, SMS, audit logs or portal data. |
  | `manimgl-3b1b` | Keep `SKILL.md`, `references/3b1b-patterns.md` and `references/cloud-cube-ops.md`. Bind worker render wrapper `~/manim-cube/bin/render-and-sync.sh`, ManimGL 1.7.2, wgpu, TeX, FFmpeg and ffprobe. | Serialize access to the TeX cache. Render a short synthetic scene with `--low --no-sync` and check frames, duration and dimensions. Reject ManimCE, concurrent renders and hub builds. No upload. |
  | `session-recall` | A single guide delegates to `~/.local/bin/session-recall`. Keep service configuration, auth and transcripts private. Use a sanitized local wrapper and explicit network grant. | A future authorized `stats` probe must return the expected schema. An offline request returns a service-unavailable state, never a fabricated empty history. Neither queries nor responses enter the catalog index. |
-
+ 
 diff --git a/library/academic/INDEX.md b/library/academic/INDEX.md
 index 4de3830..f68636d 100644
 --- a/library/academic/INDEX.md
 +++ b/library/academic/INDEX.md
 @@ -1,6 +1,9 @@
  # Academic
-
+ 
 +<!-- catalog-map {"cluster":"academic","hint_ru":"учёба БГУ","hint_en":"books proofs"} -->
 +
  Use this cluster for teaching tools, textbooks, study guides, and formal proofs.
-
+ 
  | Entry | Summary | File |
  |---|---|---|
 +| BSU teacher portal | Read the BSU teacher portal guide and parse saved HTML tables offline. | [bsu-cabinet/INDEX.md](bsu-cabinet/INDEX.md) |
 diff --git a/library/academic/bsu-cabinet/INDEX.md b/library/academic/bsu-cabinet/INDEX.md
 new file mode 100644
-index 0000000..73cc875
+index 0000000..e9eb6a9
 --- /dev/null
 +++ b/library/academic/bsu-cabinet/INDEX.md
 @@ -0,0 +1,13 @@
@@ -244,7 +243,7 @@ index 0000000..73cc875
 +- [Portal sections and data formats](cabinet-map.md)
 +- [Catalog metadata and offline operation](catalog.json)
 +
-+The catalog exposes only offline HTML parsing on a worker with a verified `bsu-dump` binding.
++The catalog supports offline HTML parsing on both `worker` and `laptop`. Each host needs its own verified `bsu-dump` binding.
 +Run `catalog run bsu-cabinet parse -- sample.html` on a synthetic table and check the JSON headers and cell values.
 +If the tool is unbound, stop at `needs-binding`. Never install tools, sign in, or contact the portal during lookup or parsing.
 +
@@ -261,7 +260,7 @@ rename from active/bsu-cabinet/cabinet-map.md
 rename to library/academic/bsu-cabinet/cabinet-map.md
 diff --git a/library/academic/bsu-cabinet/catalog.json b/library/academic/bsu-cabinet/catalog.json
 new file mode 100644
-index 0000000..d92b00b
+index 0000000..57ba813
 --- /dev/null
 +++ b/library/academic/bsu-cabinet/catalog.json
 @@ -0,0 +1,24 @@
@@ -284,7 +283,7 @@ index 0000000..d92b00b
 +    "kind": "tool",
 +    "requires": ["bsu-dump"],
 +    "commands": {"parse": ["bsu-dump", "html"]},
-+    "hosts": ["worker"]
++    "hosts": ["worker", "laptop"]
 +  },
 +  "network": "deny",
 +  "effects": "read"
@@ -295,11 +294,11 @@ index 7050689..8dc0195 100644
 +++ b/library/design/INDEX.md
 @@ -1,5 +1,7 @@
  # Design and Publishing Catalog (`library/design/INDEX.md`)
-
+ 
 +<!-- catalog-map {"cluster":"design","hint_ru":"дизайн","hint_en":"slides PDF"} -->
 +
  Open only the preset and palette needed for the current document, then verify output against `pdf-craft-checklist.md`.
-
+ 
  ## A4 PDF Presets
 diff --git a/library/inbox/INDEX.md b/library/inbox/INDEX.md
 index e53f1f4..2738a15 100644
@@ -307,7 +306,7 @@ index e53f1f4..2738a15 100644
 +++ b/library/inbox/INDEX.md
 @@ -1,5 +1,7 @@
  # Cluster Index: `inbox` (`library/inbox/INDEX.md`)
-
+ 
 +<!-- catalog-map {"cluster":"inbox","hint_ru":"заметки","hint_en":"standards"} -->
 +
  | Entry | Summary | File |
@@ -319,11 +318,11 @@ index c692dba..75cde6a 100644
 +++ b/library/media/INDEX.md
 @@ -1,5 +1,7 @@
  # Media
-
+ 
 +<!-- catalog-map {"cluster":"media","hint_ru":"медиа","hint_en":"animation audio"} -->
 +
  Use this cluster for animation, audio production, and video workflows.
-
+ 
  | Entry | Summary | File |
 diff --git a/library/ops/INDEX.md b/library/ops/INDEX.md
 index 82f860e..9f2734a 100644
@@ -331,7 +330,7 @@ index 82f860e..9f2734a 100644
 +++ b/library/ops/INDEX.md
 @@ -1,5 +1,7 @@
  # Operations
-
+ 
 +<!-- catalog-map {"cluster":"ops","hint_ru":"сессии разработка","hint_en":"SDLC recall tools"} -->
 +
  | Entry | Summary | File |
@@ -343,7 +342,7 @@ index af73245..2c6ec4c 100644
 +++ b/library/research/INDEX.md
 @@ -1,5 +1,7 @@
  # Cluster Index: `research` (`library/research/INDEX.md`)
-
+ 
 +<!-- catalog-map {"cluster":"research","hint_ru":"поиск","hint_en":"forecasts"} -->
 +
  | Entry | Summary | File |
@@ -355,19 +354,19 @@ index b21d836..95b46a8 100644
 +++ b/library/writing/INDEX.md
 @@ -1,5 +1,7 @@
  # Writing
-
+ 
 +<!-- catalog-map {"cluster":"writing","hint_ru":"текст","hint_en":"humanizer RU"} -->
 +
  Use this cluster for editing prose, choosing a style guide, and checking revisions.
-
+ 
  | Entry | Summary | File |
 diff --git a/scripts/lint.py b/scripts/lint.py
-index 64c20ef..f71fd52 100755
+index 64c20ef..b489595 100755
 --- a/scripts/lint.py
 +++ b/scripts/lint.py
 @@ -2,31 +2,35 @@
  """Deterministic linter and secret guard for agent-catalog.
-
+ 
  Checks:
 -  1. Active skill budget: active/ contains <= MAX_ACTIVE_SKILLS (12).
 -  2. Valid YAML frontmatter (name + description, single- or multi-line) on every
@@ -385,9 +384,9 @@ index 64c20ef..f71fd52 100755
       or OAuth token formats across text files.
 +  6. Schema 2 packages, unique names, source audits and the rendered startup map.
  """
-
+ 
  from __future__ import annotations
-
+ 
 +import hashlib
 +import json
  import re
@@ -396,7 +395,7 @@ index 64c20ef..f71fd52 100755
 +from datetime import date
  from pathlib import Path
 +from urllib.parse import urlsplit
-
+ 
  ROOT = Path(__file__).resolve().parent.parent
  MAX_ACTIVE_SKILLS = 12
 -MAX_ROUTER_LINES = 80
@@ -408,11 +407,11 @@ index 64c20ef..f71fd52 100755
 +IGNORED_DIRS = {".git", ".catalog-add", ".venv", "venv", "node_modules", "__pycache__"}
  IGNORED_FILES = {".DS_Store"}
  TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".py", ".sh", ".json", ".toml", ".txt", ".css", ".js", ".ts"}
-
+ 
 @@ -43,6 +47,24 @@ SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
  FORBIDDEN_FILENAMES = {".env", ".env.local", ".env.production", "id_rsa", "id_ed25519", "credentials.json"}
  FORBIDDEN_SUFFIXES = {".pem", ".key"}
-
+ 
 +# Match internal/schema and internal/lint/startup.go without a Go installation.
 +CLUSTERS = ("writing", "design", "research", "academic", "ops", "media", "inbox")
 +ACTIVE_CLUSTERS = {"catalog-router": "ops", "design-router": "design", "sdlc-router": "ops"}
@@ -431,13 +430,13 @@ index 64c20ef..f71fd52 100755
 +    r"(?:-([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*))?(?:\+[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*)?"
 +)
 +
-
+ 
  def is_ignored(path: Path) -> bool:
      rel_parts = path.relative_to(ROOT).parts
-@@ -54,136 +76,563 @@ def strip_code(text: str) -> str:
+@@ -54,136 +76,572 @@ def strip_code(text: str) -> str:
      return INLINE_CODE_RE.sub("", text)
-
-
+ 
+ 
 +def require(ok: object, message: str) -> None:
 +    if not ok:
 +        raise ValueError(message)
@@ -490,6 +489,7 @@ index 64c20ef..f71fd52 100755
 +    r"[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}(?:[Tt ].*)?", re.I
 +)
 +HEADER_KEYS = {"name", "description", "license", "compatibility", "metadata"}
++BLOCK_SCALAR = re.compile(r"[|>][+-]?(?:\s+#.*)?")
 +
 +
 +def header_string(raw: str) -> str:
@@ -539,16 +539,23 @@ index 64c20ef..f71fd52 100755
 +def header_blocks(lines: list[str]) -> dict[str, list[str]]:
 +    blocks: dict[str, list[str]] = {}
 +    key = ""
++    in_scalar = False
 +    for line in lines:
-+        if not line.strip() or line.lstrip().startswith("#"):
++        if not line.strip():
 +            continue
 +        if line.startswith(" "):
++            # An indented hash is text in a block scalar and a comment in a mapping.
++            if not in_scalar and line.lstrip().startswith("#"):
++                continue
 +            require(key, "unexpected indented field")
 +            blocks[key].append(line)
++            continue
++        if line.startswith("#"):
 +            continue
 +        key, value = header_pair(line)
 +        require(key in HEADER_KEYS and key not in blocks, "unknown or duplicate frontmatter key")
 +        blocks[key] = [value]
++        in_scalar = BLOCK_SCALAR.fullmatch(value) is not None
 +    return blocks
 +
 +
@@ -585,7 +592,8 @@ index 64c20ef..f71fd52 100755
 +    for key, (value, *lines) in header_blocks(raw.split("\n")).items():
 +        if key == "metadata":
 +            check_metadata(value, lines)
-+        elif re.fullmatch(r"[|>][+-]?(?:\s+#.*)?", value):
++        elif BLOCK_SCALAR.fullmatch(value):
++            require(key != "name", "frontmatter name must be written on one line")
 +            meta[key] = " ".join(line.strip() for line in lines)
 +        else:
 +            require(not lines, "use a block scalar for multiline text")
@@ -594,8 +602,8 @@ index 64c20ef..f71fd52 100755
 +    description = meta.get("description", "")
 +    require(description.strip() and len(description) <= 1024, "missing or invalid frontmatter description")
      return meta
-
-
+ 
+ 
 -def main() -> int:
 -    errors: list[str] = []
 -    self_path = Path(__file__).resolve()
@@ -704,10 +712,7 @@ index 64c20ef..f71fd52 100755
 +        sha = runtime.get("sha256")
 +        require(relative_path(runtime.get("lock")), "expected a relative runtime lock path")
 +        require(one_line(sha) and re.fullmatch("[0-9a-f]{64}", sha), "invalid runtime lock SHA-256")
-
--    # 1. Secret guard across repository files
--    for p in sorted(ROOT.rglob("*")):
--        if is_ignored(p) or not p.is_file():
++
 +
 +def check_runtime(runtime: dict) -> None:
 +    fields(runtime, "kind requires commands hosts", "lock sha256")
@@ -781,7 +786,10 @@ index 64c20ef..f71fd52 100755
 +                folders.add(skill.parent)
 +    return folders
 +
-+
+ 
+-    # 1. Secret guard across repository files
+-    for p in sorted(ROOT.rglob("*")):
+-        if is_ignored(p) or not p.is_file():
 +def check_skill(folder: Path, body: str) -> str:
 +    require(body, "missing SKILL.md for package or catalog.json")
 +    name = parse_frontmatter(body)["name"]
@@ -946,12 +954,12 @@ index 64c20ef..f71fd52 100755
 +        except (OSError, ValueError):
 +            errors.append(f"Cannot read Markdown file: {path.relative_to(ROOT)}")
 +    return markdown
-+
-
+ 
 -    for skill_dir in active_skills:
 -        sf = skill_dir / "SKILL.md"
 -        if not sf.exists():
 -            errors.append(f"Missing SKILL.md in active/{skill_dir.name}")
++
 +def check_active(errors: list[str]) -> list[Path]:
 +    skills = []
 +    for path in sorted((ROOT / "active").glob("*")):
@@ -1035,9 +1043,7 @@ index 64c20ef..f71fd52 100755
 +            if is_index:
 +                indexed_by.setdefault(resolved, set()).add(md)
 +    return indexed_by
-
--    # 4. Complete indexing under library/
--    if not (library_dir / "INDEX.md").exists():
++
 +
 +def owning_index(path: Path, packages: set[Path]) -> Path:
 +    library = ROOT / "library"
@@ -1055,7 +1061,9 @@ index 64c20ef..f71fd52 100755
 +            return index
 +    return library / "INDEX.md"
 +
-+
+ 
+-    # 4. Complete indexing under library/
+-    if not (library_dir / "INDEX.md").exists():
 +def check_index_roots(packages: set[Path], errors: list[str]) -> None:
 +    library = ROOT / "library"
 +    if not (library / "INDEX.md").is_file():
@@ -1101,7 +1109,7 @@ index 64c20ef..f71fd52 100755
 +    check_indexes(indexed_targets, packages, errors)
 +    examples = check_packages(packages, markdown, errors)
 +    check_map(examples, markdown, errors)
-
+ 
      print(
          f"agent-catalog lint: {len(active_skills)}/{MAX_ACTIVE_SKILLS} active skills, "
 -        f"{len(md_files)} markdown files, {len(indexed_targets)} indexed targets"

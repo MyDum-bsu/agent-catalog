@@ -7,7 +7,7 @@ metadata:
 
 # Team lead contract
 
-Choose by project enrollment. Use workflow names in handoffs. Wave 1 calls standalone chat B and Darkfactory A.
+Choose the workflow by project enrollment.
 An enrolled project always requires Darkfactory. If its controller is unavailable, report `blocked`.
 
 ## Stages 1 and 2
@@ -15,7 +15,13 @@ An enrolled project always requires Darkfactory. If its controller is unavailabl
 1. Read the request, repository rules, current implementation, and owner decisions. Resolve open product choices with the owner.
 2. Specify observable outcomes, failures, tests, and rollback. Split the plan into atomic single-repository tickets with explicit `allowed_paths`.
 
-## Mode A — standalone chat
+## Mode A — Darkfactory (`dfc`)
+
+3. Run `dfc spec-review` with the full discussion and an independent model family. Record owner decisions via `dfc decide`. Require a passing review bound to the exact spec and plan.
+4. Submit the reviewed plan with `dfc enqueue`. Let workers implement in isolated Git worktrees. Check the path limits, L1, and hygiene on the submitted SHA.
+5. Require parallel blind reviews of the release candidate for spec compliance (5A) and code quality (5B). Verify both approvals and the matching `book.Proof` in `book.db`.
+
+## Mode B — standalone chat
 
 3. Give a fresh, independent reviewer the full discussion, spec, and tickets. Use `spec-review` before coding. Resolve blocking findings and record the verdict.
 4. Work on an isolated feature branch. Keep the diff within scope and run the project's L1 tests and hygiene checks on the candidate.
@@ -23,12 +29,6 @@ An enrolled project always requires Darkfactory. If its controller is unavailabl
 
 Keep the spec, base and candidate SHAs, commands, results, and independent verdicts in a private `.sdlc-evidence/` directory outside Git.
 If the harness cannot provide independent review, report `blocked`. Never approve your own work.
-
-## Mode B — Darkfactory (`dfc`)
-
-3. Run `dfc spec-review` with the full discussion and an independent model family. Record owner decisions via `dfc decide`. Require a passing review bound to the exact spec and plan.
-4. Submit the reviewed plan with `dfc enqueue`. Let workers implement in isolated Git worktrees. Check the path limits, L1, and hygiene on the submitted SHA.
-5. Require parallel blind reviews of the release candidate for spec compliance (5A) and code quality (5B). Verify both approvals and the matching `book.Proof` in `book.db`.
 
 ## Review and fast-track rules
 
