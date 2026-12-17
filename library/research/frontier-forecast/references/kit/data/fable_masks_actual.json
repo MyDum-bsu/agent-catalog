@@ -1,0 +1,6 @@
+{
+  "aliases": {
+    "OS": "OS_OFF"
+  },
+  "note": "Offline partial is an explicit, retrospective proxy for full-set partial in the masks named proxy."
+}

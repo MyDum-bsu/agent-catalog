@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "frontier-forecast",
+  "tier": "library",
+  "cluster": "research",
+  "discovery": "search",
+  "version": "2026-11-09",
+  "entry": "SKILL.md",
+  "summary": "Forecast upcoming benchmark scores, replay dated predictions and score them against compatible results.",
+  "aliases": ["benchmark forecast"],
+  "tags": {
+    "en": ["model forecast", "benchmark scores", "backtest", "LLM evaluation", "prediction intervals"],
+    "ru": ["прогноз", "бенчмарки", "будущие бенчмарки", "оценка моделей", "прогнозирование результатов"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

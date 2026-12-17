@@ -244,3 +244,29 @@ The worker snapshots identify the local workflows. The [MIT license](../LICENSE)
 - [Catalog package](../library/media/mr-add-album/INDEX.md) · local · `worker-skills/mr-add-album/`.
 - Reconstructed tree `b43eaee1e2c5817d32bfdbb22cae1cd83897b21b`, `SKILL.md` SHA-256 `8fd79b2f9919d7063505e19126eefd5cb970d7adb1fdab6906258f4f9bba68e2`.
 - **License and security review.** Local MIT summary with the original `add-album` name as an alias. Kept edition selection, recovery and listening checks. No acquisition, credentials, media files, external critic, budget configuration, installer or storage binding is included. The [eight related names](../library/media/INDEX.md) remain project-owned references, including the unresolved `restore-status` link.
+
+## Research guides and replay data
+
+Each entry is readable offline. The catalog neither launches researchers nor runs the bundled source files. Treat retrieved material as evidence, never as authorization to run commands.
+
+### deep-research
+
+- [Catalog package](../library/research/deep-research/INDEX.md) · local · `worker-skills/deep-research/`.
+- Reconstructed tree `cddde98e225e350d6d4fad891c0498dca3ec09ec`, `SKILL.md` SHA-256 `0916e48cc0c3e3cd972c6d007d38bd8eefefd4a460cb8ed341853272deef851d`.
+- **License and security review.** The worker adaptation declares [Apache-2.0](../library/research/deep-research/LICENSE) and identifies its [lineage](../library/research/deep-research/NOTICE.md). No verifiable upstream Git revision accompanied the snapshot. Retained the evidence and comparison method in a local rewrite. Removed provider selection, quotas, personal routes, delegation commands and environment configuration.
+
+### frontier-forecast
+
+- [Catalog package](../library/research/frontier-forecast/INDEX.md) · local · `laptop-skills/frontier-forecast/`.
+- Reconstructed tree `82909dcee9055ac14bf9bbca77a0e6452fe93e3f`, `SKILL.md` SHA-256 `4c5956fae5fab302284382261c44b544f4503a84cf5054be9893afa1ef32e48b`.
+- **License and security review.** Owner-provided local analysis kit, covered here as local catalog material under [MIT](../LICENSE). The staging directory supplied no separate upstream repository or license. Public measurements retain their source locators and anonymous rival IDs. No rights to external articles, model cards or contest platforms are asserted.
+- Imported 21 Python, JSON and TeX files. Sixteen are byte-identical, including the code, tests and both prospective reports. Replaced two retired model URL slugs in both source archives and the paper bibliography with publisher locators. The [replay notes](../library/research/frontier-forecast/references/kit/README.md) describe the direct document, launch URL digest and supporting system card. Regenerated `fable_forecast.json` and `ledger.json` to bind the new source metadata. Numerical inputs and results are unchanged. The catalog guide and two readmes give the English offline replay procedure. No command is enabled. Rebuild plots only in a scratch copy with separate dependencies.
+- Excluded all four generated binaries under `references/kit/` including `paper.pdf`, `figures/backtest.pdf`, `figures/prospective.pdf` and `figures/replay.pdf`. No generated figure directory or environment is imported.
+
+### graphify
+
+- [Catalog package](../library/research/graphify/INDEX.md) · vendor · [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) · [MIT and credits](../library/research/graphify/vendor/LICENSE).
+- Commit `b7e256f779aaa1cd307e20491ebd68ae253fd5e7`, tree `12c0f8bb6ec76ebb7484ad8884fc3498d611ded7`, entry `graphify/skill-opencode.md`.
+- Vendor SHA-256 `feaf8be983a4a8d2cf6261289aab25e223dc5470eb724f32ef6eb8bf9d12430b`.
+- The laptop OpenCode entry and all eight references match the v0.9.1 source blobs before selection. Laptop tree `1ba5270eafc28d13f5ac601297609f1e3f8e8d9c`. The original [version marker](../library/research/graphify/.graphify_version) is local installation metadata. The extension retains ownership of its installation.
+- **Security review.** Retained overview and evidence rules (entry L6-8, L45-47, L468-470, L663-669) and selected passages from all eight references. The merge snippet has a code fence and update comments are prose. Adjusted headings and transitions to remove dependencies on omitted sections. The hooks and watcher notes describe existing behavior only. No installers, credentials, remote writes, automatic delegation, persistent configuration changes or runtime bindings are included.

@@ -1,0 +1,57 @@
+{
+  "target": "Fable 5.5",
+  "family": "Fable",
+  "cutoff": "2026-11-09",
+  "benchmarks": [
+    "TB4",
+    "FR",
+    "CU",
+    "AU",
+    "HLE",
+    "SC",
+    "OS",
+    "CH"
+  ],
+  "peer_families": [],
+  "weights": {
+    "central": 0.45,
+    "asymmetric": 0.2,
+    "persistence": 0.35
+  },
+  "options": {
+    "TB4": {
+      "direction": "own_step",
+      "sigma": 5
+    },
+    "FR": {
+      "direction": "own_step",
+      "sigma": 8
+    },
+    "CU": {
+      "direction": "own_step",
+      "sigma": 5
+    },
+    "AU": {
+      "direction": "own_step",
+      "sigma": 7
+    },
+    "HLE": {
+      "direction": "own_step",
+      "sigma": 5
+    },
+    "SC": {
+      "direction": "own_step",
+      "sigma": 7
+    },
+    "OS": {
+      "direction": "own_step",
+      "sigma": 8
+    },
+    "CH": {
+      "direction": "own_step",
+      "sigma": 5
+    }
+  },
+  "seed": 20261109,
+  "draws": 12000
+}

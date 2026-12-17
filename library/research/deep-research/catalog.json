@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "deep-research",
+  "tier": "library",
+  "cluster": "research",
+  "discovery": "search",
+  "version": "1.1.0-df",
+  "entry": "SKILL.md",
+  "summary": "Investigate a complex engineering question across source code, papers and technical documentation.",
+  "aliases": ["research synthesis"],
+  "tags": {
+    "en": ["evidence synthesis", "multi-source research", "literature survey", "architecture comparison", "primary sources"],
+    "ru": ["глубокое исследование", "обзор литературы", "сравнение архитектур", "первичные источники"]
+  },
+  "source": {"mode": "local", "license": "Apache-2.0", "notices": ["LICENSE", "NOTICE.md"]},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

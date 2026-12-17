@@ -1,0 +1,270 @@
+{
+  "target": "Fable 5.2",
+  "family": "Fable",
+  "cutoff": "2026-10-19",
+  "benchmarks": [
+    "TB4",
+    "FR",
+    "CU",
+    "AU",
+    "HLE",
+    "SC",
+    "OS",
+    "CH"
+  ],
+  "rivals": [
+    {
+      "id": "P01",
+      "source": "panel",
+      "location": "Table 7, row 1",
+      "scores": {
+        "TB4": 72.0,
+        "FR": 59.0,
+        "CU": 63.0,
+        "AU": 48.0,
+        "HLE": 71.0,
+        "SC": 67.0,
+        "OS": 84.5,
+        "CH": 91.0
+      }
+    },
+    {
+      "id": "P02",
+      "source": "panel",
+      "location": "Table 7, archived entry; unavailable in public thread on review",
+      "scores": {
+        "TB4": 76.0,
+        "FR": 62.0,
+        "CU": 66.0,
+        "AU": 51.0,
+        "HLE": 73.0,
+        "SC": 69.0,
+        "OS": 88.5,
+        "CH": 92.0
+      }
+    },
+    {
+      "id": "P03",
+      "source": "panel",
+      "location": "Table 7, row 3",
+      "scores": {
+        "TB4": 73.8,
+        "FR": 58.6,
+        "CU": 63.2,
+        "AU": 47.8,
+        "HLE": 71.9,
+        "SC": 66.8,
+        "OS": 84.3,
+        "CH": 91.8
+      }
+    },
+    {
+      "id": "P04",
+      "source": "panel",
+      "location": "Table 7, row 4",
+      "scores": {
+        "TB4": 71.0,
+        "FR": 60.0,
+        "CU": 62.0,
+        "AU": 45.0,
+        "HLE": 71.0,
+        "SC": 64.0,
+        "OS": 82.0,
+        "CH": 90.0
+      }
+    },
+    {
+      "id": "P05",
+      "source": "panel",
+      "location": "Table 7, archived entry; unavailable in public thread on review",
+      "scores": {
+        "TB4": 71.8,
+        "FR": 58.6,
+        "CU": 62.0,
+        "AU": 45.5,
+        "HLE": 71.0,
+        "SC": 64.9,
+        "OS": 84.0,
+        "CH": 90.5
+      }
+    },
+    {
+      "id": "P06",
+      "source": "panel",
+      "location": "Table 7, row 6",
+      "scores": {
+        "TB4": 73.1,
+        "FR": 61.2,
+        "CU": 66.2,
+        "AU": 49.0,
+        "HLE": 74.2,
+        "SC": 69.0,
+        "OS": 85.4,
+        "CH": 91.8
+      }
+    },
+    {
+      "id": "P07",
+      "source": "panel",
+      "location": "Table 7, row 7",
+      "scores": {
+        "TB4": 70.8,
+        "FR": 60.5,
+        "CU": 63.6,
+        "AU": 48.7,
+        "HLE": 76.1,
+        "SC": 67.4,
+        "OS": 88.3,
+        "CH": 92.3
+      }
+    },
+    {
+      "id": "P08",
+      "source": "panel",
+      "location": "Table 7, nine tokens in public comment 2182, editorial interpretation used only in archived panel",
+      "scores": {
+        "TB4": 73.5,
+        "FR": 60.5,
+        "CU": 64.5,
+        "AU": 46.5,
+        "HLE": 72.5,
+        "SC": 66.0,
+        "OS": 85.0,
+        "CH": 91.0
+      }
+    },
+    {
+      "id": "P09",
+      "source": "panel",
+      "location": "Table 7, row 9",
+      "scores": {
+        "TB4": 74.0,
+        "FR": 61.5,
+        "CU": 65.3,
+        "AU": 49.4,
+        "HLE": 73.5,
+        "SC": 68.7,
+        "OS": 85.7,
+        "CH": 92.0
+      }
+    },
+    {
+      "id": "P10",
+      "source": "panel",
+      "location": "Table 7, row 10",
+      "scores": {
+        "TB4": 75.0,
+        "FR": 61.0,
+        "CU": 65.0,
+        "AU": 51.0,
+        "HLE": 74.0,
+        "SC": 69.0,
+        "OS": 88.5,
+        "CH": 93.0
+      }
+    },
+    {
+      "id": "P11",
+      "source": "panel",
+      "location": "Table 7, row 11",
+      "scores": {
+        "TB4": 72.0,
+        "FR": 57.5,
+        "CU": 62.0,
+        "AU": 47.5,
+        "HLE": 70.5,
+        "SC": 66.0,
+        "OS": 85.0,
+        "CH": 90.5
+      }
+    },
+    {
+      "id": "P12",
+      "source": "panel",
+      "location": "Table 7, row 12",
+      "scores": {
+        "TB4": 76.0,
+        "FR": 63.0,
+        "CU": 67.0,
+        "AU": 47.0,
+        "HLE": 73.0,
+        "SC": 67.0,
+        "OS": 86.0,
+        "CH": 92.0
+      }
+    },
+    {
+      "id": "P13",
+      "source": "panel",
+      "location": "Table 7, row 13",
+      "scores": {
+        "TB4": 74.0,
+        "FR": 62.0,
+        "CU": 66.0,
+        "AU": 53.0,
+        "HLE": 73.0,
+        "SC": 73.0,
+        "OS": 88.0,
+        "CH": 93.0
+      }
+    }
+  ],
+  "masks": {
+    "release_three": [
+      "AU",
+      "HLE",
+      "SC"
+    ],
+    "release_plus_offline_proxy": [
+      "AU",
+      "HLE",
+      "SC",
+      "OS"
+    ],
+    "system_card_six": [
+      "TB4",
+      "CU",
+      "AU",
+      "HLE",
+      "SC",
+      "CH"
+    ],
+    "system_card_seven_with_proxy": [
+      "TB4",
+      "CU",
+      "AU",
+      "HLE",
+      "SC",
+      "OS",
+      "CH"
+    ]
+  },
+  "options": {
+    "TB4": {
+      "direction": "own_step"
+    },
+    "FR": {
+      "direction": "median"
+    },
+    "CU": {
+      "direction": "median"
+    },
+    "AU": {
+      "direction": "high"
+    },
+    "HLE": {
+      "direction": "high"
+    },
+    "SC": {
+      "direction": "own_step"
+    },
+    "OS": {
+      "direction": "high"
+    },
+    "CH": {
+      "direction": "median"
+    }
+  },
+  "seed": 20261019,
+  "draws": 12000
+}

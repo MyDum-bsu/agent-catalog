@@ -1,0 +1,6265 @@
+{
+  "prospective": {
+    "cutoff": "2026-11-09",
+    "input_sha256": "b3f43665298440a3f96458c568738918e7312d3e250b3a941babd1fe7afbdb9f",
+    "weights": {
+      "central": 0.45,
+      "asymmetric": 0.2,
+      "persistence": 0.35
+    },
+    "benchmarks": {
+      "FR2": {
+        "baseline": 49.1,
+        "central": 54.7,
+        "interval_80": [
+          45.5,
+          63.1
+        ]
+      },
+      "FSWE": {
+        "baseline": 69.9,
+        "central": 74.4,
+        "interval_80": [
+          66.1,
+          82.2
+        ]
+      },
+      "AU_Z": {
+        "baseline": 51.4,
+        "central": 61.1,
+        "interval_80": [
+          47.0,
+          74.2
+        ]
+      },
+      "SC": {
+        "baseline": 74.6,
+        "central": 87.1,
+        "interval_80": [
+          70.4,
+          95.8
+        ]
+      },
+      "OS_OFF": {
+        "baseline": 89.3,
+        "central": 91.2,
+        "interval_80": [
+          84.4,
+          97.7
+        ]
+      },
+      "HLE": {
+        "baseline": 74.2,
+        "central": 76.8,
+        "interval_80": [
+          69.6,
+          83.8
+        ]
+      },
+      "CH_NO": {
+        "baseline": 73.4,
+        "central": 82.9,
+        "interval_80": [
+          68.7,
+          96.3
+        ]
+      },
+      "WANDR": {
+        "baseline": 82.1,
+        "central": 86.6,
+        "interval_80": [
+          78.2,
+          94.3
+        ]
+      }
+    }
+  },
+  "backtest": {
+    "folds": [
+      {
+        "target": "Opus 4.8",
+        "cutoff": "2026-05-27",
+        "results": {
+          "HLE": {
+            "actual": 57.9,
+            "source": "o48",
+            "anchor": "family",
+            "persistence": 54.7,
+            "trend": 55.2,
+            "history": [
+              {
+                "model": "Opus 4.6",
+                "benchmark": "HLE",
+                "score": 53.3,
+                "source": "o47",
+                "location": "§8.1, HLE with tools, historical comparator"
+              },
+              {
+                "model": "Opus 4.7",
+                "benchmark": "HLE",
+                "score": 54.7,
+                "source": "o47",
+                "location": "§8.1, HLE with tools"
+              }
+            ]
+          }
+        },
+        "unscored": [],
+        "mae": {
+          "persistence": 3.1999999999999957,
+          "trend": 2.6999999999999957
+        }
+      },
+      {
+        "target": "Sonnet 5",
+        "cutoff": "2026-06-29",
+        "results": {
+          "HLE": {
+            "actual": 57.4,
+            "source": "s5",
+            "anchor": "peer_median",
+            "persistence": 57.9,
+            "trend": 57.9,
+            "history": [
+              {
+                "model": "Opus 4.6",
+                "benchmark": "HLE",
+                "score": 53.3,
+                "source": "o47",
+                "location": "§8.1, HLE with tools, historical comparator"
+              },
+              {
+                "model": "Opus 4.7",
+                "benchmark": "HLE",
+                "score": 54.7,
+                "source": "o47",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Opus 4.8",
+                "benchmark": "HLE",
+                "score": 57.9,
+                "source": "o48",
+                "location": "§8.1, HLE with tools"
+              }
+            ]
+          }
+        },
+        "unscored": [],
+        "mae": {
+          "persistence": 0.5,
+          "trend": 0.5
+        }
+      },
+      {
+        "target": "Opus 5",
+        "cutoff": "2026-07-23",
+        "results": {
+          "HLE": {
+            "actual": 64.7,
+            "source": "o5",
+            "anchor": "family",
+            "persistence": 57.9,
+            "trend": 64.4,
+            "history": [
+              {
+                "model": "Opus 4.6",
+                "benchmark": "HLE",
+                "score": 53.3,
+                "source": "o47",
+                "location": "§8.1, HLE with tools, historical comparator"
+              },
+              {
+                "model": "Sonnet 4.6",
+                "benchmark": "HLE",
+                "score": 46.8,
+                "source": "s5",
+                "location": "§8.1, HLE with tools, updated grader"
+              },
+              {
+                "model": "Opus 4.7",
+                "benchmark": "HLE",
+                "score": 54.7,
+                "source": "o47",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Opus 4.8",
+                "benchmark": "HLE",
+                "score": 57.9,
+                "source": "o48",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Sonnet 5",
+                "benchmark": "HLE",
+                "score": 57.4,
+                "source": "s5",
+                "location": "§8.1, HLE with tools"
+              }
+            ]
+          }
+        },
+        "unscored": [
+          "FR"
+        ],
+        "mae": {
+          "persistence": 6.800000000000004,
+          "trend": 0.29999999999999716
+        }
+      },
+      {
+        "target": "Fable 5.1",
+        "cutoff": "2026-08-31",
+        "results": {
+          "HLE": {
+            "actual": 65.0,
+            "source": "f51",
+            "anchor": "family",
+            "persistence": 63.9,
+            "trend": 70.8,
+            "history": [
+              {
+                "model": "Opus 4.6",
+                "benchmark": "HLE",
+                "score": 53.3,
+                "source": "o47",
+                "location": "§8.1, HLE with tools, historical comparator"
+              },
+              {
+                "model": "Sonnet 4.6",
+                "benchmark": "HLE",
+                "score": 46.8,
+                "source": "s5",
+                "location": "§8.1, HLE with tools, updated grader"
+              },
+              {
+                "model": "Opus 4.7",
+                "benchmark": "HLE",
+                "score": 54.7,
+                "source": "o47",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Opus 4.8",
+                "benchmark": "HLE",
+                "score": 57.9,
+                "source": "o48",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Fable 5",
+                "benchmark": "HLE",
+                "score": 63.9,
+                "source": "o5",
+                "location": "§8.1, FrontierCode 1.1 Main and HLE with tools, historical comparators"
+              },
+              {
+                "model": "Sonnet 5",
+                "benchmark": "HLE",
+                "score": 57.4,
+                "source": "s5",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "HLE",
+                "score": 64.7,
+                "source": "o5",
+                "location": "§8.1, FrontierCode 1.1 Main and HLE with tools"
+              }
+            ]
+          }
+        },
+        "unscored": [
+          "TB4",
+          "SC",
+          "AU"
+        ],
+        "mae": {
+          "persistence": 1.1000000000000014,
+          "trend": 5.799999999999997
+        }
+      },
+      {
+        "target": "Opus 5.5",
+        "cutoff": "2026-09-21",
+        "results": {
+          "TB4": {
+            "actual": 66.4,
+            "source": "o55",
+            "anchor": "family",
+            "persistence": 52.3,
+            "trend": 66.1,
+            "history": [
+              {
+                "model": "Fable 5",
+                "benchmark": "TB4",
+                "score": 42.0,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "TB4",
+                "score": 52.3,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "TB4",
+                "score": 55.8,
+                "source": "f51",
+                "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+              }
+            ]
+          },
+          "FR": {
+            "actual": 54.4,
+            "source": "o55",
+            "anchor": "family",
+            "persistence": 53.4,
+            "trend": 55.7,
+            "history": [
+              {
+                "model": "Opus 4.8",
+                "benchmark": "FR",
+                "score": 46.5,
+                "source": "o5",
+                "location": "§8.1, FrontierCode 1.1 Main, historical comparator"
+              },
+              {
+                "model": "Fable 5",
+                "benchmark": "FR",
+                "score": 53.5,
+                "source": "o5",
+                "location": "§8.1, FrontierCode 1.1 Main and HLE with tools, historical comparators"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "FR",
+                "score": 53.4,
+                "source": "o5",
+                "location": "§8.1, FrontierCode 1.1 Main and HLE with tools"
+              }
+            ]
+          },
+          "AU": {
+            "actual": 40.0,
+            "source": "o55",
+            "anchor": "family",
+            "persistence": 26.9,
+            "trend": 41.2,
+            "history": [
+              {
+                "model": "Fable 5",
+                "benchmark": "AU",
+                "score": 17.1,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "AU",
+                "score": 26.9,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "AU",
+                "score": 31.4,
+                "source": "f51",
+                "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+              }
+            ]
+          },
+          "HLE": {
+            "actual": 67.7,
+            "source": "o55",
+            "anchor": "family",
+            "persistence": 63.6,
+            "trend": 67.9,
+            "history": [
+              {
+                "model": "Opus 4.6",
+                "benchmark": "HLE",
+                "score": 53.3,
+                "source": "o47",
+                "location": "§8.1, HLE with tools, historical comparator"
+              },
+              {
+                "model": "Sonnet 4.6",
+                "benchmark": "HLE",
+                "score": 46.8,
+                "source": "s5",
+                "location": "§8.1, HLE with tools, updated grader"
+              },
+              {
+                "model": "Opus 4.7",
+                "benchmark": "HLE",
+                "score": 54.7,
+                "source": "o47",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Opus 4.8",
+                "benchmark": "HLE",
+                "score": 57.9,
+                "source": "o48",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Fable 5",
+                "benchmark": "HLE",
+                "score": 63.8,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+              },
+              {
+                "model": "Sonnet 5",
+                "benchmark": "HLE",
+                "score": 57.4,
+                "source": "s5",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "HLE",
+                "score": 63.6,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "HLE",
+                "score": 65.0,
+                "source": "f51",
+                "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+              }
+            ]
+          },
+          "SC": {
+            "actual": 58.7,
+            "source": "o55",
+            "anchor": "family",
+            "persistence": 29.0,
+            "trend": 56.9,
+            "history": [
+              {
+                "model": "Fable 5",
+                "benchmark": "SC",
+                "score": 24.7,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "SC",
+                "score": 29.0,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "SC",
+                "score": 52.6,
+                "source": "f51",
+                "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+              }
+            ]
+          }
+        },
+        "unscored": [
+          "CU",
+          "OS",
+          "CH"
+        ],
+        "mae": {
+          "persistence": 12.400000000000002,
+          "trend": 0.9600000000000051
+        }
+      },
+      {
+        "target": "Sonnet 5.5",
+        "cutoff": "2026-09-27",
+        "results": {
+          "TB4": {
+            "actual": 70.6,
+            "source": "s55",
+            "anchor": "peer_median",
+            "persistence": 61.1,
+            "trend": 61.1,
+            "history": [
+              {
+                "model": "Fable 5",
+                "benchmark": "TB4",
+                "score": 42.0,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "TB4",
+                "score": 52.3,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "TB4",
+                "score": 55.8,
+                "source": "f51",
+                "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+              },
+              {
+                "model": "Opus 5.5",
+                "benchmark": "TB4",
+                "score": 66.4,
+                "source": "o55",
+                "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+              }
+            ]
+          },
+          "FR": {
+            "actual": 52.1,
+            "source": "s55",
+            "anchor": "peer_median",
+            "persistence": 52.4,
+            "trend": 52.4,
+            "history": [
+              {
+                "model": "Opus 4.8",
+                "benchmark": "FR",
+                "score": 46.5,
+                "source": "o5",
+                "location": "§8.1, FrontierCode 1.1 Main, historical comparator"
+              },
+              {
+                "model": "Fable 5",
+                "benchmark": "FR",
+                "score": 53.5,
+                "source": "o5",
+                "location": "§8.1, FrontierCode 1.1 Main and HLE with tools, historical comparators"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "FR",
+                "score": 48.0,
+                "source": "o55",
+                "location": "Performance table, historical comparison; full-set partial OSWorld"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "FR",
+                "score": 50.3,
+                "source": "o55",
+                "location": "Performance table, historical comparison; full-set partial OSWorld"
+              },
+              {
+                "model": "Opus 5.5",
+                "benchmark": "FR",
+                "score": 54.4,
+                "source": "o55",
+                "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+              }
+            ]
+          },
+          "CU": {
+            "actual": 55.5,
+            "source": "s55",
+            "anchor": "peer_median",
+            "persistence": 54.8,
+            "trend": 54.8,
+            "history": [
+              {
+                "model": "Opus 5",
+                "benchmark": "CU",
+                "score": 46.6,
+                "source": "o55",
+                "location": "Performance table, historical comparison; full-set partial OSWorld"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "CU",
+                "score": 51.8,
+                "source": "o55",
+                "location": "Performance table, historical comparison; full-set partial OSWorld"
+              },
+              {
+                "model": "Opus 5.5",
+                "benchmark": "CU",
+                "score": 57.8,
+                "source": "o55",
+                "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+              }
+            ]
+          },
+          "HLE": {
+            "actual": 64.5,
+            "source": "s55",
+            "anchor": "family",
+            "persistence": 57.4,
+            "trend": 62.8,
+            "history": [
+              {
+                "model": "Opus 4.6",
+                "benchmark": "HLE",
+                "score": 53.3,
+                "source": "o47",
+                "location": "§8.1, HLE with tools, historical comparator"
+              },
+              {
+                "model": "Sonnet 4.6",
+                "benchmark": "HLE",
+                "score": 46.8,
+                "source": "s5",
+                "location": "§8.1, HLE with tools, updated grader"
+              },
+              {
+                "model": "Opus 4.7",
+                "benchmark": "HLE",
+                "score": 54.7,
+                "source": "o47",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Opus 4.8",
+                "benchmark": "HLE",
+                "score": 57.9,
+                "source": "o48",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Fable 5",
+                "benchmark": "HLE",
+                "score": 63.8,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+              },
+              {
+                "model": "Sonnet 5",
+                "benchmark": "HLE",
+                "score": 57.4,
+                "source": "s5",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "HLE",
+                "score": 63.6,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "HLE",
+                "score": 65.6,
+                "source": "o55",
+                "location": "Performance table, historical comparison; full-set partial OSWorld"
+              },
+              {
+                "model": "Opus 5.5",
+                "benchmark": "HLE",
+                "score": 67.7,
+                "source": "o55",
+                "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+              }
+            ]
+          },
+          "OS": {
+            "actual": 80.1,
+            "source": "s55",
+            "anchor": "peer_median",
+            "persistence": 81.3,
+            "trend": 81.3,
+            "history": [
+              {
+                "model": "Opus 5",
+                "benchmark": "OS",
+                "score": 74.0,
+                "source": "o55",
+                "location": "Performance table, historical comparison; full-set partial OSWorld"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "OS",
+                "score": 80.7,
+                "source": "o55",
+                "location": "Performance table, historical comparison; full-set partial OSWorld"
+              },
+              {
+                "model": "Opus 5.5",
+                "benchmark": "OS",
+                "score": 81.8,
+                "source": "o55",
+                "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+              }
+            ]
+          }
+        },
+        "unscored": [
+          "CH_NO"
+        ],
+        "mae": {
+          "persistence": 3.7599999999999993,
+          "trend": 2.6799999999999997
+        }
+      },
+      {
+        "target": "Haiku 5.5",
+        "cutoff": "2026-10-06",
+        "results": {
+          "TB4": {
+            "actual": 39.2,
+            "source": "h55",
+            "anchor": "peer_median",
+            "persistence": 66.4,
+            "trend": 66.4,
+            "history": [
+              {
+                "model": "Fable 5",
+                "benchmark": "TB4",
+                "score": 42.0,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+              },
+              {
+                "model": "Sonnet 5",
+                "benchmark": "TB4",
+                "score": 10.3,
+                "source": "s55",
+                "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "TB4",
+                "score": 52.3,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "TB4",
+                "score": 55.8,
+                "source": "f51",
+                "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+              },
+              {
+                "model": "Opus 5.5",
+                "benchmark": "TB4",
+                "score": 66.4,
+                "source": "o55",
+                "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+              },
+              {
+                "model": "Sonnet 5.5",
+                "benchmark": "TB4",
+                "score": 70.6,
+                "source": "s55",
+                "location": "Performance table; FrontierCode xhigh"
+              }
+            ]
+          },
+          "FR": {
+            "actual": 46.4,
+            "source": "h55",
+            "anchor": "peer_median",
+            "persistence": 52.1,
+            "trend": 52.1,
+            "history": [
+              {
+                "model": "Opus 4.8",
+                "benchmark": "FR",
+                "score": 46.5,
+                "source": "o5",
+                "location": "§8.1, FrontierCode 1.1 Main, historical comparator"
+              },
+              {
+                "model": "Fable 5",
+                "benchmark": "FR",
+                "score": 53.5,
+                "source": "o5",
+                "location": "§8.1, FrontierCode 1.1 Main and HLE with tools, historical comparators"
+              },
+              {
+                "model": "Sonnet 5",
+                "benchmark": "FR",
+                "score": 42.4,
+                "source": "s55",
+                "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "FR",
+                "score": 48.0,
+                "source": "o55",
+                "location": "Performance table, historical comparison; full-set partial OSWorld"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "FR",
+                "score": 50.3,
+                "source": "o55",
+                "location": "Performance table, historical comparison; full-set partial OSWorld"
+              },
+              {
+                "model": "Opus 5.5",
+                "benchmark": "FR",
+                "score": 54.4,
+                "source": "o55",
+                "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+              },
+              {
+                "model": "Sonnet 5.5",
+                "benchmark": "FR",
+                "score": 52.1,
+                "source": "s55",
+                "location": "Performance table; FrontierCode xhigh"
+              }
+            ]
+          },
+          "HLE": {
+            "actual": 57.4,
+            "source": "h55",
+            "anchor": "peer_median",
+            "persistence": 65.6,
+            "trend": 65.6,
+            "history": [
+              {
+                "model": "Opus 4.6",
+                "benchmark": "HLE",
+                "score": 53.3,
+                "source": "o47",
+                "location": "§8.1, HLE with tools, historical comparator"
+              },
+              {
+                "model": "Sonnet 4.6",
+                "benchmark": "HLE",
+                "score": 46.8,
+                "source": "s5",
+                "location": "§8.1, HLE with tools, updated grader"
+              },
+              {
+                "model": "Opus 4.7",
+                "benchmark": "HLE",
+                "score": 54.7,
+                "source": "o47",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Opus 4.8",
+                "benchmark": "HLE",
+                "score": 57.9,
+                "source": "o48",
+                "location": "§8.1, HLE with tools"
+              },
+              {
+                "model": "Fable 5",
+                "benchmark": "HLE",
+                "score": 63.8,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+              },
+              {
+                "model": "Sonnet 5",
+                "benchmark": "HLE",
+                "score": 54.9,
+                "source": "s55",
+                "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+              },
+              {
+                "model": "Opus 5",
+                "benchmark": "HLE",
+                "score": 63.6,
+                "source": "f51",
+                "location": "Benchmark table, historical comparison"
+              },
+              {
+                "model": "Fable 5.1",
+                "benchmark": "HLE",
+                "score": 65.6,
+                "source": "o55",
+                "location": "Performance table, historical comparison; full-set partial OSWorld"
+              },
+              {
+                "model": "Opus 5.5",
+                "benchmark": "HLE",
+                "score": 67.7,
+                "source": "o55",
+                "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+              },
+              {
+                "model": "Sonnet 5.5",
+                "benchmark": "HLE",
+                "score": 64.5,
+                "source": "s55",
+                "location": "Performance table; FrontierCode xhigh"
+              }
+            ]
+          }
+        },
+        "unscored": [
+          "OS_OFF"
+        ],
+        "mae": {
+          "persistence": 13.700000000000001,
+          "trend": 13.700000000000001
+        }
+      }
+    ],
+    "n_releases": 7,
+    "n_cells": 17,
+    "release_macro_mae": {
+      "persistence": 5.9228571428571435,
+      "trend": 3.805714285714285
+    }
+  },
+  "macro_without_opus_5_and_55": {
+    "persistence": 4.452,
+    "trend": 5.075999999999999
+  },
+  "forecast": {
+    "method_version": "1.0",
+    "target": "Fable 5.2",
+    "cutoff": "2026-10-19",
+    "input_sha256": "bec96c2cea98f0e6961cef48e22f2dfbd604c9f5a95cb0d771d6e3a1c2bf498f",
+    "benchmarks": [
+      "TB4",
+      "FR",
+      "CU",
+      "AU",
+      "HLE",
+      "SC",
+      "OS",
+      "CH"
+    ],
+    "settings": {
+      "TB4": {
+        "label": "Terminal-Bench 4.0",
+        "setting": "Headline Anthropic; xhigh Opus 5.5, max Fable 5.2; see notes on harness",
+        "group": "coding"
+      },
+      "FR": {
+        "label": "FrontierCode 1.1 Main",
+        "setting": "Main v1.1; release-reported effort. Excludes v2.0",
+        "group": "coding"
+      },
+      "CU": {
+        "label": "CursorBench 4.0",
+        "setting": "Cursor production harness as reported; excludes 3.2.0 and flags harness updates",
+        "group": "coding"
+      },
+      "AU": {
+        "label": "AutomationBench",
+        "setting": "Zapier private set; release-reported safeguard policy, run changes annotated",
+        "group": "agents"
+      },
+      "HLE": {
+        "label": "Humanity’s Last Exam",
+        "setting": "With tools; Anthropic release-reported budget and grader, varies across releases",
+        "group": "reasoning"
+      },
+      "SC": {
+        "label": "Terminal-Bench-Science 0.1",
+        "setting": "Anthropic headline with safeguards; excludes Mythos",
+        "group": "agents"
+      },
+      "OS": {
+        "label": "OSWorld 2.x partial",
+        "setting": "Contest target: release-table partial on full set. Offline figures stored separately",
+        "group": "agents"
+      },
+      "CH": {
+        "label": "Chartography with tools",
+        "setting": "With tools; published grader may vary. Excludes no-tools",
+        "group": "vision"
+      }
+    },
+    "models": {
+      "Fable 5": {
+        "family": "Fable",
+        "released": "2026-06-09"
+      },
+      "Fable 5.1": {
+        "family": "Fable",
+        "released": "2026-09-01"
+      },
+      "Haiku 4.5": {
+        "family": "Haiku",
+        "released": "2025-10-15"
+      },
+      "Haiku 5.5": {
+        "family": "Haiku",
+        "released": "2026-10-07"
+      },
+      "Opus 4.6": {
+        "family": "Opus",
+        "released": "2026-02-05"
+      },
+      "Opus 4.7": {
+        "family": "Opus",
+        "released": "2026-04-16"
+      },
+      "Opus 4.8": {
+        "family": "Opus",
+        "released": "2026-05-28"
+      },
+      "Opus 5": {
+        "family": "Opus",
+        "released": "2026-07-24"
+      },
+      "Opus 5.5": {
+        "family": "Opus",
+        "released": "2026-09-22"
+      },
+      "Sonnet 4.6": {
+        "family": "Sonnet",
+        "released": "2026-02-17"
+      },
+      "Sonnet 5": {
+        "family": "Sonnet",
+        "released": "2026-06-30"
+      },
+      "Sonnet 5.5": {
+        "family": "Sonnet",
+        "released": "2026-09-28"
+      }
+    },
+    "masks": {
+      "release_three": [
+        "AU",
+        "HLE",
+        "SC"
+      ],
+      "release_plus_offline_proxy": [
+        "AU",
+        "HLE",
+        "SC",
+        "OS"
+      ],
+      "system_card_six": [
+        "TB4",
+        "CU",
+        "AU",
+        "HLE",
+        "SC",
+        "CH"
+      ],
+      "system_card_seven_with_proxy": [
+        "TB4",
+        "CU",
+        "AU",
+        "HLE",
+        "SC",
+        "OS",
+        "CH"
+      ]
+    },
+    "central": [
+      80.0,
+      57.1,
+      66.3,
+      46.5,
+      72.6,
+      74.4,
+      90.8,
+      92.9
+    ],
+    "candidates": {
+      "persistence": [
+        55.8,
+        50.3,
+        51.8,
+        31.4,
+        65.6,
+        52.6,
+        80.7,
+        88.4
+      ],
+      "trend": [
+        86.5,
+        53.8,
+        68.1,
+        44.9,
+        72.1,
+        81.7,
+        96.2,
+        94.0
+      ],
+      "central": [
+        80.0,
+        57.1,
+        66.3,
+        46.5,
+        72.6,
+        74.4,
+        90.8,
+        92.9
+      ],
+      "asymmetric": [
+        66.2,
+        60.5,
+        64.5,
+        49.4,
+        73.5,
+        73.5,
+        88.0,
+        91.8
+      ],
+      "crowd": [
+        73.5,
+        60.5,
+        64.5,
+        48.0,
+        73.0,
+        67.0,
+        85.4,
+        91.8
+      ]
+    },
+    "evidence": {
+      "TB4": {
+        "persistence": 55.8,
+        "trend": 86.53333333333333,
+        "central": 80.01666666666667,
+        "asymmetric": 66.14999999999999,
+        "crowd": 73.5,
+        "anchor": "family",
+        "own_steps": [
+          13.799999999999997
+        ],
+        "peer_delta": 39.2,
+        "rows": [
+          {
+            "model": "Haiku 4.5",
+            "benchmark": "TB4",
+            "score": 0.0,
+            "source": "h55",
+            "location": "Performance table, historical comparison published on Haiku 5.5 launch"
+          },
+          {
+            "model": "Fable 5",
+            "benchmark": "TB4",
+            "score": 42.0,
+            "source": "f51",
+            "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+          },
+          {
+            "model": "Sonnet 5",
+            "benchmark": "TB4",
+            "score": 10.3,
+            "source": "s55",
+            "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+          },
+          {
+            "model": "Opus 5",
+            "benchmark": "TB4",
+            "score": 52.3,
+            "source": "f51",
+            "location": "Benchmark table, historical comparison"
+          },
+          {
+            "model": "Fable 5.1",
+            "benchmark": "TB4",
+            "score": 55.8,
+            "source": "f51",
+            "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+          },
+          {
+            "model": "Opus 5.5",
+            "benchmark": "TB4",
+            "score": 66.4,
+            "source": "o55",
+            "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+          },
+          {
+            "model": "Sonnet 5.5",
+            "benchmark": "TB4",
+            "score": 70.6,
+            "source": "s55",
+            "location": "Performance table; FrontierCode xhigh"
+          },
+          {
+            "model": "Haiku 5.5",
+            "benchmark": "TB4",
+            "score": 39.2,
+            "source": "h55",
+            "location": "Performance table; offline OSWorld"
+          }
+        ],
+        "prior": null,
+        "direction": "own_step"
+      },
+      "FR": {
+        "persistence": 50.3,
+        "trend": 53.78333333333333,
+        "central": 57.141666666666666,
+        "asymmetric": 60.5,
+        "crowd": 60.5,
+        "anchor": "family",
+        "own_steps": [
+          -3.200000000000003
+        ],
+        "peer_delta": 6.825000000000001,
+        "rows": [
+          {
+            "model": "Opus 4.8",
+            "benchmark": "FR",
+            "score": 46.5,
+            "source": "o5",
+            "location": "§8.1, FrontierCode 1.1 Main, historical comparator"
+          },
+          {
+            "model": "Fable 5",
+            "benchmark": "FR",
+            "score": 53.5,
+            "source": "o5",
+            "location": "§8.1, FrontierCode 1.1 Main and HLE with tools, historical comparators"
+          },
+          {
+            "model": "Sonnet 5",
+            "benchmark": "FR",
+            "score": 42.4,
+            "source": "s55",
+            "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+          },
+          {
+            "model": "Opus 5",
+            "benchmark": "FR",
+            "score": 48.0,
+            "source": "o55",
+            "location": "Performance table, historical comparison; full-set partial OSWorld"
+          },
+          {
+            "model": "Fable 5.1",
+            "benchmark": "FR",
+            "score": 50.3,
+            "source": "o55",
+            "location": "Performance table, historical comparison; full-set partial OSWorld"
+          },
+          {
+            "model": "Opus 5.5",
+            "benchmark": "FR",
+            "score": 54.4,
+            "source": "o55",
+            "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+          },
+          {
+            "model": "Sonnet 5.5",
+            "benchmark": "FR",
+            "score": 52.1,
+            "source": "s55",
+            "location": "Performance table; FrontierCode xhigh"
+          },
+          {
+            "model": "Haiku 5.5",
+            "benchmark": "FR",
+            "score": 46.4,
+            "source": "h55",
+            "location": "Performance table; offline OSWorld"
+          }
+        ],
+        "prior": null,
+        "direction": "median"
+      },
+      "CU": {
+        "persistence": 51.8,
+        "trend": 68.1,
+        "central": 66.3,
+        "asymmetric": 64.5,
+        "crowd": 64.5,
+        "anchor": "family",
+        "own_steps": [],
+        "peer_delta": 16.299999999999997,
+        "rows": [
+          {
+            "model": "Sonnet 5",
+            "benchmark": "CU",
+            "score": 34.1,
+            "source": "s55",
+            "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+          },
+          {
+            "model": "Opus 5",
+            "benchmark": "CU",
+            "score": 46.6,
+            "source": "o55",
+            "location": "Performance table, historical comparison; full-set partial OSWorld"
+          },
+          {
+            "model": "Fable 5.1",
+            "benchmark": "CU",
+            "score": 51.8,
+            "source": "o55",
+            "location": "Performance table, historical comparison; full-set partial OSWorld"
+          },
+          {
+            "model": "Opus 5.5",
+            "benchmark": "CU",
+            "score": 57.8,
+            "source": "o55",
+            "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+          },
+          {
+            "model": "Sonnet 5.5",
+            "benchmark": "CU",
+            "score": 55.5,
+            "source": "s55",
+            "location": "Performance table; FrontierCode xhigh"
+          }
+        ],
+        "prior": null,
+        "direction": "median"
+      },
+      "AU": {
+        "persistence": 31.4,
+        "trend": 44.9,
+        "central": 46.45,
+        "asymmetric": 49.4,
+        "crowd": 48.0,
+        "anchor": "family",
+        "own_steps": [
+          14.299999999999997
+        ],
+        "peer_delta": 13.100000000000001,
+        "rows": [
+          {
+            "model": "Fable 5",
+            "benchmark": "AU",
+            "score": 17.1,
+            "source": "f51",
+            "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+          },
+          {
+            "model": "Opus 5",
+            "benchmark": "AU",
+            "score": 26.9,
+            "source": "f51",
+            "location": "Benchmark table, historical comparison"
+          },
+          {
+            "model": "Fable 5.1",
+            "benchmark": "AU",
+            "score": 31.4,
+            "source": "f51",
+            "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+          },
+          {
+            "model": "Opus 5.5",
+            "benchmark": "AU",
+            "score": 40.0,
+            "source": "o55",
+            "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+          }
+        ],
+        "prior": null,
+        "direction": "high"
+      },
+      "HLE": {
+        "persistence": 65.6,
+        "trend": 72.1,
+        "central": 72.55,
+        "asymmetric": 73.5,
+        "crowd": 73.0,
+        "anchor": "family",
+        "own_steps": [
+          1.7999999999999972
+        ],
+        "peer_delta": 8.850000000000001,
+        "rows": [
+          {
+            "model": "Haiku 4.5",
+            "benchmark": "HLE",
+            "score": 18.7,
+            "source": "h55",
+            "location": "Performance table, historical comparison published on Haiku 5.5 launch"
+          },
+          {
+            "model": "Opus 4.6",
+            "benchmark": "HLE",
+            "score": 53.3,
+            "source": "o47",
+            "location": "§8.1, HLE with tools, historical comparator"
+          },
+          {
+            "model": "Sonnet 4.6",
+            "benchmark": "HLE",
+            "score": 46.8,
+            "source": "s5",
+            "location": "§8.1, HLE with tools, updated grader"
+          },
+          {
+            "model": "Opus 4.7",
+            "benchmark": "HLE",
+            "score": 54.7,
+            "source": "o47",
+            "location": "§8.1, HLE with tools"
+          },
+          {
+            "model": "Opus 4.8",
+            "benchmark": "HLE",
+            "score": 57.9,
+            "source": "o48",
+            "location": "§8.1, HLE with tools"
+          },
+          {
+            "model": "Fable 5",
+            "benchmark": "HLE",
+            "score": 63.8,
+            "source": "f51",
+            "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+          },
+          {
+            "model": "Sonnet 5",
+            "benchmark": "HLE",
+            "score": 54.9,
+            "source": "s55",
+            "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+          },
+          {
+            "model": "Opus 5",
+            "benchmark": "HLE",
+            "score": 63.6,
+            "source": "f51",
+            "location": "Benchmark table, historical comparison"
+          },
+          {
+            "model": "Fable 5.1",
+            "benchmark": "HLE",
+            "score": 65.6,
+            "source": "o55",
+            "location": "Performance table, historical comparison; full-set partial OSWorld"
+          },
+          {
+            "model": "Opus 5.5",
+            "benchmark": "HLE",
+            "score": 67.7,
+            "source": "o55",
+            "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+          },
+          {
+            "model": "Sonnet 5.5",
+            "benchmark": "HLE",
+            "score": 64.5,
+            "source": "s55",
+            "location": "Performance table; FrontierCode xhigh"
+          },
+          {
+            "model": "Haiku 5.5",
+            "benchmark": "HLE",
+            "score": 57.4,
+            "source": "h55",
+            "location": "Performance table; offline OSWorld"
+          }
+        ],
+        "prior": null,
+        "direction": "high"
+      },
+      "SC": {
+        "persistence": 52.6,
+        "trend": 81.7,
+        "central": 74.35,
+        "asymmetric": 73.525,
+        "crowd": 67.0,
+        "anchor": "family",
+        "own_steps": [
+          27.900000000000002
+        ],
+        "peer_delta": 29.700000000000003,
+        "rows": [
+          {
+            "model": "Fable 5",
+            "benchmark": "SC",
+            "score": 24.7,
+            "source": "f51",
+            "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+          },
+          {
+            "model": "Opus 5",
+            "benchmark": "SC",
+            "score": 29.0,
+            "source": "f51",
+            "location": "Benchmark table, historical comparison"
+          },
+          {
+            "model": "Fable 5.1",
+            "benchmark": "SC",
+            "score": 52.6,
+            "source": "f51",
+            "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+          },
+          {
+            "model": "Opus 5.5",
+            "benchmark": "SC",
+            "score": 58.7,
+            "source": "o55",
+            "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+          }
+        ],
+        "prior": null,
+        "direction": "own_step"
+      },
+      "OS": {
+        "persistence": 80.7,
+        "trend": 96.15,
+        "central": 90.775,
+        "asymmetric": 88.0,
+        "crowd": 85.4,
+        "anchor": "family",
+        "own_steps": [],
+        "peer_delta": 15.449999999999996,
+        "rows": [
+          {
+            "model": "Sonnet 5",
+            "benchmark": "OS",
+            "score": 57.0,
+            "source": "s55",
+            "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+          },
+          {
+            "model": "Opus 5",
+            "benchmark": "OS",
+            "score": 74.0,
+            "source": "o55",
+            "location": "Performance table, historical comparison; full-set partial OSWorld"
+          },
+          {
+            "model": "Fable 5.1",
+            "benchmark": "OS",
+            "score": 80.7,
+            "source": "o55",
+            "location": "Performance table, historical comparison; full-set partial OSWorld"
+          },
+          {
+            "model": "Opus 5.5",
+            "benchmark": "OS",
+            "score": 81.8,
+            "source": "o55",
+            "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+          },
+          {
+            "model": "Sonnet 5.5",
+            "benchmark": "OS",
+            "score": 80.1,
+            "source": "s55",
+            "location": "Performance table; FrontierCode xhigh"
+          }
+        ],
+        "prior": null,
+        "direction": "high"
+      },
+      "CH": {
+        "persistence": 88.4,
+        "trend": 94.0,
+        "central": 92.9,
+        "asymmetric": 91.8,
+        "crowd": 91.8,
+        "anchor": "family",
+        "own_steps": [],
+        "peer_delta": 5.599999999999994,
+        "rows": [
+          {
+            "model": "Opus 5",
+            "benchmark": "CH",
+            "score": 83.4,
+            "source": "o55",
+            "location": "Performance table, historical comparison; full-set partial OSWorld"
+          },
+          {
+            "model": "Fable 5.1",
+            "benchmark": "CH",
+            "score": 88.4,
+            "source": "o55",
+            "location": "Performance table, historical comparison; full-set partial OSWorld"
+          },
+          {
+            "model": "Opus 5.5",
+            "benchmark": "CH",
+            "score": 89.0,
+            "source": "o55",
+            "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+          }
+        ],
+        "prior": null,
+        "direction": "median"
+      }
+    },
+    "rivals": [
+      {
+        "id": "P01",
+        "source": "panel",
+        "location": "Table 7, row 1",
+        "scores": {
+          "TB4": 72.0,
+          "FR": 59.0,
+          "CU": 63.0,
+          "AU": 48.0,
+          "HLE": 71.0,
+          "SC": 67.0,
+          "OS": 84.5,
+          "CH": 91.0
+        }
+      },
+      {
+        "id": "P02",
+        "source": "panel",
+        "location": "Table 7, archived entry; unavailable in public thread on review",
+        "scores": {
+          "TB4": 76.0,
+          "FR": 62.0,
+          "CU": 66.0,
+          "AU": 51.0,
+          "HLE": 73.0,
+          "SC": 69.0,
+          "OS": 88.5,
+          "CH": 92.0
+        }
+      },
+      {
+        "id": "P03",
+        "source": "panel",
+        "location": "Table 7, row 3",
+        "scores": {
+          "TB4": 73.8,
+          "FR": 58.6,
+          "CU": 63.2,
+          "AU": 47.8,
+          "HLE": 71.9,
+          "SC": 66.8,
+          "OS": 84.3,
+          "CH": 91.8
+        }
+      },
+      {
+        "id": "P04",
+        "source": "panel",
+        "location": "Table 7, row 4",
+        "scores": {
+          "TB4": 71.0,
+          "FR": 60.0,
+          "CU": 62.0,
+          "AU": 45.0,
+          "HLE": 71.0,
+          "SC": 64.0,
+          "OS": 82.0,
+          "CH": 90.0
+        }
+      },
+      {
+        "id": "P05",
+        "source": "panel",
+        "location": "Table 7, archived entry; unavailable in public thread on review",
+        "scores": {
+          "TB4": 71.8,
+          "FR": 58.6,
+          "CU": 62.0,
+          "AU": 45.5,
+          "HLE": 71.0,
+          "SC": 64.9,
+          "OS": 84.0,
+          "CH": 90.5
+        }
+      },
+      {
+        "id": "P06",
+        "source": "panel",
+        "location": "Table 7, row 6",
+        "scores": {
+          "TB4": 73.1,
+          "FR": 61.2,
+          "CU": 66.2,
+          "AU": 49.0,
+          "HLE": 74.2,
+          "SC": 69.0,
+          "OS": 85.4,
+          "CH": 91.8
+        }
+      },
+      {
+        "id": "P07",
+        "source": "panel",
+        "location": "Table 7, row 7",
+        "scores": {
+          "TB4": 70.8,
+          "FR": 60.5,
+          "CU": 63.6,
+          "AU": 48.7,
+          "HLE": 76.1,
+          "SC": 67.4,
+          "OS": 88.3,
+          "CH": 92.3
+        }
+      },
+      {
+        "id": "P08",
+        "source": "panel",
+        "location": "Table 7, nine tokens in public comment 2182, editorial interpretation used only in archived panel",
+        "scores": {
+          "TB4": 73.5,
+          "FR": 60.5,
+          "CU": 64.5,
+          "AU": 46.5,
+          "HLE": 72.5,
+          "SC": 66.0,
+          "OS": 85.0,
+          "CH": 91.0
+        }
+      },
+      {
+        "id": "P09",
+        "source": "panel",
+        "location": "Table 7, row 9",
+        "scores": {
+          "TB4": 74.0,
+          "FR": 61.5,
+          "CU": 65.3,
+          "AU": 49.4,
+          "HLE": 73.5,
+          "SC": 68.7,
+          "OS": 85.7,
+          "CH": 92.0
+        }
+      },
+      {
+        "id": "P10",
+        "source": "panel",
+        "location": "Table 7, row 10",
+        "scores": {
+          "TB4": 75.0,
+          "FR": 61.0,
+          "CU": 65.0,
+          "AU": 51.0,
+          "HLE": 74.0,
+          "SC": 69.0,
+          "OS": 88.5,
+          "CH": 93.0
+        }
+      },
+      {
+        "id": "P11",
+        "source": "panel",
+        "location": "Table 7, row 11",
+        "scores": {
+          "TB4": 72.0,
+          "FR": 57.5,
+          "CU": 62.0,
+          "AU": 47.5,
+          "HLE": 70.5,
+          "SC": 66.0,
+          "OS": 85.0,
+          "CH": 90.5
+        }
+      },
+      {
+        "id": "P12",
+        "source": "panel",
+        "location": "Table 7, row 12",
+        "scores": {
+          "TB4": 76.0,
+          "FR": 63.0,
+          "CU": 67.0,
+          "AU": 47.0,
+          "HLE": 73.0,
+          "SC": 67.0,
+          "OS": 86.0,
+          "CH": 92.0
+        }
+      },
+      {
+        "id": "P13",
+        "source": "panel",
+        "location": "Table 7, row 13",
+        "scores": {
+          "TB4": 74.0,
+          "FR": 62.0,
+          "CU": 66.0,
+          "AU": 53.0,
+          "HLE": 73.0,
+          "SC": 73.0,
+          "OS": 88.0,
+          "CH": 93.0
+        }
+      }
+    ],
+    "sources": {
+      "f51": {
+        "title": "Introducing Claude Fable 5.1 and Claude Mythos 5.1",
+        "published": "2026-09-01",
+        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+      },
+      "h55": {
+        "title": "Introducing Claude Haiku 5.5",
+        "published": "2026-10-07",
+        "url": "https://www.anthropic.com/claude-haiku-5-5"
+      },
+      "o47": {
+        "title": "Claude Opus 4.7 System Card",
+        "published": "2026-04-16",
+        "url": "https://www-cdn.anthropic.com/037f06850df7fbe871e206dad004c3db5fd50340/Claude%20Opus%204.7%20System%20Card.pdf"
+      },
+      "o48": {
+        "title": "Claude Opus 4.8 System Card",
+        "published": "2026-05-28",
+        "url": "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf"
+      },
+      "o5": {
+        "title": "Claude Opus 5 System Card",
+        "published": "2026-07-24",
+        "url": "https://anthropic.com/claude-opus-5-system-card"
+      },
+      "o55": {
+        "title": "Introducing Claude Opus 5.5",
+        "published": "2026-09-22",
+        "url": "https://www.anthropic.com/claude-opus-5-5"
+      },
+      "panel": {
+        "title": "October forecast, Table 7 and archived Telegram thread",
+        "published": "2026-10-19",
+        "url": "https://t.me/nlp_daily/337"
+      },
+      "s5": {
+        "title": "Claude Sonnet 5 System Card",
+        "published": "2026-06-30",
+        "url": "https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf"
+      },
+      "s55": {
+        "title": "Introducing Claude Sonnet 5.5",
+        "published": "2026-09-28",
+        "url": "https://www.anthropic.com/sitemap.xml",
+        "article_url_sha256": "4e3ca8a95d36633072bd77285767813ca85390ba65b7f2620d8350c617b7240e",
+        "system_card": "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"
+      }
+    },
+    "simulation": {
+      "assumption_based_intervals_80": {
+        "TB4": [
+          64.8,
+          88.8
+        ],
+        "FR": [
+          50.1,
+          64.1
+        ],
+        "CU": [
+          59.6,
+          72.9
+        ],
+        "AU": [
+          40.1,
+          53.5
+        ],
+        "HLE": [
+          66.3,
+          79.0
+        ],
+        "SC": [
+          68.5,
+          84.2
+        ],
+        "OS": [
+          84.0,
+          99.1
+        ],
+        "CH": [
+          86.5,
+          99.5
+        ]
+      },
+      "seed": 20261019,
+      "draws": 12000,
+      "scenario_counts": {
+        "trend": 3031,
+        "asymmetric": 2945,
+        "central": 6024
+      },
+      "weights": {
+        "central": 0.5,
+        "trend": 0.25,
+        "asymmetric": 0.25
+      },
+      "sigmas": {
+        "TB4": 5,
+        "FR": 5,
+        "CU": 5,
+        "AU": 5,
+        "HLE": 5,
+        "SC": 5,
+        "OS": 5,
+        "CH": 5
+      },
+      "candidates_by_mask": {
+        "persistence": {
+          "release_three": {
+            "expected_mae": 15.401955188636887,
+            "win": 0.004833333333333334,
+            "win_by_scenario": {
+              "central": 0.0049800796812749,
+              "trend": 0.008907951171230617,
+              "asymmetric": 0.00033955857385398983
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 14.234282043368976,
+            "win": 0.003,
+            "win_by_scenario": {
+              "central": 0.0034860557768924302,
+              "trend": 0.0029693170570768723,
+              "asymmetric": 0.0020373514431239388
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 14.74898545542526,
+            "win": 0.002416666666666667,
+            "win_by_scenario": {
+              "central": 0.00049800796812749,
+              "trend": 0.0,
+              "asymmetric": 0.008828522920203734
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 14.175025048588195,
+            "win": 0.00225,
+            "win_by_scenario": {
+              "central": 0.00049800796812749,
+              "trend": 0.0,
+              "asymmetric": 0.008149405772495755
+            }
+          }
+        },
+        "trend": {
+          "release_three": {
+            "expected_mae": 5.125213894142201,
+            "win": 0.41825,
+            "win_by_scenario": {
+              "central": 0.31324701195219123,
+              "trend": 0.885186407126361,
+              "asymmetric": 0.15246179966044143
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 5.326825058064793,
+            "win": 0.43133333333333335,
+            "win_by_scenario": {
+              "central": 0.33100929614873836,
+              "trend": 0.9254371494556252,
+              "asymmetric": 0.12801358234295415
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 5.53371607873793,
+            "win": 0.41258333333333336,
+            "win_by_scenario": {
+              "central": 0.3471115537848606,
+              "trend": 0.9386341141537446,
+              "asymmetric": 0.0050933786078098476
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 5.590565003179974,
+            "win": 0.41591666666666666,
+            "win_by_scenario": {
+              "central": 0.3466135458167331,
+              "trend": 0.9468822170900693,
+              "asymmetric": 0.011205432937181663
+            }
+          }
+        },
+        "central": {
+          "release_three": {
+            "expected_mae": 4.3842605910981804,
+            "win": 0.5506666666666666,
+            "win_by_scenario": {
+              "central": 0.5239043824701195,
+              "trend": 0.8538436159683273,
+              "asymmetric": 0.2933786078098472
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 4.415973106273705,
+            "win": 0.5685,
+            "win_by_scenario": {
+              "central": 0.5629150066401063,
+              "trend": 0.9020125371164632,
+              "asymmetric": 0.2366723259762309
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 4.711708864260451,
+            "win": 0.5765833333333333,
+            "win_by_scenario": {
+              "central": 0.6339641434262948,
+              "trend": 0.9848234905971627,
+              "asymmetric": 0.03904923599320883
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 4.683051976766129,
+            "win": 0.5923333333333334,
+            "win_by_scenario": {
+              "central": 0.6618525896414342,
+              "trend": 0.9881227317716925,
+              "asymmetric": 0.042784380305602714
+            }
+          }
+        },
+        "asymmetric": {
+          "release_three": {
+            "expected_mae": 4.651543220604233,
+            "win": 0.5780833333333333,
+            "win_by_scenario": {
+              "central": 0.5403386454183267,
+              "trend": 0.8762784559551303,
+              "asymmetric": 0.34838709677419355
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 4.803796198314175,
+            "win": 0.572,
+            "win_by_scenario": {
+              "central": 0.5444887118193891,
+              "trend": 0.8805674694820191,
+              "asymmetric": 0.31069609507640067
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 5.877238664530334,
+            "win": 0.14325,
+            "win_by_scenario": {
+              "central": 0.012948207171314742,
+              "trend": 0.0003299241174529858,
+              "asymmetric": 0.5568760611205433
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 5.789141016946582,
+            "win": 0.13966666666666666,
+            "win_by_scenario": {
+              "central": 0.017762284196547146,
+              "trend": 0.0013196964698119432,
+              "asymmetric": 0.5314091680814941
+            }
+          }
+        },
+        "crowd": {
+          "release_three": {
+            "expected_mae": 5.891630115468075,
+            "win": 0.0011666666666666668,
+            "win_by_scenario": {
+              "central": 0.0006640106241699867,
+              "trend": 0.0,
+              "asymmetric": 0.003395585738539898
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 6.111491085518101,
+            "win": 0.0009166666666666666,
+            "win_by_scenario": {
+              "central": 0.0008300132802124834,
+              "trend": 0.0,
+              "asymmetric": 0.0020373514431239388
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 5.769051485412749,
+            "win": 0.0015,
+            "win_by_scenario": {
+              "central": 0.0013280212483399733,
+              "trend": 0.0,
+              "asymmetric": 0.003395585738539898
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 5.912197558306358,
+            "win": 0.002416666666666667,
+            "win_by_scenario": {
+              "central": 0.00199203187250996,
+              "trend": 0.0,
+              "asymmetric": 0.005772495755517827
+            }
+          }
+        }
+      },
+      "contest_choice": "central"
+    }
+  },
+  "outcome": {
+    "target": "Fable 5.2",
+    "scores": {
+      "TB4": 67.6,
+      "CU": 60.0,
+      "AU": 51.4,
+      "HLE": 74.2,
+      "SC": 74.6,
+      "OS": 89.3,
+      "CH": 91.6
+    },
+    "provenance": {
+      "TB4": {
+        "title": "Claude Fable 5.2 and Mythos 5.2 System Card",
+        "published": "2026-11-09",
+        "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+        "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+      },
+      "CU": {
+        "title": "Claude Fable 5.2 and Mythos 5.2 System Card",
+        "published": "2026-11-09",
+        "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+        "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+      },
+      "AU": {
+        "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+        "published": "2026-11-09",
+        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+        "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+      },
+      "HLE": {
+        "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+        "published": "2026-11-09",
+        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+        "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+      },
+      "SC": {
+        "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+        "published": "2026-11-09",
+        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+        "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+      },
+      "OS": {
+        "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+        "published": "2026-11-09",
+        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+        "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+      },
+      "CH": {
+        "title": "Claude Fable 5.2 and Mythos 5.2 System Card",
+        "published": "2026-11-09",
+        "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+        "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+      }
+    },
+    "additional_rivals": [
+      {
+        "id": "P15",
+        "scores": {
+          "TB4": 72.2,
+          "FR": 56.8,
+          "CU": 61.9,
+          "AU": 46.7,
+          "HLE": 69.4,
+          "SC": 68.4,
+          "OS": 86,
+          "CH": 92
+        },
+        "provenance": {
+          "title": "Additional Telegram entry",
+          "published": "2026-10-22",
+          "url": "https://t.me/nlp_daily/337?comment=2221",
+          "location": "comment 2221"
+        }
+      }
+    ],
+    "replay_only_aliases": {
+      "OS": "OS_OFF"
+    },
+    "replay_note": "Offline partial is an explicit, retrospective proxy for full-set partial in the masks named proxy."
+  },
+  "scores": {
+    "persistence": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 16.866666666666667,
+        "signed_errors": {
+          "AU": -20.0,
+          "HLE": -8.6,
+          "SC": -22.0
+        },
+        "rank_among_rivals": 15,
+        "strict_win": false
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 14.8,
+        "signed_errors": {
+          "AU": -20.0,
+          "HLE": -8.6,
+          "SC": -22.0,
+          "OS": -8.6
+        },
+        "rank_among_rivals": 15,
+        "strict_win": false
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 12.3,
+        "signed_errors": {
+          "TB4": -11.8,
+          "CU": -8.2,
+          "AU": -20.0,
+          "HLE": -8.6,
+          "SC": -22.0,
+          "CH": -3.2
+        },
+        "rank_among_rivals": 15,
+        "strict_win": false
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 11.771428571428572,
+        "signed_errors": {
+          "TB4": -11.8,
+          "CU": -8.2,
+          "AU": -20.0,
+          "HLE": -8.6,
+          "SC": -22.0,
+          "OS": -8.6,
+          "CH": -3.2
+        },
+        "rank_among_rivals": 15,
+        "strict_win": false
+      }
+    },
+    "trend": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 5.233333333333333,
+        "signed_errors": {
+          "AU": -6.5,
+          "HLE": -2.1,
+          "SC": 7.1
+        },
+        "rank_among_rivals": 11,
+        "strict_win": false
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 5.65,
+        "signed_errors": {
+          "AU": -6.5,
+          "HLE": -2.1,
+          "SC": 7.1,
+          "OS": 6.9
+        },
+        "rank_among_rivals": 13,
+        "strict_win": false
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 7.516666666666667,
+        "signed_errors": {
+          "TB4": 18.9,
+          "CU": 8.1,
+          "AU": -6.5,
+          "HLE": -2.1,
+          "SC": 7.1,
+          "CH": 2.4
+        },
+        "rank_among_rivals": 15,
+        "strict_win": false
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 7.428571428571429,
+        "signed_errors": {
+          "TB4": 18.9,
+          "CU": 8.1,
+          "AU": -6.5,
+          "HLE": -2.1,
+          "SC": 7.1,
+          "OS": 6.9,
+          "CH": 2.4
+        },
+        "rank_among_rivals": 15,
+        "strict_win": false
+      }
+    },
+    "central": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 2.2333333333333334,
+        "signed_errors": {
+          "AU": -4.9,
+          "HLE": -1.6,
+          "SC": -0.2
+        },
+        "rank_among_rivals": 3,
+        "strict_win": false
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 2.05,
+        "signed_errors": {
+          "AU": -4.9,
+          "HLE": -1.6,
+          "SC": -0.2,
+          "OS": 1.5
+        },
+        "rank_among_rivals": 4,
+        "strict_win": false
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.45,
+        "signed_errors": {
+          "TB4": 12.4,
+          "CU": 6.3,
+          "AU": -4.9,
+          "HLE": -1.6,
+          "SC": -0.2,
+          "CH": 1.3
+        },
+        "rank_among_rivals": 13,
+        "strict_win": false
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.0285714285714285,
+        "signed_errors": {
+          "TB4": 12.4,
+          "CU": 6.3,
+          "AU": -4.9,
+          "HLE": -1.6,
+          "SC": -0.2,
+          "OS": 1.5,
+          "CH": 1.3
+        },
+        "rank_among_rivals": 10,
+        "strict_win": false
+      }
+    },
+    "asymmetric": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 1.2666666666666666,
+        "signed_errors": {
+          "AU": -2.0,
+          "HLE": -0.7,
+          "SC": -1.1
+        },
+        "rank_among_rivals": 1,
+        "strict_win": true
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 1.275,
+        "signed_errors": {
+          "AU": -2.0,
+          "HLE": -0.7,
+          "SC": -1.1,
+          "OS": -1.3
+        },
+        "rank_among_rivals": 1,
+        "strict_win": true
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 1.65,
+        "signed_errors": {
+          "TB4": -1.4,
+          "CU": 4.5,
+          "AU": -2.0,
+          "HLE": -0.7,
+          "SC": -1.1,
+          "CH": 0.2
+        },
+        "rank_among_rivals": 1,
+        "strict_win": true
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 1.6,
+        "signed_errors": {
+          "TB4": -1.4,
+          "CU": 4.5,
+          "AU": -2.0,
+          "HLE": -0.7,
+          "SC": -1.1,
+          "OS": -1.3,
+          "CH": 0.2
+        },
+        "rank_among_rivals": 1,
+        "strict_win": true
+      }
+    },
+    "crowd": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 4.066666666666666,
+        "signed_errors": {
+          "AU": -3.4,
+          "HLE": -1.2,
+          "SC": -7.6
+        },
+        "rank_among_rivals": 7,
+        "strict_win": false
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 4.025,
+        "signed_errors": {
+          "AU": -3.4,
+          "HLE": -1.2,
+          "SC": -7.6,
+          "OS": -3.9
+        },
+        "rank_among_rivals": 7,
+        "strict_win": false
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.8,
+        "signed_errors": {
+          "TB4": 5.9,
+          "CU": 4.5,
+          "AU": -3.4,
+          "HLE": -1.2,
+          "SC": -7.6,
+          "CH": 0.2
+        },
+        "rank_among_rivals": 9,
+        "strict_win": false
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.8142857142857145,
+        "signed_errors": {
+          "TB4": 5.9,
+          "CU": 4.5,
+          "AU": -3.4,
+          "HLE": -1.2,
+          "SC": -7.6,
+          "OS": -3.9,
+          "CH": 0.2
+        },
+        "rank_among_rivals": 8,
+        "strict_win": false
+      }
+    },
+    "original": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 5.566666666666666,
+        "signed_errors": {
+          "AU": -4.4,
+          "HLE": -3.9,
+          "SC": -8.4
+        },
+        "rank_among_rivals": 13,
+        "strict_win": false
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 5.45,
+        "signed_errors": {
+          "AU": -4.4,
+          "HLE": -3.9,
+          "SC": -8.4,
+          "OS": -5.1
+        },
+        "rank_among_rivals": 13,
+        "strict_win": false
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.55,
+        "signed_errors": {
+          "TB4": 6.5,
+          "CU": 3.6,
+          "AU": -4.4,
+          "HLE": -3.9,
+          "SC": -8.4,
+          "CH": -0.5
+        },
+        "rank_among_rivals": 14,
+        "strict_win": false
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.628571428571429,
+        "signed_errors": {
+          "TB4": 6.5,
+          "CU": 3.6,
+          "AU": -4.4,
+          "HLE": -3.9,
+          "SC": -8.4,
+          "OS": -5.1,
+          "CH": -0.5
+        },
+        "rank_among_rivals": 14,
+        "strict_win": false
+      }
+    },
+    "leader": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 1.4666666666666666,
+        "signed_errors": {
+          "AU": 1.6,
+          "HLE": -1.2,
+          "SC": -1.6
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 1.425,
+        "signed_errors": {
+          "AU": 1.6,
+          "HLE": -1.2,
+          "SC": -1.6,
+          "OS": -1.3
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.033333333333333,
+        "signed_errors": {
+          "TB4": 6.4,
+          "CU": 6.0,
+          "AU": 1.6,
+          "HLE": -1.2,
+          "SC": -1.6,
+          "CH": 1.4
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 2.7857142857142856,
+        "signed_errors": {
+          "TB4": 6.4,
+          "CU": 6.0,
+          "AU": 1.6,
+          "HLE": -1.2,
+          "SC": -1.6,
+          "OS": -1.3,
+          "CH": 1.4
+        }
+      }
+    },
+    "late": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 5.233333333333333,
+        "signed_errors": {
+          "AU": -4.7,
+          "HLE": -4.8,
+          "SC": -6.2
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 4.75,
+        "signed_errors": {
+          "AU": -4.7,
+          "HLE": -4.8,
+          "SC": -6.2,
+          "OS": -3.3
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.7666666666666666,
+        "signed_errors": {
+          "TB4": 4.6,
+          "CU": 1.9,
+          "AU": -4.7,
+          "HLE": -4.8,
+          "SC": -6.2,
+          "CH": 0.4
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.7,
+        "signed_errors": {
+          "TB4": 4.6,
+          "CU": 1.9,
+          "AU": -4.7,
+          "HLE": -4.8,
+          "SC": -6.2,
+          "OS": -3.3,
+          "CH": 0.4
+        }
+      }
+    }
+  },
+  "full_ranking": {
+    "P01": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 4.733333333333333,
+        "signed_errors": {
+          "AU": -3.4,
+          "HLE": -3.2,
+          "SC": -7.6
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 4.75,
+        "signed_errors": {
+          "AU": -3.4,
+          "HLE": -3.2,
+          "SC": -7.6,
+          "OS": -4.8
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.7,
+        "signed_errors": {
+          "TB4": 4.4,
+          "CU": 3.0,
+          "AU": -3.4,
+          "HLE": -3.2,
+          "SC": -7.6,
+          "CH": -0.6
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.857142857142857,
+        "signed_errors": {
+          "TB4": 4.4,
+          "CU": 3.0,
+          "AU": -3.4,
+          "HLE": -3.2,
+          "SC": -7.6,
+          "OS": -4.8,
+          "CH": -0.6
+        }
+      }
+    },
+    "P02": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 2.4,
+        "signed_errors": {
+          "AU": -0.4,
+          "HLE": -1.2,
+          "SC": -5.6
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 2.0,
+        "signed_errors": {
+          "AU": -0.4,
+          "HLE": -1.2,
+          "SC": -5.6,
+          "OS": -0.8
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.6666666666666665,
+        "signed_errors": {
+          "TB4": 8.4,
+          "CU": 6.0,
+          "AU": -0.4,
+          "HLE": -1.2,
+          "SC": -5.6,
+          "CH": 0.4
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.257142857142857,
+        "signed_errors": {
+          "TB4": 8.4,
+          "CU": 6.0,
+          "AU": -0.4,
+          "HLE": -1.2,
+          "SC": -5.6,
+          "OS": -0.8,
+          "CH": 0.4
+        }
+      }
+    },
+    "P03": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 4.566666666666666,
+        "signed_errors": {
+          "AU": -3.6,
+          "HLE": -2.3,
+          "SC": -7.8
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 4.675,
+        "signed_errors": {
+          "AU": -3.6,
+          "HLE": -2.3,
+          "SC": -7.8,
+          "OS": -5.0
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.8833333333333333,
+        "signed_errors": {
+          "TB4": 6.2,
+          "CU": 3.2,
+          "AU": -3.6,
+          "HLE": -2.3,
+          "SC": -7.8,
+          "CH": 0.2
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.042857142857143,
+        "signed_errors": {
+          "TB4": 6.2,
+          "CU": 3.2,
+          "AU": -3.6,
+          "HLE": -2.3,
+          "SC": -7.8,
+          "OS": -5.0,
+          "CH": 0.2
+        }
+      }
+    },
+    "P04": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 6.733333333333333,
+        "signed_errors": {
+          "AU": -6.4,
+          "HLE": -3.2,
+          "SC": -10.6
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 6.875,
+        "signed_errors": {
+          "AU": -6.4,
+          "HLE": -3.2,
+          "SC": -10.6,
+          "OS": -7.3
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.533333333333333,
+        "signed_errors": {
+          "TB4": 3.4,
+          "CU": 2.0,
+          "AU": -6.4,
+          "HLE": -3.2,
+          "SC": -10.6,
+          "CH": -1.6
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.928571428571429,
+        "signed_errors": {
+          "TB4": 3.4,
+          "CU": 2.0,
+          "AU": -6.4,
+          "HLE": -3.2,
+          "SC": -10.6,
+          "OS": -7.3,
+          "CH": -1.6
+        }
+      }
+    },
+    "P05": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 6.266666666666667,
+        "signed_errors": {
+          "AU": -5.9,
+          "HLE": -3.2,
+          "SC": -9.7
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 6.025,
+        "signed_errors": {
+          "AU": -5.9,
+          "HLE": -3.2,
+          "SC": -9.7,
+          "OS": -5.3
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.35,
+        "signed_errors": {
+          "TB4": 4.2,
+          "CU": 2.0,
+          "AU": -5.9,
+          "HLE": -3.2,
+          "SC": -9.7,
+          "CH": -1.1
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.485714285714286,
+        "signed_errors": {
+          "TB4": 4.2,
+          "CU": 2.0,
+          "AU": -5.9,
+          "HLE": -3.2,
+          "SC": -9.7,
+          "OS": -5.3,
+          "CH": -1.1
+        }
+      }
+    },
+    "P06": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 2.6666666666666665,
+        "signed_errors": {
+          "AU": -2.4,
+          "HLE": 0.0,
+          "SC": -5.6
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 2.975,
+        "signed_errors": {
+          "AU": -2.4,
+          "HLE": 0.0,
+          "SC": -5.6,
+          "OS": -3.9
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.316666666666667,
+        "signed_errors": {
+          "TB4": 5.5,
+          "CU": 6.2,
+          "AU": -2.4,
+          "HLE": 0.0,
+          "SC": -5.6,
+          "CH": 0.2
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.4,
+        "signed_errors": {
+          "TB4": 5.5,
+          "CU": 6.2,
+          "AU": -2.4,
+          "HLE": 0.0,
+          "SC": -5.6,
+          "OS": -3.9,
+          "CH": 0.2
+        }
+      }
+    },
+    "P07": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 3.933333333333333,
+        "signed_errors": {
+          "AU": -2.7,
+          "HLE": 1.9,
+          "SC": -7.2
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 3.2,
+        "signed_errors": {
+          "AU": -2.7,
+          "HLE": 1.9,
+          "SC": -7.2,
+          "OS": -1.0
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.216666666666667,
+        "signed_errors": {
+          "TB4": 3.2,
+          "CU": 3.6,
+          "AU": -2.7,
+          "HLE": 1.9,
+          "SC": -7.2,
+          "CH": 0.7
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 2.9,
+        "signed_errors": {
+          "TB4": 3.2,
+          "CU": 3.6,
+          "AU": -2.7,
+          "HLE": 1.9,
+          "SC": -7.2,
+          "OS": -1.0,
+          "CH": 0.7
+        }
+      }
+    },
+    "P08": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 5.066666666666666,
+        "signed_errors": {
+          "AU": -4.9,
+          "HLE": -1.7,
+          "SC": -8.6
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 4.875,
+        "signed_errors": {
+          "AU": -4.9,
+          "HLE": -1.7,
+          "SC": -8.6,
+          "OS": -4.3
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.366666666666666,
+        "signed_errors": {
+          "TB4": 5.9,
+          "CU": 4.5,
+          "AU": -4.9,
+          "HLE": -1.7,
+          "SC": -8.6,
+          "CH": -0.6
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.357142857142857,
+        "signed_errors": {
+          "TB4": 5.9,
+          "CU": 4.5,
+          "AU": -4.9,
+          "HLE": -1.7,
+          "SC": -8.6,
+          "OS": -4.3,
+          "CH": -0.6
+        }
+      }
+    },
+    "P09": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 2.8666666666666667,
+        "signed_errors": {
+          "AU": -2.0,
+          "HLE": -0.7,
+          "SC": -5.9
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 3.05,
+        "signed_errors": {
+          "AU": -2.0,
+          "HLE": -0.7,
+          "SC": -5.9,
+          "OS": -3.6
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.45,
+        "signed_errors": {
+          "TB4": 6.4,
+          "CU": 5.3,
+          "AU": -2.0,
+          "HLE": -0.7,
+          "SC": -5.9,
+          "CH": 0.4
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.4714285714285715,
+        "signed_errors": {
+          "TB4": 6.4,
+          "CU": 5.3,
+          "AU": -2.0,
+          "HLE": -0.7,
+          "SC": -5.9,
+          "OS": -3.6,
+          "CH": 0.4
+        }
+      }
+    },
+    "P10": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 2.066666666666667,
+        "signed_errors": {
+          "AU": -0.4,
+          "HLE": -0.2,
+          "SC": -5.6
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 1.75,
+        "signed_errors": {
+          "AU": -0.4,
+          "HLE": -0.2,
+          "SC": -5.6,
+          "OS": -0.8
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.3333333333333335,
+        "signed_errors": {
+          "TB4": 7.4,
+          "CU": 5.0,
+          "AU": -0.4,
+          "HLE": -0.2,
+          "SC": -5.6,
+          "CH": 1.4
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 2.9714285714285715,
+        "signed_errors": {
+          "TB4": 7.4,
+          "CU": 5.0,
+          "AU": -0.4,
+          "HLE": -0.2,
+          "SC": -5.6,
+          "OS": -0.8,
+          "CH": 1.4
+        }
+      }
+    },
+    "P11": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 5.4,
+        "signed_errors": {
+          "AU": -3.9,
+          "HLE": -3.7,
+          "SC": -8.6
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 5.125,
+        "signed_errors": {
+          "AU": -3.9,
+          "HLE": -3.7,
+          "SC": -8.6,
+          "OS": -4.3
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.95,
+        "signed_errors": {
+          "TB4": 4.4,
+          "CU": 2.0,
+          "AU": -3.9,
+          "HLE": -3.7,
+          "SC": -8.6,
+          "CH": -1.1
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.0,
+        "signed_errors": {
+          "TB4": 4.4,
+          "CU": 2.0,
+          "AU": -3.9,
+          "HLE": -3.7,
+          "SC": -8.6,
+          "OS": -4.3,
+          "CH": -1.1
+        }
+      }
+    },
+    "P12": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 4.4,
+        "signed_errors": {
+          "AU": -4.4,
+          "HLE": -1.2,
+          "SC": -7.6
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 4.125,
+        "signed_errors": {
+          "AU": -4.4,
+          "HLE": -1.2,
+          "SC": -7.6,
+          "OS": -3.3
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.833333333333333,
+        "signed_errors": {
+          "TB4": 8.4,
+          "CU": 7.0,
+          "AU": -4.4,
+          "HLE": -1.2,
+          "SC": -7.6,
+          "CH": 0.4
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 4.614285714285714,
+        "signed_errors": {
+          "TB4": 8.4,
+          "CU": 7.0,
+          "AU": -4.4,
+          "HLE": -1.2,
+          "SC": -7.6,
+          "OS": -3.3,
+          "CH": 0.4
+        }
+      }
+    },
+    "P13": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 1.4666666666666666,
+        "signed_errors": {
+          "AU": 1.6,
+          "HLE": -1.2,
+          "SC": -1.6
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 1.425,
+        "signed_errors": {
+          "AU": 1.6,
+          "HLE": -1.2,
+          "SC": -1.6,
+          "OS": -1.3
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.033333333333333,
+        "signed_errors": {
+          "TB4": 6.4,
+          "CU": 6.0,
+          "AU": 1.6,
+          "HLE": -1.2,
+          "SC": -1.6,
+          "CH": 1.4
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 2.7857142857142856,
+        "signed_errors": {
+          "TB4": 6.4,
+          "CU": 6.0,
+          "AU": 1.6,
+          "HLE": -1.2,
+          "SC": -1.6,
+          "OS": -1.3,
+          "CH": 1.4
+        }
+      }
+    },
+    "P15": {
+      "release_three": {
+        "n": 3,
+        "included": [
+          "AU",
+          "HLE",
+          "SC"
+        ],
+        "missing": [],
+        "mae": 5.233333333333333,
+        "signed_errors": {
+          "AU": -4.7,
+          "HLE": -4.8,
+          "SC": -6.2
+        }
+      },
+      "release_plus_offline_proxy": {
+        "n": 4,
+        "included": [
+          "AU",
+          "HLE",
+          "SC",
+          "OS"
+        ],
+        "missing": [],
+        "mae": 4.75,
+        "signed_errors": {
+          "AU": -4.7,
+          "HLE": -4.8,
+          "SC": -6.2,
+          "OS": -3.3
+        }
+      },
+      "system_card_six": {
+        "n": 6,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.7666666666666666,
+        "signed_errors": {
+          "TB4": 4.6,
+          "CU": 1.9,
+          "AU": -4.7,
+          "HLE": -4.8,
+          "SC": -6.2,
+          "CH": 0.4
+        }
+      },
+      "system_card_seven_with_proxy": {
+        "n": 7,
+        "included": [
+          "TB4",
+          "CU",
+          "AU",
+          "HLE",
+          "SC",
+          "OS",
+          "CH"
+        ],
+        "missing": [],
+        "mae": 3.7,
+        "signed_errors": {
+          "TB4": 4.6,
+          "CU": 1.9,
+          "AU": -4.7,
+          "HLE": -4.8,
+          "SC": -6.2,
+          "OS": -3.3,
+          "CH": 0.4
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "2.5": {
+      "assumption_based_intervals_80": {
+        "TB4": [
+          65.5,
+          87.2
+        ],
+        "FR": [
+          52.7,
+          61.6
+        ],
+        "CU": [
+          62.7,
+          69.9
+        ],
+        "AU": [
+          43.0,
+          50.7
+        ],
+        "HLE": [
+          69.4,
+          75.9
+        ],
+        "SC": [
+          71.3,
+          82.5
+        ],
+        "OS": [
+          86.7,
+          97.1
+        ],
+        "CH": [
+          89.6,
+          96.3
+        ]
+      },
+      "seed": 20261019,
+      "draws": 12000,
+      "scenario_counts": {
+        "trend": 3031,
+        "asymmetric": 2945,
+        "central": 6024
+      },
+      "weights": {
+        "central": 0.5,
+        "trend": 0.25,
+        "asymmetric": 0.25
+      },
+      "sigmas": {
+        "TB4": 2.5,
+        "FR": 2.5,
+        "CU": 2.5,
+        "AU": 2.5,
+        "HLE": 2.5,
+        "SC": 2.5,
+        "OS": 2.5,
+        "CH": 2.5
+      },
+      "candidates_by_mask": {
+        "persistence": {
+          "release_three": {
+            "expected_mae": 15.297586301836636,
+            "win": 0.0,
+            "win_by_scenario": {
+              "central": 0.0,
+              "trend": 0.0,
+              "asymmetric": 0.0
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 14.166786015042486,
+            "win": 0.0,
+            "win_by_scenario": {
+              "central": 0.0,
+              "trend": 0.0,
+              "asymmetric": 0.0
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 14.574817085349043,
+            "win": 0.0,
+            "win_by_scenario": {
+              "central": 0.0,
+              "trend": 0.0,
+              "asymmetric": 0.0
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 14.031898238107715,
+            "win": 0.0,
+            "win_by_scenario": {
+              "central": 0.0,
+              "trend": 0.0,
+              "asymmetric": 0.0
+            }
+          }
+        },
+        "trend": {
+          "release_three": {
+            "expected_mae": 3.6872184201433806,
+            "win": 0.41425,
+            "win_by_scenario": {
+              "central": 0.30710491367861886,
+              "trend": 0.999010227647641,
+              "asymmetric": 0.031578947368421054
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 4.071808253798327,
+            "win": 0.38475,
+            "win_by_scenario": {
+              "central": 0.2596281540504648,
+              "trend": 0.999010227647641,
+              "asymmetric": 0.008488964346349746
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 4.131572514428045,
+            "win": 0.39691666666666664,
+            "win_by_scenario": {
+              "central": 0.28818061088977426,
+              "trend": 0.9986803035301881,
+              "asymmetric": 0.0
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 4.2878589773330384,
+            "win": 0.39208333333333334,
+            "win_by_scenario": {
+              "central": 0.2780544488711819,
+              "trend": 0.999670075882547,
+              "asymmetric": 0.0
+            }
+          }
+        },
+        "central": {
+          "release_three": {
+            "expected_mae": 2.6003318773949964,
+            "win": 0.7624166666666666,
+            "win_by_scenario": {
+              "central": 0.8379814077025233,
+              "trend": 0.9861431870669746,
+              "asymmetric": 0.37758913412563666
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 2.734799878081054,
+            "win": 0.7638333333333334,
+            "win_by_scenario": {
+              "central": 0.8862881806108898,
+              "trend": 0.9943912900032993,
+              "asymmetric": 0.27606112054329374
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 3.0300041264591147,
+            "win": 0.7104166666666667,
+            "win_by_scenario": {
+              "central": 0.9060424966799469,
+              "trend": 1.0,
+              "asymmetric": 0.012224108658743633
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 3.0454612341276945,
+            "win": 0.7143333333333334,
+            "win_by_scenario": {
+              "central": 0.9135126162018592,
+              "trend": 1.0,
+              "asymmetric": 0.012903225806451613
+            }
+          }
+        },
+        "asymmetric": {
+          "release_three": {
+            "expected_mae": 3.0194007257118374,
+            "win": 0.7990833333333334,
+            "win_by_scenario": {
+              "central": 0.8130810092961488,
+              "trend": 0.9927416694160344,
+              "asymmetric": 0.5711375212224109
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 3.3002676186797406,
+            "win": 0.8200833333333334,
+            "win_by_scenario": {
+              "central": 0.8670318725099602,
+              "trend": 0.9927416694160344,
+              "asymmetric": 0.5463497453310696
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 4.426232233179506,
+            "win": 0.20741666666666667,
+            "win_by_scenario": {
+              "central": 0.0,
+              "trend": 0.0,
+              "asymmetric": 0.8451612903225807
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 4.385751670951518,
+            "win": 0.20275,
+            "win_by_scenario": {
+              "central": 0.00049800796812749,
+              "trend": 0.0,
+              "asymmetric": 0.8251273344651953
+            }
+          }
+        },
+        "crowd": {
+          "release_three": {
+            "expected_mae": 4.567238519684892,
+            "win": 0.00125,
+            "win_by_scenario": {
+              "central": 0.00099601593625498,
+              "trend": 0.0,
+              "asymmetric": 0.0030560271646859084
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 4.971699163787885,
+            "win": 0.0005833333333333334,
+            "win_by_scenario": {
+              "central": 0.00016600265604249667,
+              "trend": 0.0,
+              "asymmetric": 0.0020373514431239388
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 4.500203248811994,
+            "win": 0.0030833333333333333,
+            "win_by_scenario": {
+              "central": 0.00049800796812749,
+              "trend": 0.0006598482349059716,
+              "asymmetric": 0.010865874363327675
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 4.740900084138398,
+            "win": 0.00375,
+            "win_by_scenario": {
+              "central": 0.00016600265604249667,
+              "trend": 0.0,
+              "asymmetric": 0.014940577249575551
+            }
+          }
+        }
+      },
+      "contest_choice": "central"
+    },
+    "5": {
+      "assumption_based_intervals_80": {
+        "TB4": [
+          64.8,
+          88.8
+        ],
+        "FR": [
+          50.1,
+          64.1
+        ],
+        "CU": [
+          59.6,
+          72.9
+        ],
+        "AU": [
+          40.1,
+          53.5
+        ],
+        "HLE": [
+          66.3,
+          79.0
+        ],
+        "SC": [
+          68.5,
+          84.2
+        ],
+        "OS": [
+          84.0,
+          99.1
+        ],
+        "CH": [
+          86.5,
+          99.5
+        ]
+      },
+      "seed": 20261019,
+      "draws": 12000,
+      "scenario_counts": {
+        "trend": 3031,
+        "asymmetric": 2945,
+        "central": 6024
+      },
+      "weights": {
+        "central": 0.5,
+        "trend": 0.25,
+        "asymmetric": 0.25
+      },
+      "sigmas": {
+        "TB4": 5,
+        "FR": 5,
+        "CU": 5,
+        "AU": 5,
+        "HLE": 5,
+        "SC": 5,
+        "OS": 5,
+        "CH": 5
+      },
+      "candidates_by_mask": {
+        "persistence": {
+          "release_three": {
+            "expected_mae": 15.401955188636887,
+            "win": 0.004833333333333334,
+            "win_by_scenario": {
+              "central": 0.0049800796812749,
+              "trend": 0.008907951171230617,
+              "asymmetric": 0.00033955857385398983
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 14.234282043368976,
+            "win": 0.003,
+            "win_by_scenario": {
+              "central": 0.0034860557768924302,
+              "trend": 0.0029693170570768723,
+              "asymmetric": 0.0020373514431239388
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 14.74898545542526,
+            "win": 0.002416666666666667,
+            "win_by_scenario": {
+              "central": 0.00049800796812749,
+              "trend": 0.0,
+              "asymmetric": 0.008828522920203734
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 14.175025048588195,
+            "win": 0.00225,
+            "win_by_scenario": {
+              "central": 0.00049800796812749,
+              "trend": 0.0,
+              "asymmetric": 0.008149405772495755
+            }
+          }
+        },
+        "trend": {
+          "release_three": {
+            "expected_mae": 5.125213894142201,
+            "win": 0.41825,
+            "win_by_scenario": {
+              "central": 0.31324701195219123,
+              "trend": 0.885186407126361,
+              "asymmetric": 0.15246179966044143
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 5.326825058064793,
+            "win": 0.43133333333333335,
+            "win_by_scenario": {
+              "central": 0.33100929614873836,
+              "trend": 0.9254371494556252,
+              "asymmetric": 0.12801358234295415
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 5.53371607873793,
+            "win": 0.41258333333333336,
+            "win_by_scenario": {
+              "central": 0.3471115537848606,
+              "trend": 0.9386341141537446,
+              "asymmetric": 0.0050933786078098476
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 5.590565003179974,
+            "win": 0.41591666666666666,
+            "win_by_scenario": {
+              "central": 0.3466135458167331,
+              "trend": 0.9468822170900693,
+              "asymmetric": 0.011205432937181663
+            }
+          }
+        },
+        "central": {
+          "release_three": {
+            "expected_mae": 4.3842605910981804,
+            "win": 0.5506666666666666,
+            "win_by_scenario": {
+              "central": 0.5239043824701195,
+              "trend": 0.8538436159683273,
+              "asymmetric": 0.2933786078098472
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 4.415973106273705,
+            "win": 0.5685,
+            "win_by_scenario": {
+              "central": 0.5629150066401063,
+              "trend": 0.9020125371164632,
+              "asymmetric": 0.2366723259762309
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 4.711708864260451,
+            "win": 0.5765833333333333,
+            "win_by_scenario": {
+              "central": 0.6339641434262948,
+              "trend": 0.9848234905971627,
+              "asymmetric": 0.03904923599320883
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 4.683051976766129,
+            "win": 0.5923333333333334,
+            "win_by_scenario": {
+              "central": 0.6618525896414342,
+              "trend": 0.9881227317716925,
+              "asymmetric": 0.042784380305602714
+            }
+          }
+        },
+        "asymmetric": {
+          "release_three": {
+            "expected_mae": 4.651543220604233,
+            "win": 0.5780833333333333,
+            "win_by_scenario": {
+              "central": 0.5403386454183267,
+              "trend": 0.8762784559551303,
+              "asymmetric": 0.34838709677419355
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 4.803796198314175,
+            "win": 0.572,
+            "win_by_scenario": {
+              "central": 0.5444887118193891,
+              "trend": 0.8805674694820191,
+              "asymmetric": 0.31069609507640067
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 5.877238664530334,
+            "win": 0.14325,
+            "win_by_scenario": {
+              "central": 0.012948207171314742,
+              "trend": 0.0003299241174529858,
+              "asymmetric": 0.5568760611205433
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 5.789141016946582,
+            "win": 0.13966666666666666,
+            "win_by_scenario": {
+              "central": 0.017762284196547146,
+              "trend": 0.0013196964698119432,
+              "asymmetric": 0.5314091680814941
+            }
+          }
+        },
+        "crowd": {
+          "release_three": {
+            "expected_mae": 5.891630115468075,
+            "win": 0.0011666666666666668,
+            "win_by_scenario": {
+              "central": 0.0006640106241699867,
+              "trend": 0.0,
+              "asymmetric": 0.003395585738539898
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 6.111491085518101,
+            "win": 0.0009166666666666666,
+            "win_by_scenario": {
+              "central": 0.0008300132802124834,
+              "trend": 0.0,
+              "asymmetric": 0.0020373514431239388
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 5.769051485412749,
+            "win": 0.0015,
+            "win_by_scenario": {
+              "central": 0.0013280212483399733,
+              "trend": 0.0,
+              "asymmetric": 0.003395585738539898
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 5.912197558306358,
+            "win": 0.002416666666666667,
+            "win_by_scenario": {
+              "central": 0.00199203187250996,
+              "trend": 0.0,
+              "asymmetric": 0.005772495755517827
+            }
+          }
+        }
+      },
+      "contest_choice": "central"
+    },
+    "10": {
+      "assumption_based_intervals_80": {
+        "TB4": [
+          61.5,
+          93.8
+        ],
+        "FR": [
+          44.0,
+          70.1
+        ],
+        "CU": [
+          53.2,
+          79.2
+        ],
+        "AU": [
+          33.6,
+          59.8
+        ],
+        "HLE": [
+          60.0,
+          85.4
+        ],
+        "SC": [
+          62.6,
+          90.1
+        ],
+        "OS": [
+          78.1,
+          100.0
+        ],
+        "CH": [
+          80.2,
+          100.0
+        ]
+      },
+      "seed": 20261019,
+      "draws": 12000,
+      "scenario_counts": {
+        "trend": 3031,
+        "asymmetric": 2945,
+        "central": 6024
+      },
+      "weights": {
+        "central": 0.5,
+        "trend": 0.25,
+        "asymmetric": 0.25
+      },
+      "sigmas": {
+        "TB4": 10,
+        "FR": 10,
+        "CU": 10,
+        "AU": 10,
+        "HLE": 10,
+        "SC": 10,
+        "OS": 10,
+        "CH": 10
+      },
+      "candidates_by_mask": {
+        "persistence": {
+          "release_three": {
+            "expected_mae": 16.391836838559264,
+            "win": 0.09108333333333334,
+            "win_by_scenario": {
+              "central": 0.10292164674634795,
+              "trend": 0.08512042230287034,
+              "asymmetric": 0.0730050933786078
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 15.108516748275665,
+            "win": 0.08158333333333333,
+            "win_by_scenario": {
+              "central": 0.09345949535192563,
+              "trend": 0.06499505113823821,
+              "asymmetric": 0.07436332767402377
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 15.719827323288287,
+            "win": 0.05625,
+            "win_by_scenario": {
+              "central": 0.049136786188579015,
+              "trend": 0.016166281755196306,
+              "asymmetric": 0.11205432937181664
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 15.082502916736438,
+            "win": 0.05558333333333333,
+            "win_by_scenario": {
+              "central": 0.04946879150066401,
+              "trend": 0.012867040580666447,
+              "asymmetric": 0.11205432937181664
+            }
+          }
+        },
+        "trend": {
+          "release_three": {
+            "expected_mae": 8.602607323809188,
+            "win": 0.36733333333333335,
+            "win_by_scenario": {
+              "central": 0.3054448871181939,
+              "trend": 0.6179478719894425,
+              "asymmetric": 0.23599320882852293
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 8.436333458236858,
+            "win": 0.42883333333333334,
+            "win_by_scenario": {
+              "central": 0.3608897742363878,
+              "trend": 0.718904651930056,
+              "asymmetric": 0.26926994906621393
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 8.723312807455764,
+            "win": 0.38666666666666666,
+            "win_by_scenario": {
+              "central": 0.36288180610889775,
+              "trend": 0.720884196634774,
+              "asymmetric": 0.09134125636672326
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 8.61105552946498,
+            "win": 0.40066666666666667,
+            "win_by_scenario": {
+              "central": 0.3710159362549801,
+              "trend": 0.744638733091389,
+              "asymmetric": 0.10730050933786078
+            }
+          }
+        },
+        "central": {
+          "release_three": {
+            "expected_mae": 8.186293375142569,
+            "win": 0.36883333333333335,
+            "win_by_scenario": {
+              "central": 0.3338313413014608,
+              "trend": 0.5668096337842297,
+              "asymmetric": 0.2366723259762309
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 7.930689253524621,
+            "win": 0.35075,
+            "win_by_scenario": {
+              "central": 0.31689907038512616,
+              "trend": 0.5730781920158363,
+              "asymmetric": 0.19117147707979626
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 8.1672855088551,
+            "win": 0.45375,
+            "win_by_scenario": {
+              "central": 0.45119521912350596,
+              "trend": 0.7812603101286704,
+              "asymmetric": 0.12190152801358234
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 8.02394142025731,
+            "win": 0.46758333333333335,
+            "win_by_scenario": {
+              "central": 0.4633134130146082,
+              "trend": 0.8020455295282085,
+              "asymmetric": 0.13208828522920205
+            }
+          }
+        },
+        "asymmetric": {
+          "release_three": {
+            "expected_mae": 8.337972314330418,
+            "win": 0.3785,
+            "win_by_scenario": {
+              "central": 0.34080345285524566,
+              "trend": 0.5757175849554602,
+              "asymmetric": 0.25263157894736843
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 8.15871437857412,
+            "win": 0.34091666666666665,
+            "win_by_scenario": {
+              "central": 0.3046148738379814,
+              "trend": 0.5473441108545035,
+              "asymmetric": 0.20271646859083192
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 9.000493461237095,
+            "win": 0.13783333333333334,
+            "win_by_scenario": {
+              "central": 0.0753652058432935,
+              "trend": 0.02837347410095678,
+              "asymmetric": 0.3782682512733446
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 8.80341447696116,
+            "win": 0.13233333333333333,
+            "win_by_scenario": {
+              "central": 0.07304116865869854,
+              "trend": 0.03068294292312768,
+              "asymmetric": 0.35823429541595925
+            }
+          }
+        },
+        "crowd": {
+          "release_three": {
+            "expected_mae": 9.150557972124298,
+            "win": 0.00125,
+            "win_by_scenario": {
+              "central": 0.0016600265604249668,
+              "trend": 0.0003299241174529858,
+              "asymmetric": 0.0013582342954159593
+            }
+          },
+          "release_plus_offline_proxy": {
+            "expected_mae": 8.998153124239415,
+            "win": 0.0004166666666666667,
+            "win_by_scenario": {
+              "central": 0.0006640106241699867,
+              "trend": 0.0,
+              "asymmetric": 0.00033955857385398983
+            }
+          },
+          "system_card_six": {
+            "expected_mae": 8.804138566128145,
+            "win": 0.0011666666666666668,
+            "win_by_scenario": {
+              "central": 0.0016600265604249668,
+              "trend": 0.0,
+              "asymmetric": 0.0013582342954159593
+            }
+          },
+          "system_card_seven_with_proxy": {
+            "expected_mae": 8.766538568193422,
+            "win": 0.0003333333333333333,
+            "win_by_scenario": {
+              "central": 0.00033200531208499334,
+              "trend": 0.0003299241174529858,
+              "asymmetric": 0.00033955857385398983
+            }
+          }
+        }
+      },
+      "contest_choice": "trend"
+    }
+  },
+  "old_components_lower_bound": 4.399999999999999,
+  "old_components": {
+    "cap": {
+      "TB4": 73.0,
+      "FR": 54.8,
+      "CU": 60.7,
+      "AU": 42.6,
+      "HLE": 67.1,
+      "SC": 64.4,
+      "OS": 82.5,
+      "CH": 90.5
+    },
+    "dyn": {
+      "TB4": 74.9,
+      "FR": 58.6,
+      "CU": 64.5,
+      "AU": 48.3,
+      "HLE": 70.5,
+      "SC": 66.5,
+      "OS": 84.5,
+      "CH": 90.8
+    },
+    "crowd": {
+      "TB4": 73.8,
+      "FR": 60.0,
+      "CU": 64.2,
+      "AU": 47.9,
+      "HLE": 72.0,
+      "SC": 66.7,
+      "OS": 84.9,
+      "CH": 91.8
+    }
+  },
+  "sources": {
+    "o47": {
+      "title": "Claude Opus 4.7 System Card",
+      "published": "2026-04-16",
+      "url": "https://www-cdn.anthropic.com/037f06850df7fbe871e206dad004c3db5fd50340/Claude%20Opus%204.7%20System%20Card.pdf"
+    },
+    "o48": {
+      "title": "Claude Opus 4.8 System Card",
+      "published": "2026-05-28",
+      "url": "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf"
+    },
+    "s5": {
+      "title": "Claude Sonnet 5 System Card",
+      "published": "2026-06-30",
+      "url": "https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf"
+    },
+    "o5": {
+      "title": "Claude Opus 5 System Card",
+      "published": "2026-07-24",
+      "url": "https://anthropic.com/claude-opus-5-system-card"
+    },
+    "f51": {
+      "title": "Introducing Claude Fable 5.1 and Claude Mythos 5.1",
+      "published": "2026-09-01",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+    },
+    "o55": {
+      "title": "Introducing Claude Opus 5.5",
+      "published": "2026-09-22",
+      "url": "https://www.anthropic.com/claude-opus-5-5"
+    },
+    "s55": {
+      "title": "Introducing Claude Sonnet 5.5",
+      "published": "2026-09-28",
+      "url": "https://www.anthropic.com/sitemap.xml",
+      "article_url_sha256": "4e3ca8a95d36633072bd77285767813ca85390ba65b7f2620d8350c617b7240e",
+      "system_card": "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"
+    },
+    "h55": {
+      "title": "Introducing Claude Haiku 5.5",
+      "published": "2026-10-07",
+      "url": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    "panel": {
+      "title": "October forecast, Table 7 and archived Telegram thread",
+      "published": "2026-10-19",
+      "url": "https://t.me/nlp_daily/337"
+    },
+    "original": {
+      "title": "Posted ensemble",
+      "published": "2026-10-19",
+      "url": "https://t.me/nlp_daily/337?comment=2205"
+    },
+    "new": {
+      "title": "Additional Telegram entry",
+      "published": "2026-10-22",
+      "url": "https://t.me/nlp_daily/337?comment=2221"
+    },
+    "f52": {
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    },
+    "f52card": {
+      "title": "Claude Fable 5.2 and Mythos 5.2 System Card",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card"
+    }
+  },
+  "observations": [
+    {
+      "model": "Opus 4.6",
+      "benchmark": "HLE",
+      "score": 53.3,
+      "source": "o47",
+      "location": "§8.1, HLE with tools, historical comparator"
+    },
+    {
+      "model": "Opus 4.7",
+      "benchmark": "HLE",
+      "score": 54.7,
+      "source": "o47",
+      "location": "§8.1, HLE with tools"
+    },
+    {
+      "model": "Opus 4.8",
+      "benchmark": "HLE",
+      "score": 57.9,
+      "source": "o48",
+      "location": "§8.1, HLE with tools"
+    },
+    {
+      "model": "Sonnet 4.6",
+      "benchmark": "HLE",
+      "score": 46.8,
+      "source": "s5",
+      "location": "§8.1, HLE with tools, updated grader"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "HLE",
+      "score": 57.4,
+      "source": "s5",
+      "location": "§8.1, HLE with tools"
+    },
+    {
+      "model": "Opus 4.8",
+      "benchmark": "FR",
+      "score": 46.5,
+      "source": "o5",
+      "location": "§8.1, FrontierCode 1.1 Main, historical comparator"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "FR",
+      "score": 53.5,
+      "source": "o5",
+      "location": "§8.1, FrontierCode 1.1 Main and HLE with tools, historical comparators"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "HLE",
+      "score": 63.9,
+      "source": "o5",
+      "location": "§8.1, FrontierCode 1.1 Main and HLE with tools, historical comparators"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "FR",
+      "score": 53.4,
+      "source": "o5",
+      "location": "§8.1, FrontierCode 1.1 Main and HLE with tools"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "HLE",
+      "score": 64.7,
+      "source": "o5",
+      "location": "§8.1, FrontierCode 1.1 Main and HLE with tools"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "TB4",
+      "score": 42.0,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "SC",
+      "score": 24.7,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "HLE",
+      "score": 63.8,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "AU",
+      "score": 17.1,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "TB4",
+      "score": 52.3,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "SC",
+      "score": 29.0,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "HLE",
+      "score": 63.6,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "AU",
+      "score": 26.9,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "TB4",
+      "score": 55.8,
+      "source": "f51",
+      "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "SC",
+      "score": 52.6,
+      "source": "f51",
+      "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "HLE",
+      "score": 65.0,
+      "source": "f51",
+      "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "AU",
+      "score": 31.4,
+      "source": "f51",
+      "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "FR",
+      "score": 50.3,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "CU",
+      "score": 51.8,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "HLE",
+      "score": 65.6,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "OS",
+      "score": 80.7,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "CH",
+      "score": 88.4,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "FR",
+      "score": 48.0,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "CU",
+      "score": 46.6,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "OS",
+      "score": 74.0,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "CH",
+      "score": 83.4,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "TB4",
+      "score": 66.4,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "FR",
+      "score": 54.4,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "CU",
+      "score": 57.8,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "AU",
+      "score": 40.0,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "HLE",
+      "score": 67.7,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "SC",
+      "score": 58.7,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "OS",
+      "score": 81.8,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "CH",
+      "score": 89.0,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "TB4",
+      "score": 10.3,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "FR",
+      "score": 42.4,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "CU",
+      "score": 34.1,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "HLE",
+      "score": 54.9,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "OS",
+      "score": 57.0,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "CH_NO",
+      "score": 15.6,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "TB4",
+      "score": 70.6,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "FR",
+      "score": 52.1,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "CU",
+      "score": 55.5,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "HLE",
+      "score": 64.5,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "OS",
+      "score": 80.1,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "CH_NO",
+      "score": 61.6,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "CH_NO",
+      "score": 64.4,
+      "source": "s55",
+      "location": "Performance table, no-tools Chartography"
+    },
+    {
+      "model": "Haiku 4.5",
+      "benchmark": "TB4",
+      "score": 0.0,
+      "source": "h55",
+      "location": "Performance table, historical comparison published on Haiku 5.5 launch"
+    },
+    {
+      "model": "Haiku 4.5",
+      "benchmark": "HLE",
+      "score": 18.7,
+      "source": "h55",
+      "location": "Performance table, historical comparison published on Haiku 5.5 launch"
+    },
+    {
+      "model": "Haiku 4.5",
+      "benchmark": "OS_OFF",
+      "score": 15.7,
+      "source": "h55",
+      "location": "Performance table, historical comparison published on Haiku 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "OS_OFF",
+      "score": 83.9,
+      "source": "h55",
+      "location": "Performance table, historical comparison on offline subset"
+    },
+    {
+      "model": "Haiku 5.5",
+      "benchmark": "TB4",
+      "score": 39.2,
+      "source": "h55",
+      "location": "Performance table; offline OSWorld"
+    },
+    {
+      "model": "Haiku 5.5",
+      "benchmark": "FR",
+      "score": 46.4,
+      "source": "h55",
+      "location": "Performance table; offline OSWorld"
+    },
+    {
+      "model": "Haiku 5.5",
+      "benchmark": "HLE",
+      "score": 57.4,
+      "source": "h55",
+      "location": "Performance table; offline OSWorld"
+    },
+    {
+      "model": "Haiku 5.5",
+      "benchmark": "OS_OFF",
+      "score": 72.4,
+      "source": "h55",
+      "location": "Performance table; offline OSWorld"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "AU",
+      "score": 51.4,
+      "source": "f52",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "HLE",
+      "score": 74.2,
+      "source": "f52",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "SC",
+      "score": 74.6,
+      "source": "f52",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "OS_OFF",
+      "score": 89.3,
+      "source": "f52",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "CH_NO",
+      "score": 73.4,
+      "source": "f52",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "TB4",
+      "score": 67.6,
+      "source": "f52card",
+      "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "CU",
+      "score": 60.0,
+      "source": "f52card",
+      "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "CH",
+      "score": 91.6,
+      "source": "f52card",
+      "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+    }
+  ],
+  "values": [
+    {
+      "id": "FoldCount",
+      "value": 7.0,
+      "source": "backtest.n_releases",
+      "unit": "releases",
+      "digits": 0,
+      "rendered": "7"
+    },
+    {
+      "id": "CellCount",
+      "value": 17.0,
+      "source": "backtest.n_cells",
+      "unit": "cells",
+      "digits": 0,
+      "rendered": "17"
+    },
+    {
+      "id": "MissingCount",
+      "value": 9.0,
+      "source": "backtest.folds.unscored",
+      "unit": "cells",
+      "digits": 0,
+      "rendered": "9"
+    },
+    {
+      "id": "PersistenceMacro",
+      "value": 5.92,
+      "source": "backtest.release_macro_mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "5.92"
+    },
+    {
+      "id": "TrendMacro",
+      "value": 3.81,
+      "source": "backtest.release_macro_mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "3.81"
+    },
+    {
+      "id": "SubsetPersistence",
+      "value": 4.45,
+      "source": "macro_without_opus_5_and_55",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "4.45"
+    },
+    {
+      "id": "SubsetTrend",
+      "value": 5.08,
+      "source": "macro_without_opus_5_and_55",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "5.08"
+    },
+    {
+      "id": "BoundOld",
+      "value": 4.4,
+      "source": "old_components_lower_bound",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "4.40"
+    },
+    {
+      "id": "RepeatDraws",
+      "value": 12000.0,
+      "source": "forecast.simulation.draws",
+      "unit": "draws",
+      "digits": 0,
+      "rendered": "12000"
+    },
+    {
+      "id": "ReplayOld",
+      "value": 4.63,
+      "source": "scores.original",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "4.63"
+    },
+    {
+      "id": "ReplayCentral",
+      "value": 4.03,
+      "source": "scores.central",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "4.03"
+    },
+    {
+      "id": "ReplayAsym",
+      "value": 1.6,
+      "source": "scores.asymmetric",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "1.60"
+    },
+    {
+      "id": "ReplayLeader",
+      "value": 2.79,
+      "source": "scores.leader",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "2.79"
+    },
+    {
+      "id": "BacktestFablePersist",
+      "value": 1.1,
+      "source": "backtest.folds.Fable 5.1",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "1.10"
+    },
+    {
+      "id": "BacktestFableTrend",
+      "value": 5.8,
+      "source": "backtest.folds.Fable 5.1",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "5.80"
+    },
+    {
+      "id": "FutureTrendWeight",
+      "value": 0.45,
+      "source": "prospective.weights",
+      "unit": "probability",
+      "digits": 2,
+      "rendered": "0.45"
+    },
+    {
+      "id": "FuturePriorWeight",
+      "value": 0.35,
+      "source": "prospective.weights",
+      "unit": "probability",
+      "digits": 2,
+      "rendered": "0.35"
+    },
+    {
+      "id": "FutureStepWeight",
+      "value": 0.2,
+      "source": "prospective.weights",
+      "unit": "probability",
+      "digits": 2,
+      "rendered": "0.20"
+    },
+    {
+      "id": "SciencePrior",
+      "value": 74.6,
+      "source": "prospective.benchmarks.SC",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "74.6"
+    },
+    {
+      "id": "ScienceForecast",
+      "value": 87.1,
+      "source": "prospective.benchmarks.SC",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "87.1"
+    },
+    {
+      "id": "ScienceLower",
+      "value": 70.4,
+      "source": "prospective.benchmarks.SC",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "70.4"
+    },
+    {
+      "id": "ScienceUpper",
+      "value": 95.8,
+      "source": "prospective.benchmarks.SC",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "95.8"
+    },
+    {
+      "id": "Opus 4.8-n",
+      "value": 1.0,
+      "source": "backtest.folds.results",
+      "unit": "cells",
+      "digits": 0,
+      "rendered": "1"
+    },
+    {
+      "id": "Opus 4.8-p",
+      "value": 3.2,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "3.20"
+    },
+    {
+      "id": "Opus 4.8-t",
+      "value": 2.7,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "2.70"
+    },
+    {
+      "id": "Sonnet 5-n",
+      "value": 1.0,
+      "source": "backtest.folds.results",
+      "unit": "cells",
+      "digits": 0,
+      "rendered": "1"
+    },
+    {
+      "id": "Sonnet 5-p",
+      "value": 0.5,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "0.50"
+    },
+    {
+      "id": "Sonnet 5-t",
+      "value": 0.5,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "0.50"
+    },
+    {
+      "id": "Opus 5-n",
+      "value": 1.0,
+      "source": "backtest.folds.results",
+      "unit": "cells",
+      "digits": 0,
+      "rendered": "1"
+    },
+    {
+      "id": "Opus 5-p",
+      "value": 6.8,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "6.80"
+    },
+    {
+      "id": "Opus 5-t",
+      "value": 0.3,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "0.30"
+    },
+    {
+      "id": "Fable 5.1-n",
+      "value": 1.0,
+      "source": "backtest.folds.results",
+      "unit": "cells",
+      "digits": 0,
+      "rendered": "1"
+    },
+    {
+      "id": "Fable 5.1-p",
+      "value": 1.1,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "1.10"
+    },
+    {
+      "id": "Fable 5.1-t",
+      "value": 5.8,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "5.80"
+    },
+    {
+      "id": "Opus 5.5-n",
+      "value": 5.0,
+      "source": "backtest.folds.results",
+      "unit": "cells",
+      "digits": 0,
+      "rendered": "5"
+    },
+    {
+      "id": "Opus 5.5-p",
+      "value": 12.4,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "12.40"
+    },
+    {
+      "id": "Opus 5.5-t",
+      "value": 0.96,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "0.96"
+    },
+    {
+      "id": "Sonnet 5.5-n",
+      "value": 5.0,
+      "source": "backtest.folds.results",
+      "unit": "cells",
+      "digits": 0,
+      "rendered": "5"
+    },
+    {
+      "id": "Sonnet 5.5-p",
+      "value": 3.76,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "3.76"
+    },
+    {
+      "id": "Sonnet 5.5-t",
+      "value": 2.68,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "2.68"
+    },
+    {
+      "id": "Haiku 5.5-n",
+      "value": 3.0,
+      "source": "backtest.folds.results",
+      "unit": "cells",
+      "digits": 0,
+      "rendered": "3"
+    },
+    {
+      "id": "Haiku 5.5-p",
+      "value": 13.7,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "13.70"
+    },
+    {
+      "id": "Haiku 5.5-t",
+      "value": 13.7,
+      "source": "backtest.folds.mae",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "13.70"
+    },
+    {
+      "id": "persistence-release_three",
+      "value": 16.87,
+      "source": "scores.persistence.release_three",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "16.87"
+    },
+    {
+      "id": "persistence-release_plus_offline_proxy",
+      "value": 14.8,
+      "source": "scores.persistence.release_plus_offline_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "14.80"
+    },
+    {
+      "id": "persistence-system_card_six",
+      "value": 12.3,
+      "source": "scores.persistence.system_card_six",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "12.30"
+    },
+    {
+      "id": "persistence-system_card_seven_with_proxy",
+      "value": 11.77,
+      "source": "scores.persistence.system_card_seven_with_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "11.77"
+    },
+    {
+      "id": "trend-release_three",
+      "value": 5.23,
+      "source": "scores.trend.release_three",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "5.23"
+    },
+    {
+      "id": "trend-release_plus_offline_proxy",
+      "value": 5.65,
+      "source": "scores.trend.release_plus_offline_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "5.65"
+    },
+    {
+      "id": "trend-system_card_six",
+      "value": 7.52,
+      "source": "scores.trend.system_card_six",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "7.52"
+    },
+    {
+      "id": "trend-system_card_seven_with_proxy",
+      "value": 7.43,
+      "source": "scores.trend.system_card_seven_with_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "7.43"
+    },
+    {
+      "id": "central-release_three",
+      "value": 2.23,
+      "source": "scores.central.release_three",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "2.23"
+    },
+    {
+      "id": "central-release_plus_offline_proxy",
+      "value": 2.05,
+      "source": "scores.central.release_plus_offline_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "2.05"
+    },
+    {
+      "id": "central-system_card_six",
+      "value": 4.45,
+      "source": "scores.central.system_card_six",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "4.45"
+    },
+    {
+      "id": "central-system_card_seven_with_proxy",
+      "value": 4.03,
+      "source": "scores.central.system_card_seven_with_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "4.03"
+    },
+    {
+      "id": "asymmetric-release_three",
+      "value": 1.27,
+      "source": "scores.asymmetric.release_three",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "1.27"
+    },
+    {
+      "id": "asymmetric-release_plus_offline_proxy",
+      "value": 1.28,
+      "source": "scores.asymmetric.release_plus_offline_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "1.28"
+    },
+    {
+      "id": "asymmetric-system_card_six",
+      "value": 1.65,
+      "source": "scores.asymmetric.system_card_six",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "1.65"
+    },
+    {
+      "id": "asymmetric-system_card_seven_with_proxy",
+      "value": 1.6,
+      "source": "scores.asymmetric.system_card_seven_with_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "1.60"
+    },
+    {
+      "id": "crowd-release_three",
+      "value": 4.07,
+      "source": "scores.crowd.release_three",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "4.07"
+    },
+    {
+      "id": "crowd-release_plus_offline_proxy",
+      "value": 4.03,
+      "source": "scores.crowd.release_plus_offline_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "4.03"
+    },
+    {
+      "id": "crowd-system_card_six",
+      "value": 3.8,
+      "source": "scores.crowd.system_card_six",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "3.80"
+    },
+    {
+      "id": "crowd-system_card_seven_with_proxy",
+      "value": 3.81,
+      "source": "scores.crowd.system_card_seven_with_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "3.81"
+    },
+    {
+      "id": "original-release_three",
+      "value": 5.57,
+      "source": "scores.original.release_three",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "5.57"
+    },
+    {
+      "id": "original-release_plus_offline_proxy",
+      "value": 5.45,
+      "source": "scores.original.release_plus_offline_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "5.45"
+    },
+    {
+      "id": "original-system_card_six",
+      "value": 4.55,
+      "source": "scores.original.system_card_six",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "4.55"
+    },
+    {
+      "id": "original-system_card_seven_with_proxy",
+      "value": 4.63,
+      "source": "scores.original.system_card_seven_with_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "4.63"
+    },
+    {
+      "id": "leader-release_three",
+      "value": 1.47,
+      "source": "scores.leader.release_three",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "1.47"
+    },
+    {
+      "id": "leader-release_plus_offline_proxy",
+      "value": 1.43,
+      "source": "scores.leader.release_plus_offline_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "1.43"
+    },
+    {
+      "id": "leader-system_card_six",
+      "value": 3.03,
+      "source": "scores.leader.system_card_six",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "3.03"
+    },
+    {
+      "id": "leader-system_card_seven_with_proxy",
+      "value": 2.79,
+      "source": "scores.leader.system_card_seven_with_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "2.79"
+    },
+    {
+      "id": "late-release_three",
+      "value": 5.23,
+      "source": "scores.late.release_three",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "5.23"
+    },
+    {
+      "id": "late-release_plus_offline_proxy",
+      "value": 4.75,
+      "source": "scores.late.release_plus_offline_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "4.75"
+    },
+    {
+      "id": "late-system_card_six",
+      "value": 3.77,
+      "source": "scores.late.system_card_six",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "3.77"
+    },
+    {
+      "id": "late-system_card_seven_with_proxy",
+      "value": 3.7,
+      "source": "scores.late.system_card_seven_with_proxy",
+      "unit": "pp",
+      "digits": 2,
+      "rendered": "3.70"
+    },
+    {
+      "id": "central-TB4-prediction",
+      "value": 80.0,
+      "source": "forecast.candidates.central",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "80.0"
+    },
+    {
+      "id": "asymmetric-TB4-prediction",
+      "value": 66.2,
+      "source": "forecast.candidates.asymmetric",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "66.2"
+    },
+    {
+      "id": "TB4-actual",
+      "value": 67.6,
+      "source": "outcome.scores",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "67.6"
+    },
+    {
+      "id": "central-FR-prediction",
+      "value": 57.1,
+      "source": "forecast.candidates.central",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "57.1"
+    },
+    {
+      "id": "asymmetric-FR-prediction",
+      "value": 60.5,
+      "source": "forecast.candidates.asymmetric",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "60.5"
+    },
+    {
+      "id": "central-CU-prediction",
+      "value": 66.3,
+      "source": "forecast.candidates.central",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "66.3"
+    },
+    {
+      "id": "asymmetric-CU-prediction",
+      "value": 64.5,
+      "source": "forecast.candidates.asymmetric",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "64.5"
+    },
+    {
+      "id": "CU-actual",
+      "value": 60.0,
+      "source": "outcome.scores",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "60.0"
+    },
+    {
+      "id": "central-AU-prediction",
+      "value": 46.5,
+      "source": "forecast.candidates.central",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "46.5"
+    },
+    {
+      "id": "asymmetric-AU-prediction",
+      "value": 49.4,
+      "source": "forecast.candidates.asymmetric",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "49.4"
+    },
+    {
+      "id": "AU-actual",
+      "value": 51.4,
+      "source": "outcome.scores",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "51.4"
+    },
+    {
+      "id": "central-HLE-prediction",
+      "value": 72.6,
+      "source": "forecast.candidates.central",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "72.6"
+    },
+    {
+      "id": "asymmetric-HLE-prediction",
+      "value": 73.5,
+      "source": "forecast.candidates.asymmetric",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "73.5"
+    },
+    {
+      "id": "HLE-actual",
+      "value": 74.2,
+      "source": "outcome.scores",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "74.2"
+    },
+    {
+      "id": "central-SC-prediction",
+      "value": 74.4,
+      "source": "forecast.candidates.central",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "74.4"
+    },
+    {
+      "id": "asymmetric-SC-prediction",
+      "value": 73.5,
+      "source": "forecast.candidates.asymmetric",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "73.5"
+    },
+    {
+      "id": "SC-actual",
+      "value": 74.6,
+      "source": "outcome.scores",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "74.6"
+    },
+    {
+      "id": "central-OS-prediction",
+      "value": 90.8,
+      "source": "forecast.candidates.central",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "90.8"
+    },
+    {
+      "id": "asymmetric-OS-prediction",
+      "value": 88.0,
+      "source": "forecast.candidates.asymmetric",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "88.0"
+    },
+    {
+      "id": "OS-actual",
+      "value": 89.3,
+      "source": "outcome.scores",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "89.3"
+    },
+    {
+      "id": "central-CH-prediction",
+      "value": 92.9,
+      "source": "forecast.candidates.central",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "92.9"
+    },
+    {
+      "id": "asymmetric-CH-prediction",
+      "value": 91.8,
+      "source": "forecast.candidates.asymmetric",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "91.8"
+    },
+    {
+      "id": "CH-actual",
+      "value": 91.6,
+      "source": "outcome.scores",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "91.6"
+    },
+    {
+      "id": "sigma-2.5",
+      "value": 2.5,
+      "source": "sensitivity",
+      "unit": "pp",
+      "digits": 1,
+      "rendered": "2.5"
+    },
+    {
+      "id": "2.5-central-min-win",
+      "value": 71.0,
+      "source": "sensitivity.2.5.central",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "71.0"
+    },
+    {
+      "id": "2.5-asymmetric-min-win",
+      "value": 20.3,
+      "source": "sensitivity.2.5.asymmetric",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "20.3"
+    },
+    {
+      "id": "2.5-trend-min-win",
+      "value": 38.5,
+      "source": "sensitivity.2.5.trend",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "38.5"
+    },
+    {
+      "id": "sigma-5",
+      "value": 5.0,
+      "source": "sensitivity",
+      "unit": "pp",
+      "digits": 1,
+      "rendered": "5.0"
+    },
+    {
+      "id": "5-central-min-win",
+      "value": 55.1,
+      "source": "sensitivity.5.central",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "55.1"
+    },
+    {
+      "id": "5-asymmetric-min-win",
+      "value": 14.0,
+      "source": "sensitivity.5.asymmetric",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "14.0"
+    },
+    {
+      "id": "5-trend-min-win",
+      "value": 41.3,
+      "source": "sensitivity.5.trend",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "41.3"
+    },
+    {
+      "id": "sigma-10",
+      "value": 10.0,
+      "source": "sensitivity",
+      "unit": "pp",
+      "digits": 1,
+      "rendered": "10.0"
+    },
+    {
+      "id": "10-central-min-win",
+      "value": 35.1,
+      "source": "sensitivity.10.central",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "35.1"
+    },
+    {
+      "id": "10-asymmetric-min-win",
+      "value": 13.2,
+      "source": "sensitivity.10.asymmetric",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "13.2"
+    },
+    {
+      "id": "10-trend-min-win",
+      "value": 36.7,
+      "source": "sensitivity.10.trend",
+      "unit": "%",
+      "digits": 1,
+      "rendered": "36.7"
+    }
+  ],
+  "tolerances": {
+    "FoldCount": 0,
+    "CellCount": 0,
+    "MissingCount": 0,
+    "PersistenceMacro": 2,
+    "TrendMacro": 2,
+    "SubsetPersistence": 2,
+    "SubsetTrend": 2,
+    "BoundOld": 2,
+    "RepeatDraws": 0,
+    "ReplayOld": 2,
+    "ReplayCentral": 2,
+    "ReplayAsym": 2,
+    "ReplayLeader": 2,
+    "BacktestFablePersist": 2,
+    "BacktestFableTrend": 2,
+    "FutureTrendWeight": 2,
+    "FuturePriorWeight": 2,
+    "FutureStepWeight": 2,
+    "SciencePrior": 1,
+    "ScienceForecast": 1,
+    "ScienceLower": 1,
+    "ScienceUpper": 1,
+    "Opus 4.8-n": 0,
+    "Opus 4.8-p": 2,
+    "Opus 4.8-t": 2,
+    "Sonnet 5-n": 0,
+    "Sonnet 5-p": 2,
+    "Sonnet 5-t": 2,
+    "Opus 5-n": 0,
+    "Opus 5-p": 2,
+    "Opus 5-t": 2,
+    "Fable 5.1-n": 0,
+    "Fable 5.1-p": 2,
+    "Fable 5.1-t": 2,
+    "Opus 5.5-n": 0,
+    "Opus 5.5-p": 2,
+    "Opus 5.5-t": 2,
+    "Sonnet 5.5-n": 0,
+    "Sonnet 5.5-p": 2,
+    "Sonnet 5.5-t": 2,
+    "Haiku 5.5-n": 0,
+    "Haiku 5.5-p": 2,
+    "Haiku 5.5-t": 2,
+    "persistence-release_three": 2,
+    "persistence-release_plus_offline_proxy": 2,
+    "persistence-system_card_six": 2,
+    "persistence-system_card_seven_with_proxy": 2,
+    "trend-release_three": 2,
+    "trend-release_plus_offline_proxy": 2,
+    "trend-system_card_six": 2,
+    "trend-system_card_seven_with_proxy": 2,
+    "central-release_three": 2,
+    "central-release_plus_offline_proxy": 2,
+    "central-system_card_six": 2,
+    "central-system_card_seven_with_proxy": 2,
+    "asymmetric-release_three": 2,
+    "asymmetric-release_plus_offline_proxy": 2,
+    "asymmetric-system_card_six": 2,
+    "asymmetric-system_card_seven_with_proxy": 2,
+    "crowd-release_three": 2,
+    "crowd-release_plus_offline_proxy": 2,
+    "crowd-system_card_six": 2,
+    "crowd-system_card_seven_with_proxy": 2,
+    "original-release_three": 2,
+    "original-release_plus_offline_proxy": 2,
+    "original-system_card_six": 2,
+    "original-system_card_seven_with_proxy": 2,
+    "leader-release_three": 2,
+    "leader-release_plus_offline_proxy": 2,
+    "leader-system_card_six": 2,
+    "leader-system_card_seven_with_proxy": 2,
+    "late-release_three": 2,
+    "late-release_plus_offline_proxy": 2,
+    "late-system_card_six": 2,
+    "late-system_card_seven_with_proxy": 2,
+    "central-TB4-prediction": 1,
+    "asymmetric-TB4-prediction": 1,
+    "TB4-actual": 1,
+    "central-FR-prediction": 1,
+    "asymmetric-FR-prediction": 1,
+    "central-CU-prediction": 1,
+    "asymmetric-CU-prediction": 1,
+    "CU-actual": 1,
+    "central-AU-prediction": 1,
+    "asymmetric-AU-prediction": 1,
+    "AU-actual": 1,
+    "central-HLE-prediction": 1,
+    "asymmetric-HLE-prediction": 1,
+    "HLE-actual": 1,
+    "central-SC-prediction": 1,
+    "asymmetric-SC-prediction": 1,
+    "SC-actual": 1,
+    "central-OS-prediction": 1,
+    "asymmetric-OS-prediction": 1,
+    "OS-actual": 1,
+    "central-CH-prediction": 1,
+    "asymmetric-CH-prediction": 1,
+    "CH-actual": 1,
+    "sigma-2.5": 1,
+    "2.5-central-min-win": 1,
+    "2.5-asymmetric-min-win": 1,
+    "2.5-trend-min-win": 1,
+    "sigma-5": 1,
+    "5-central-min-win": 1,
+    "5-asymmetric-min-win": 1,
+    "5-trend-min-win": 1,
+    "sigma-10": 1,
+    "10-central-min-win": 1,
+    "10-asymmetric-min-win": 1,
+    "10-trend-min-win": 1
+  }
+}

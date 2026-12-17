@@ -1,0 +1,522 @@
+{
+  "method_version": "1.0",
+  "target": "Fable 5.5",
+  "cutoff": "2026-11-09",
+  "input_sha256": "b3f43665298440a3f96458c568738918e7312d3e250b3a941babd1fe7afbdb9f",
+  "benchmarks": [
+    "FR2",
+    "FSWE",
+    "AU_Z",
+    "SC",
+    "OS_OFF",
+    "HLE",
+    "CH_NO",
+    "WANDR"
+  ],
+  "settings": {
+    "FR2": {
+      "label": "FrontierCode 2.0",
+      "setting": "Cognition 132-task v2.0 suite; xhigh for both Fable models",
+      "group": "coding"
+    },
+    "FSWE": {
+      "label": "FrontierSWE v2",
+      "setting": "Proximal FrontierSWE v2; published headline score",
+      "group": "coding"
+    },
+    "AU_Z": {
+      "label": "AutomationBench 1.0.6",
+      "setting": "Zapier release report; private set, max effort, strict pass; production fallback policy",
+      "group": "agents"
+    },
+    "SC": {
+      "label": "Terminal-Bench-Science 0.1",
+      "setting": "Anthropic headline with safeguards; excludes Mythos",
+      "group": "agents"
+    },
+    "OS_OFF": {
+      "label": "OSWorld 2.1 offline partial",
+      "setting": "Official offline subset; partial checkpoint score",
+      "group": "agents"
+    },
+    "HLE": {
+      "label": "Humanity’s Last Exam",
+      "setting": "With tools; Anthropic release-reported budget and grader, varies across releases",
+      "group": "reasoning"
+    },
+    "CH_NO": {
+      "label": "Chartography without tools",
+      "setting": "No-tools variant",
+      "group": "vision"
+    },
+    "WANDR": {
+      "label": "WANDR",
+      "setting": "Perplexity WANDR relaxed score; official Anthropic table",
+      "group": "agents"
+    }
+  },
+  "models": {
+    "Fable 5": {
+      "family": "Fable",
+      "released": "2026-06-09"
+    },
+    "Fable 5.1": {
+      "family": "Fable",
+      "released": "2026-09-01"
+    },
+    "Fable 5.2": {
+      "family": "Fable",
+      "released": "2026-11-09"
+    }
+  },
+  "masks": {
+    "all": [
+      "FR2",
+      "FSWE",
+      "AU_Z",
+      "SC",
+      "OS_OFF",
+      "HLE",
+      "CH_NO",
+      "WANDR"
+    ]
+  },
+  "central": [
+    54.7,
+    74.4,
+    61.1,
+    87.1,
+    91.2,
+    76.8,
+    82.9,
+    86.6
+  ],
+  "candidates": {
+    "persistence": [
+      49.1,
+      69.9,
+      51.4,
+      74.6,
+      89.3,
+      74.2,
+      73.4,
+      82.1
+    ],
+    "trend": [
+      54.7,
+      74.4,
+      61.1,
+      87.1,
+      91.2,
+      76.8,
+      82.9,
+      86.6
+    ],
+    "central": [
+      54.7,
+      74.4,
+      61.1,
+      87.1,
+      91.2,
+      76.8,
+      82.9,
+      86.6
+    ],
+    "asymmetric": [
+      61.6,
+      80.1,
+      73.2,
+      91.1,
+      93.7,
+      80.7,
+      94.9,
+      92.2
+    ]
+  },
+  "evidence": {
+    "FR2": {
+      "persistence": 49.1,
+      "trend": 54.66666666666667,
+      "central": 54.66666666666667,
+      "asymmetric": 61.625,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        16.700000000000003
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5.1",
+          "benchmark": "FR2",
+          "score": 32.4,
+          "source": "f52",
+          "location": "Release table; paired historical comparators"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "FR2",
+          "score": 49.1,
+          "source": "f52",
+          "location": "Release table; headline benchmark scores"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "FSWE": {
+      "persistence": 69.9,
+      "trend": 74.43333333333334,
+      "central": 74.43333333333334,
+      "asymmetric": 80.10000000000001,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        13.600000000000009
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5.1",
+          "benchmark": "FSWE",
+          "score": 56.3,
+          "source": "f52",
+          "location": "Release table; paired historical comparators"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "FSWE",
+          "score": 69.9,
+          "source": "f52",
+          "location": "Release table; headline benchmark scores"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "AU_Z": {
+      "persistence": 51.4,
+      "trend": 61.06666666666666,
+      "central": 61.06666666666666,
+      "asymmetric": 73.15,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        29.0
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5.1",
+          "benchmark": "AU_Z",
+          "score": 22.4,
+          "source": "zapier_f52",
+          "location": "Sections 01–02; comparison at Max"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "AU_Z",
+          "score": 51.4,
+          "source": "zapier_f52",
+          "location": "Sections 01–02; Max, with default fallbacks"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "SC": {
+      "persistence": 74.6,
+      "trend": 87.07499999999999,
+      "central": 87.07499999999999,
+      "asymmetric": 91.1,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        27.900000000000002,
+        21.999999999999993
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5",
+          "benchmark": "SC",
+          "score": 24.7,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "SC",
+          "score": 52.6,
+          "source": "f51",
+          "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "SC",
+          "score": 74.6,
+          "source": "f52",
+          "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "OS_OFF": {
+      "persistence": 89.3,
+      "trend": 91.23333333333333,
+      "central": 91.23333333333333,
+      "asymmetric": 93.64999999999999,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        5.799999999999997
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5.1",
+          "benchmark": "OS_OFF",
+          "score": 83.5,
+          "source": "f52",
+          "location": "Release table; paired historical comparators"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "OS_OFF",
+          "score": 89.3,
+          "source": "f52",
+          "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "HLE": {
+      "persistence": 74.2,
+      "trend": 76.80000000000001,
+      "central": 76.80000000000001,
+      "asymmetric": 80.65,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        1.7999999999999972,
+        8.600000000000009
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5",
+          "benchmark": "HLE",
+          "score": 63.8,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "HLE",
+          "score": 65.6,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "HLE",
+          "score": 74.2,
+          "source": "f52",
+          "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "CH_NO": {
+      "persistence": 73.4,
+      "trend": 82.93333333333334,
+      "central": 82.93333333333334,
+      "asymmetric": 94.85000000000001,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        28.60000000000001
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5.1",
+          "benchmark": "CH_NO",
+          "score": 44.8,
+          "source": "f52",
+          "location": "Release table; paired historical comparators"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "CH_NO",
+          "score": 73.4,
+          "source": "f52",
+          "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "WANDR": {
+      "persistence": 82.1,
+      "trend": 86.56666666666666,
+      "central": 86.56666666666666,
+      "asymmetric": 92.14999999999999,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        13.399999999999991
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5.1",
+          "benchmark": "WANDR",
+          "score": 68.7,
+          "source": "f52",
+          "location": "Release table; paired historical comparators"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "WANDR",
+          "score": 82.1,
+          "source": "f52",
+          "location": "Release table; headline benchmark scores"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    }
+  },
+  "rivals": [],
+  "sources": {
+    "f51": {
+      "title": "Introducing Claude Fable 5.1 and Claude Mythos 5.1",
+      "published": "2026-09-01",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+    },
+    "f52": {
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    },
+    "o55": {
+      "title": "Introducing Claude Opus 5.5",
+      "published": "2026-09-22",
+      "url": "https://www.anthropic.com/claude-opus-5-5"
+    },
+    "zapier_f52": {
+      "title": "Zapier Fable 5.2 release report",
+      "url": "https://zapier.com/benchmarks/claude-fable5_2-report",
+      "published": "2026-11-09"
+    }
+  },
+  "simulation": {
+    "assumption_based_intervals_80": {
+      "FR2": [
+        45.5,
+        63.1
+      ],
+      "FSWE": [
+        66.1,
+        82.2
+      ],
+      "AU_Z": [
+        47.0,
+        74.2
+      ],
+      "SC": [
+        70.4,
+        95.8
+      ],
+      "OS_OFF": [
+        84.4,
+        97.7
+      ],
+      "HLE": [
+        69.6,
+        83.8
+      ],
+      "CH_NO": [
+        68.7,
+        96.3
+      ],
+      "WANDR": [
+        78.2,
+        94.3
+      ]
+    },
+    "seed": 20261109,
+    "draws": 12000,
+    "scenario_counts": {
+      "central": 5385,
+      "asymmetric": 2405,
+      "persistence": 4210
+    },
+    "weights": {
+      "central": 0.45,
+      "asymmetric": 0.2,
+      "persistence": 0.35
+    },
+    "sigmas": {
+      "FR2": 5,
+      "FSWE": 5,
+      "AU_Z": 7,
+      "SC": 7,
+      "OS_OFF": 5,
+      "HLE": 5,
+      "CH_NO": 7,
+      "WANDR": 5
+    },
+    "candidates_by_mask": {
+      "persistence": {
+        "all": {
+          "expected_mae": 7.515061186827901,
+          "win": null,
+          "win_by_scenario": {
+            "central": null,
+            "asymmetric": null,
+            "persistence": null
+          }
+        }
+      },
+      "trend": {
+        "all": {
+          "expected_mae": 6.124761933508452,
+          "win": null,
+          "win_by_scenario": {
+            "central": null,
+            "asymmetric": null,
+            "persistence": null
+          }
+        }
+      },
+      "central": {
+        "all": {
+          "expected_mae": 6.124761933508452,
+          "win": null,
+          "win_by_scenario": {
+            "central": null,
+            "asymmetric": null,
+            "persistence": null
+          }
+        }
+      },
+      "asymmetric": {
+        "all": {
+          "expected_mae": 8.881892625075402,
+          "win": null,
+          "win_by_scenario": {
+            "central": null,
+            "asymmetric": null,
+            "persistence": null
+          }
+        }
+      }
+    },
+    "contest_choice": null
+  }
+}

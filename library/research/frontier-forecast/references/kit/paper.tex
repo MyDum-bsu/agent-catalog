@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage[round,authoryear]{natbib}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Forecasting Benchmark Scores Before Release},
+  pdfauthor={Independent analysis},
+  pdfsubject={Historical backtesting, contest analysis, and a prospective Fable forecast}}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=1pt,topsep=2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Forecasting benchmark scores before release}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+
+\input{numbers.tex}
+\title{\vspace{-1.2cm}\bfseries Forecasting Benchmark Scores Before Release\\[2pt]
+\large Evidence from Claude Releases and Crowd Forecasts\\[8pt]
+\normalsize A chronological backtest and a retrospective analysis of the Fable contest}
+\author{\normalsize Independent analysis}
+\date{\normalsize 9 November 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.5cm}
+
+\begin{abstract}
+\noindent
+We forecast the benchmark scores that a provider will publish for an unreleased language model. The method combines a trend estimated from earlier releases with a crowd median when submissions are available. A separate simulation compares contest entries across plausible sets of scored benchmarks. In a chronological backtest on \FoldCount{} Claude releases (\CellCount{} scores), the trend achieved a mean release-level MAE of \TrendMacro{} percentage points, compared with \PersistenceMacro{} for a persistence baseline. Removing two Opus releases reversed the comparison. In a retrospective scoring of the Fable contest using Fable 5.2 results, an asymmetric forecast designed after release achieved an MAE of \ReplayAsym{} points on seven scores, compared with \ReplayLeader{} for the leading archived entry. The simulation preferred a central forecast that lost to that entry. We also freeze a prospective Fable 5.5 forecast and publish the dated inputs, scoring code, and checks needed to evaluate it after release.
+\end{abstract}
+
+\section{Forecast target and scoring rule}
+
+A forecast requires a model, a family of comparable releases, a cutoff date, and an ordered list of benchmark variants. The target \(Y\) is the vector of percentage scores published by a specified source. The provider may drop a benchmark or report it under different conditions. We therefore consider several subsets \(M\) that the contest might score. For an entry \(a\), the mean absolute error (MAE) on \(M\) is
+\begin{equation}\label{eq:mae}
+ L_M(a,Y)=\frac{1}{|M|}\sum_{j\in M}|a_j-Y_j|.
+\end{equation}
+In an ordinary forecast, the coordinate-wise median of the predictive distribution minimises expected MAE. In the contest, \(a\) wins if its realised loss is strictly below the smallest loss among the eligible rivals on the same \(M\). That comparison couples the coordinates. An entry close to the median on every test can still lose to a more distinctive entry across most simulated outcomes.
+
+\section{Data and comparability}
+
+Each archived observation records a model, a benchmark variant, a source, the date the particular value became available, and its location in the source. When a new release reports a remeasurement of an older model, that number enters the archive on the date of the new table. At a forecast cutoff we keep the most recent eligible measurement for each model and variant. The target is excluded from the inputs by its canonical identifier. This rule matters, for example, for earlier models' Terminal-Bench-Science scores reported alongside Fable 5.1 \citep{fable51}.
+
+Benchmark identifiers distinguish versions, tool access, and task subsets. Some historical series track the provider's headline score under a named benchmark. Across releases, those numbers can differ in reasoning effort, grader, harness, or fallback policy. The archive records these qualifications. Estimates from such a series concern the number likely to appear in the release table. A claim about the change in model capability under a fixed protocol would require matched runs. Dates refer to the earliest publication identified for each value. Historical snapshots are unavailable for some web pages, which leaves possible silent edits outside the date audit.
+
+\section{Forecast models}
+
+\subsection{Persistence and a regularised release trend}
+
+For benchmark \(j\), the baseline \(b_j\) is the last eligible score from the target family. If the family has no score, the procedure tries a sourced prior, the crowd median, and then the median of the latest scores from the eligible peer families, in that order. A benchmark with no numeric anchor requires new evidence before the forecast can run.
+
+For each family, we form differences between consecutive measured releases. Let \(d_j\) be the median of the \(n_j\) within-family differences for the target family. For peers, we take the median difference within each eligible family, then take the median \(g_j\) across families. If peers provide no differences, set \(g_j=0\). The peer list can be fixed in the forecast brief. By default, it includes all other families in the archive.
+
+A separate slope for every family and benchmark would often rely on a single transition. We regularise the change toward \(g_j\), assigning that reference the weight of two transitions. For \(n_j>0\), the adjustment is the minimiser of \(n_j(\delta-d_j)^2+2(\delta-g_j)^2\). The trend forecast is
+\begin{equation}\label{eq:trend}
+ t_j=\operatorname{clip}_{[0,100]}\left(b_j+\frac{n_jd_j+2g_j}{n_j+2}\right),
+\end{equation}
+where an empty term \(n_jd_j\) is zero. If there is no score from the target family, \(t_j=b_j\). With one such score and no within-family transition, the adjustment comes entirely from peers. This can transfer a large generational jump to a small update, so we retain persistence as a separate candidate. The weight in \eqref{eq:trend} is a modelling choice. We use steps between releases without converting them to a per-day rate, since release timing alone gives little evidence about the size of an update.
+
+The central candidate \(c_j\) averages the trend and the crowd median when both are available. It uses the trend alone otherwise. The median reduces the influence of individual extremes. A common error across participants can still shift it, particularly when the submissions draw on the same release table.
+
+\subsection{An asymmetric release scenario}
+
+An analyst can specify a direction per benchmark before release. Options include a neutral forecast, three quarters of the last within-family step added to \(b_j\), and the lower quartile, median, or upper quartile of the crowd panel. When the selected rule lacks inputs, the scenario uses \(c_j\). This allows a mixed hypothesis, such as a larger gain in scientific tasks than in coding. The directions and step multiplier require prospective validation.
+
+\subsection{Uncertainty and contest selection}
+
+Let \(s\) be a sampled scenario and \(m_{sj}\) its centre for benchmark \(j\). Candidate and centre scores are rounded to one decimal place. By default, the mixture gives weights \(0.50\), \(0.25\), and \(0.25\) to the central, trend, and asymmetric centres. Conditional on \(s\), the simulation draws
+\begin{equation}\label{eq:draw}
+ Y_j=\operatorname{clip}_{[0,100]}\left(
+ m_{sj}+\sigma_j\bigl[Z_0/2+Z_{g(j)}/2+Z_j/\sqrt{2}\bigr]\right),
+\end{equation}
+where the global factor \(Z_0\), benchmark-group factors \(Z_{g(j)}\), and individual factors \(Z_j\) are independent standard normals. Here \(g(j)\) indexes the group of benchmark \(j\). The shared factors allow scores to move together within a scenario. Their strengths are assumed. Unless specified, \(\sigma_j\) is five percentage points. The middle 80\% of the simulated scores gives a model-based interval whose empirical coverage remains unknown.
+
+For each candidate and \(M\), we estimate the fraction of draws in which that candidate strictly beats every rival, along with its expected MAE. We select the candidate with the highest minimum win fraction across scoring subsets, breaking ties by average expected MAE across subsets. A contest selection requires rival entries. The reported probabilities are conditional on the mixture, the scoring subsets, and the observed opponents.
+
+\section{Chronological backtest}
+
+For each historical release, the cutoff is the preceding calendar day. We score release-day values for which an eligible earlier anchor exists. Both methods use the same cells, and the macro-average weights each release equally. We did not collect comparable crowd panels for these releases, so this comparison evaluates the trend against persistence. The \MissingCount{} additional release-day values without an eligible anchor are reported as unscored. The dataset and source notes draw on system cards and release tables published by Anthropic \citep{opus47,opus48,sonnet5,opus5,fable51,opus55,sonnet55,haiku55}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Chronological backtest. The final row gives the total cell count and the macro-average errors, in percentage points.}
+\label{tab:backtest}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Release & Scored cells & Persistence MAE & Trend MAE\\
+\midrule
+\BacktestRows
+\midrule
+Mean across releases & \CellCount & \PersistenceMacro & \TrendMacro\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/backtest.pdf}
+\caption{Benchmark-level changes in absolute error from persistence to trend. Positive cells favour the trend. Grey cells lack a matched pair of a release-day score and a forecast. TB4, FC, CB, AB, TBS and OSW denote Terminal-Bench 4.0, FrontierCode 1.1, CursorBench 4.0, AutomationBench, Terminal-Bench-Science 0.1 and OSWorld, respectively.}
+\label{fig:backtest}
+\end{figure}
+
+Figure~\ref{fig:backtest} shows where the aggregate difference comes from. Most of the improvement for Opus 5.5 is on terminal coding, business workflows, and scientific tasks. On Fable 5.1 the only scored cell is HLE, where persistence has an error of \BacktestFablePersist{} points against \BacktestFableTrend{} for the trend. After removing Opus 5 and Opus 5.5, persistence has a macro-MAE of \SubsetPersistence{} points and the trend has \SubsetTrend{}. The sign change limits the inference from Table~\ref{tab:backtest}. Several releases contribute few cells, and related releases cannot be treated as independent observations. The corpus and method were assembled after the events. The date filter tests the availability of individual measurements, while a prospective series is needed to establish performance on releases unseen during design.
+
+\clearpage
+\section{Retrospective analysis of the Fable contest}
+
+The October contest named Fable 5.5 \citep{contest,october}. We use the published Fable 5.2 scores as a hypothetical settlement. The archived panel contains two entries that are no longer visible in the public thread and an editorial interpretation of a nine-number submission. A later submission enters the final ranking only.
+
+The release table supplies AutomationBench, HLE with tools, and Terminal-Bench-Science. The system card adds Terminal-Bench 4.0, CursorBench 4.0, and Chartography with tools \citep{fable52,fable52card}. We omit FrontierCode 1.1 because the release reports version 2.0. We evaluate OSWorld offline partial separately as a proxy for the original full-set partial score. The AutomationBench fallback policy and Cursor harness also changed. These differences qualify comparisons of the published scores.
+
+\subsection{Why the asymmetric forecast changes the result}
+
+The first segment in Figure~\ref{fig:replay}(a) was public in October. Fable 5.1's gain over Fable 5 was larger in scientific tasks than in terminal coding \citep{fable51}. The retrospective candidate applies the within-family step rule to both benchmarks, uses the upper crowd quartile for AutomationBench, HLE, and OSWorld, and uses the crowd median for the remaining tests. The directions were selected after the Fable 5.2 results were known. The input values predate release, whereas the choice of scenario benefits from hindsight.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/replay.pdf}
+\caption{(a) Published scores across the Fable family. The solid segment was available at the October cutoff. The dashed segment ends at the subsequently released Fable 5.2 scores. (b) Signed errors on the seven-score replay. The central candidate improves the science forecast but overshoots Terminal-Bench 4.0. The asymmetric scenario reduces that overshoot. CHT denotes Chartography with tools.}
+\label{fig:replay}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Candidate and published Fable 5.2 scores, in percent. OS is the offline partial proxy. The dash marks the unavailable FrontierCode 1.1 score.}
+\label{tab:points}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Key & Central & Asymmetric & Published\\
+\midrule
+\PointRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Contest MAE in percentage points. Columns marked \(+\)OS include the offline partial proxy. The system-card columns include the additional benchmark scores reported in that document.}
+\label{tab:score}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Entry & Release & Release \(+\)OS & Card & Card \(+\)OS\\
+\midrule
+\ReplayRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+Changing the weights of the October ensemble could not have won the release-table comparison. A convex combination for each benchmark stays between the lowest and highest component forecasts. The distance from a published score to that interval is a lower bound on the error. Averaging those distances across the three release scores gives a lower bound of \BoundOld{} percentage points, even if a separate weight vector is chosen for each benchmark after release. Table~\ref{tab:score} shows that this already exceeds the leading entry's error.
+
+\subsection{Why the selection rule still fails}
+
+With \RepeatDraws{} draws and the default dispersion, the simulation selects the central candidate. Its seven-score MAE is \ReplayCentral{} points against \ReplayLeader{} for the leading archived entry. It loses on each scoring subset. The asymmetric scenario reaches \ReplayAsym{} points on seven scores, but its design is retrospective. Table~\ref{tab:sens} shows that increasing the assumed dispersion also changes the selected candidate. This replay gives no empirical calibration for the simulated win probabilities.
+
+\begin{table}[!htbp]
+\centering
+\caption{Sensitivity to assumed score dispersion. The last three columns report each candidate's lowest simulated win fraction across scoring subsets, in percent.}
+\label{tab:sens}
+\small
+\begin{tabular}{rlrrr}
+\toprule
+\(\sigma\) (pp) & Selected entry & Central & Asymmetric & Trend\\
+\midrule
+\SensitivityRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Prospective application to Fable 5.5}
+
+We froze a new forecast on 9 November 2026, conditional on a distinct public Fable 5.5 release following Fable 5.2. The brief uses measurements from the Fable family alone and sets the old contest panel aside. FrontierCode 2.0, the offline partial OSWorld variant, and Chartography without tools have separate identifiers from their older counterparts. For AutomationBench, the application uses the comparison from Zapier's release report \citep{zapier52}. The brief, archive snapshot, and input checksum accompany the paper. A separate brief preserves the original contest variants.
+
+Figure~\ref{fig:prospective} compares the frozen forecast with the published Fable 5.2 score on each of the eight selected variants. The interval mixture assigns weights \FutureTrendWeight{}, \FuturePriorWeight{}, and \FutureStepWeight{} to the trend, persistence, and larger within-family step. Terminal-Bench-Science illustrates the effect of the release history. Without a peer term, the trend adds half the median of the two observed Fable gains. The point forecast rises from \SciencePrior\% to \ScienceForecast\%, and the model interval spans \ScienceLower\% to \ScienceUpper\%. The interval admits both a result close to the last release and a further large gain. No Fable 5.5 outcomes enter this analysis.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.97\linewidth]{figures/prospective.pdf}
+\caption{Prospective Fable 5.5 forecast on the current benchmark variants. Open squares mark published Fable 5.2 scores. Filled points mark the frozen point forecasts. Bars show the central 80\% intervals from the specified mixture.}
+\label{fig:prospective}
+\end{figure}
+
+\FloatBarrier
+\section{Protocol for a new forecast}
+
+\begin{enumerate}
+\item Fix the model, family, cutoff date, and benchmark variants. List plausible scoring subsets before the provider publishes the new scores.
+\item Record the first known publication date, source, and location for each input value. Store snapshots where feasible. For a benchmark without a previous observation, use a documented expert prior or crowd panel if one is available.
+\item Save the input archive, scenario settings, and input checksum. Report persistence, the central forecast, the model interval, and any contest candidate. Where the choice depends on the assumed mixture or scoring subset, report that sensitivity.
+\item Add release results and eligible late entries to a separate outcome file. Resolve protocol matches before ranking entries. Accumulate prospective cases and assess point accuracy, interval coverage, and contest selection on the same frozen forecasts.
+\end{enumerate}
+
+\section{Conclusion}
+
+The previous step within a model family can justify an asymmetric forecast when its benchmarks moved at different rates. The Fable replay shows how such a scenario could have improved the contest entry, and also how the simulation could select a weaker candidate. The historical trend comparison depends on a few releases. Future forecasts should retain persistence and alternative scenarios so each can be evaluated prospectively on a common set of published results.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+
+\bibitem[Anthropic(2026a)]{opus47}
+Anthropic. 2026a. \href{https://www-cdn.anthropic.com/037f06850df7fbe871e206dad004c3db5fd50340/Claude\%20Opus\%204.7\%20System\%20Card.pdf}{\emph{Claude Opus 4.7 System Card}}. Capability evaluation summary.
+
+\bibitem[Anthropic(2026b)]{opus48}
+Anthropic. 2026b. \href{https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf}{\emph{Claude Opus 4.8 System Card}}. Capability evaluation summary.
+
+\bibitem[Anthropic(2026c)]{sonnet5}
+Anthropic. 2026c. \href{https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf}{\emph{Claude Sonnet 5 System Card}}. Capability evaluation summary.
+
+\bibitem[Anthropic(2026d)]{opus5}
+Anthropic. 2026d. \href{https://anthropic.com/claude-opus-5-system-card}{\emph{Claude Opus 5 System Card}}. Capability evaluation summary.
+
+\bibitem[Anthropic(2026e)]{fable51}
+Anthropic. 2026e. \href{https://www.anthropic.com/claude-fable-and-mythos-5-1}{\emph{Introducing Claude Fable 5.1 and Claude Mythos 5.1}}. Benchmark table.
+
+\bibitem[Anthropic(2026f)]{opus55}
+Anthropic. 2026f. \href{https://www.anthropic.com/claude-opus-5-5}{\emph{Introducing Claude Opus 5.5}}. Performance table.
+
+\bibitem[Anthropic(2026g)]{sonnet55}
+Anthropic. 2026g. \emph{Introducing Claude Sonnet 5.5}. September 28. Performance table. See the source index in the accompanying archive and the \href{https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf}{system card}, section 8.
+
+\bibitem[Anthropic(2026h)]{haiku55}
+Anthropic. 2026h. \href{https://www.anthropic.com/claude-haiku-5-5}{\emph{Introducing Claude Haiku 5.5}}. Performance table.
+
+\bibitem[Anthropic(2026i)]{fable52}
+Anthropic. 2026i. \href{https://www.anthropic.com/claude-fable-and-mythos-5-2}{\emph{Introducing Claude Fable 5.2 and Claude Mythos 5.2}}. Benchmark table.
+
+\bibitem[Anthropic(2026j)]{fable52card}
+Anthropic. 2026j. \href{https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card}{\emph{Claude Fable 5.2 and Mythos 5.2 System Card}}. Capabilities section.
+
+\bibitem[Independent analysis(2026)]{october}
+Independent analysis. 2026. \emph{Forecasting a Frontier Model's Benchmark Profile from Crowd Consensus, Capability Scaling, and Release Dynamics}. October 19. Table 7 and supplementary numeric record.
+
+\bibitem[nlp\_daily(2026)]{contest}
+nlp\_daily. 2026. \href{https://t.me/nlp_daily/337}{\emph{Fable 5.5 prediction contest}}. Announcement and discussion.
+
+\bibitem[Zapier(2026)]{zapier52}
+Zapier. 2026. \href{https://zapier.com/benchmarks/claude-fable5_2-report}{\emph{Claude Fable 5.2 AutomationBench results}}. Results by effort.
+
+\end{thebibliography}
+
+\appendix
+\section{Reproducibility}
+
+The archive contains source dates and locators. The forecast briefs record benchmark variants, scoring subsets, scenario weights and the random seed. From the supplied package, \texttt{python3 study.py} builds the numeric ledger and table source, and \texttt{python3 figures.py} renders the vector figures from that ledger. Build the manuscript with \texttt{latexmk -pdf paper.tex}. The standard-library tests run with \texttt{python3 -m unittest}. The separate verifier, \texttt{python3 verify.py -{}-pdf paper.pdf}, recomputes historical and contest losses, checks the link to the frozen prospective forecast, and matches the tables to the compiled PDF.
+
+\end{document}

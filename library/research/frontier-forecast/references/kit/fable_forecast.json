@@ -1,0 +1,1164 @@
+{
+  "method_version": "1.0",
+  "target": "Fable 5.2",
+  "cutoff": "2026-10-19",
+  "input_sha256": "bec96c2cea98f0e6961cef48e22f2dfbd604c9f5a95cb0d771d6e3a1c2bf498f",
+  "benchmarks": [
+    "TB4",
+    "FR",
+    "CU",
+    "AU",
+    "HLE",
+    "SC",
+    "OS",
+    "CH"
+  ],
+  "settings": {
+    "TB4": {
+      "label": "Terminal-Bench 4.0",
+      "setting": "Headline Anthropic; xhigh Opus 5.5, max Fable 5.2; see notes on harness",
+      "group": "coding"
+    },
+    "FR": {
+      "label": "FrontierCode 1.1 Main",
+      "setting": "Main v1.1; release-reported effort. Excludes v2.0",
+      "group": "coding"
+    },
+    "CU": {
+      "label": "CursorBench 4.0",
+      "setting": "Cursor production harness as reported; excludes 3.2.0 and flags harness updates",
+      "group": "coding"
+    },
+    "AU": {
+      "label": "AutomationBench",
+      "setting": "Zapier private set; release-reported safeguard policy, run changes annotated",
+      "group": "agents"
+    },
+    "HLE": {
+      "label": "Humanity’s Last Exam",
+      "setting": "With tools; Anthropic release-reported budget and grader, varies across releases",
+      "group": "reasoning"
+    },
+    "SC": {
+      "label": "Terminal-Bench-Science 0.1",
+      "setting": "Anthropic headline with safeguards; excludes Mythos",
+      "group": "agents"
+    },
+    "OS": {
+      "label": "OSWorld 2.x partial",
+      "setting": "Contest target: release-table partial on full set. Offline figures stored separately",
+      "group": "agents"
+    },
+    "CH": {
+      "label": "Chartography with tools",
+      "setting": "With tools; published grader may vary. Excludes no-tools",
+      "group": "vision"
+    }
+  },
+  "models": {
+    "Fable 5": {
+      "family": "Fable",
+      "released": "2026-06-09"
+    },
+    "Fable 5.1": {
+      "family": "Fable",
+      "released": "2026-09-01"
+    },
+    "Haiku 4.5": {
+      "family": "Haiku",
+      "released": "2025-10-15"
+    },
+    "Haiku 5.5": {
+      "family": "Haiku",
+      "released": "2026-10-07"
+    },
+    "Opus 4.6": {
+      "family": "Opus",
+      "released": "2026-02-05"
+    },
+    "Opus 4.7": {
+      "family": "Opus",
+      "released": "2026-04-16"
+    },
+    "Opus 4.8": {
+      "family": "Opus",
+      "released": "2026-05-28"
+    },
+    "Opus 5": {
+      "family": "Opus",
+      "released": "2026-07-24"
+    },
+    "Opus 5.5": {
+      "family": "Opus",
+      "released": "2026-09-22"
+    },
+    "Sonnet 4.6": {
+      "family": "Sonnet",
+      "released": "2026-02-17"
+    },
+    "Sonnet 5": {
+      "family": "Sonnet",
+      "released": "2026-06-30"
+    },
+    "Sonnet 5.5": {
+      "family": "Sonnet",
+      "released": "2026-09-28"
+    }
+  },
+  "masks": {
+    "release_three": [
+      "AU",
+      "HLE",
+      "SC"
+    ],
+    "release_plus_offline_proxy": [
+      "AU",
+      "HLE",
+      "SC",
+      "OS"
+    ],
+    "system_card_six": [
+      "TB4",
+      "CU",
+      "AU",
+      "HLE",
+      "SC",
+      "CH"
+    ],
+    "system_card_seven_with_proxy": [
+      "TB4",
+      "CU",
+      "AU",
+      "HLE",
+      "SC",
+      "OS",
+      "CH"
+    ]
+  },
+  "central": [
+    80.0,
+    57.1,
+    66.3,
+    46.5,
+    72.6,
+    74.4,
+    90.8,
+    92.9
+  ],
+  "candidates": {
+    "persistence": [
+      55.8,
+      50.3,
+      51.8,
+      31.4,
+      65.6,
+      52.6,
+      80.7,
+      88.4
+    ],
+    "trend": [
+      86.5,
+      53.8,
+      68.1,
+      44.9,
+      72.1,
+      81.7,
+      96.2,
+      94.0
+    ],
+    "central": [
+      80.0,
+      57.1,
+      66.3,
+      46.5,
+      72.6,
+      74.4,
+      90.8,
+      92.9
+    ],
+    "asymmetric": [
+      66.2,
+      60.5,
+      64.5,
+      49.4,
+      73.5,
+      73.5,
+      88.0,
+      91.8
+    ],
+    "crowd": [
+      73.5,
+      60.5,
+      64.5,
+      48.0,
+      73.0,
+      67.0,
+      85.4,
+      91.8
+    ]
+  },
+  "evidence": {
+    "TB4": {
+      "persistence": 55.8,
+      "trend": 86.53333333333333,
+      "central": 80.01666666666667,
+      "asymmetric": 66.14999999999999,
+      "crowd": 73.5,
+      "anchor": "family",
+      "own_steps": [
+        13.799999999999997
+      ],
+      "peer_delta": 39.2,
+      "rows": [
+        {
+          "model": "Haiku 4.5",
+          "benchmark": "TB4",
+          "score": 0.0,
+          "source": "h55",
+          "location": "Performance table, historical comparison published on Haiku 5.5 launch"
+        },
+        {
+          "model": "Fable 5",
+          "benchmark": "TB4",
+          "score": 42.0,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+        },
+        {
+          "model": "Sonnet 5",
+          "benchmark": "TB4",
+          "score": 10.3,
+          "source": "s55",
+          "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+        },
+        {
+          "model": "Opus 5",
+          "benchmark": "TB4",
+          "score": 52.3,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "TB4",
+          "score": 55.8,
+          "source": "f51",
+          "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+        },
+        {
+          "model": "Opus 5.5",
+          "benchmark": "TB4",
+          "score": 66.4,
+          "source": "o55",
+          "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+        },
+        {
+          "model": "Sonnet 5.5",
+          "benchmark": "TB4",
+          "score": 70.6,
+          "source": "s55",
+          "location": "Performance table; FrontierCode xhigh"
+        },
+        {
+          "model": "Haiku 5.5",
+          "benchmark": "TB4",
+          "score": 39.2,
+          "source": "h55",
+          "location": "Performance table; offline OSWorld"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "FR": {
+      "persistence": 50.3,
+      "trend": 53.78333333333333,
+      "central": 57.141666666666666,
+      "asymmetric": 60.5,
+      "crowd": 60.5,
+      "anchor": "family",
+      "own_steps": [
+        -3.200000000000003
+      ],
+      "peer_delta": 6.825000000000001,
+      "rows": [
+        {
+          "model": "Opus 4.8",
+          "benchmark": "FR",
+          "score": 46.5,
+          "source": "o5",
+          "location": "§8.1, FrontierCode 1.1 Main, historical comparator"
+        },
+        {
+          "model": "Fable 5",
+          "benchmark": "FR",
+          "score": 53.5,
+          "source": "o5",
+          "location": "§8.1, FrontierCode 1.1 Main and HLE with tools, historical comparators"
+        },
+        {
+          "model": "Sonnet 5",
+          "benchmark": "FR",
+          "score": 42.4,
+          "source": "s55",
+          "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+        },
+        {
+          "model": "Opus 5",
+          "benchmark": "FR",
+          "score": 48.0,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "FR",
+          "score": 50.3,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Opus 5.5",
+          "benchmark": "FR",
+          "score": 54.4,
+          "source": "o55",
+          "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+        },
+        {
+          "model": "Sonnet 5.5",
+          "benchmark": "FR",
+          "score": 52.1,
+          "source": "s55",
+          "location": "Performance table; FrontierCode xhigh"
+        },
+        {
+          "model": "Haiku 5.5",
+          "benchmark": "FR",
+          "score": 46.4,
+          "source": "h55",
+          "location": "Performance table; offline OSWorld"
+        }
+      ],
+      "prior": null,
+      "direction": "median"
+    },
+    "CU": {
+      "persistence": 51.8,
+      "trend": 68.1,
+      "central": 66.3,
+      "asymmetric": 64.5,
+      "crowd": 64.5,
+      "anchor": "family",
+      "own_steps": [],
+      "peer_delta": 16.299999999999997,
+      "rows": [
+        {
+          "model": "Sonnet 5",
+          "benchmark": "CU",
+          "score": 34.1,
+          "source": "s55",
+          "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+        },
+        {
+          "model": "Opus 5",
+          "benchmark": "CU",
+          "score": 46.6,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "CU",
+          "score": 51.8,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Opus 5.5",
+          "benchmark": "CU",
+          "score": 57.8,
+          "source": "o55",
+          "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+        },
+        {
+          "model": "Sonnet 5.5",
+          "benchmark": "CU",
+          "score": 55.5,
+          "source": "s55",
+          "location": "Performance table; FrontierCode xhigh"
+        }
+      ],
+      "prior": null,
+      "direction": "median"
+    },
+    "AU": {
+      "persistence": 31.4,
+      "trend": 44.9,
+      "central": 46.45,
+      "asymmetric": 49.4,
+      "crowd": 48.0,
+      "anchor": "family",
+      "own_steps": [
+        14.299999999999997
+      ],
+      "peer_delta": 13.100000000000001,
+      "rows": [
+        {
+          "model": "Fable 5",
+          "benchmark": "AU",
+          "score": 17.1,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+        },
+        {
+          "model": "Opus 5",
+          "benchmark": "AU",
+          "score": 26.9,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "AU",
+          "score": 31.4,
+          "source": "f51",
+          "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+        },
+        {
+          "model": "Opus 5.5",
+          "benchmark": "AU",
+          "score": 40.0,
+          "source": "o55",
+          "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+        }
+      ],
+      "prior": null,
+      "direction": "high"
+    },
+    "HLE": {
+      "persistence": 65.6,
+      "trend": 72.1,
+      "central": 72.55,
+      "asymmetric": 73.5,
+      "crowd": 73.0,
+      "anchor": "family",
+      "own_steps": [
+        1.7999999999999972
+      ],
+      "peer_delta": 8.850000000000001,
+      "rows": [
+        {
+          "model": "Haiku 4.5",
+          "benchmark": "HLE",
+          "score": 18.7,
+          "source": "h55",
+          "location": "Performance table, historical comparison published on Haiku 5.5 launch"
+        },
+        {
+          "model": "Opus 4.6",
+          "benchmark": "HLE",
+          "score": 53.3,
+          "source": "o47",
+          "location": "§8.1, HLE with tools, historical comparator"
+        },
+        {
+          "model": "Sonnet 4.6",
+          "benchmark": "HLE",
+          "score": 46.8,
+          "source": "s5",
+          "location": "§8.1, HLE with tools, updated grader"
+        },
+        {
+          "model": "Opus 4.7",
+          "benchmark": "HLE",
+          "score": 54.7,
+          "source": "o47",
+          "location": "§8.1, HLE with tools"
+        },
+        {
+          "model": "Opus 4.8",
+          "benchmark": "HLE",
+          "score": 57.9,
+          "source": "o48",
+          "location": "§8.1, HLE with tools"
+        },
+        {
+          "model": "Fable 5",
+          "benchmark": "HLE",
+          "score": 63.8,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+        },
+        {
+          "model": "Sonnet 5",
+          "benchmark": "HLE",
+          "score": 54.9,
+          "source": "s55",
+          "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+        },
+        {
+          "model": "Opus 5",
+          "benchmark": "HLE",
+          "score": 63.6,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "HLE",
+          "score": 65.6,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Opus 5.5",
+          "benchmark": "HLE",
+          "score": 67.7,
+          "source": "o55",
+          "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+        },
+        {
+          "model": "Sonnet 5.5",
+          "benchmark": "HLE",
+          "score": 64.5,
+          "source": "s55",
+          "location": "Performance table; FrontierCode xhigh"
+        },
+        {
+          "model": "Haiku 5.5",
+          "benchmark": "HLE",
+          "score": 57.4,
+          "source": "h55",
+          "location": "Performance table; offline OSWorld"
+        }
+      ],
+      "prior": null,
+      "direction": "high"
+    },
+    "SC": {
+      "persistence": 52.6,
+      "trend": 81.7,
+      "central": 74.35,
+      "asymmetric": 73.525,
+      "crowd": 67.0,
+      "anchor": "family",
+      "own_steps": [
+        27.900000000000002
+      ],
+      "peer_delta": 29.700000000000003,
+      "rows": [
+        {
+          "model": "Fable 5",
+          "benchmark": "SC",
+          "score": 24.7,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+        },
+        {
+          "model": "Opus 5",
+          "benchmark": "SC",
+          "score": 29.0,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "SC",
+          "score": 52.6,
+          "source": "f51",
+          "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+        },
+        {
+          "model": "Opus 5.5",
+          "benchmark": "SC",
+          "score": 58.7,
+          "source": "o55",
+          "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "OS": {
+      "persistence": 80.7,
+      "trend": 96.15,
+      "central": 90.775,
+      "asymmetric": 88.0,
+      "crowd": 85.4,
+      "anchor": "family",
+      "own_steps": [],
+      "peer_delta": 15.449999999999996,
+      "rows": [
+        {
+          "model": "Sonnet 5",
+          "benchmark": "OS",
+          "score": 57.0,
+          "source": "s55",
+          "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+        },
+        {
+          "model": "Opus 5",
+          "benchmark": "OS",
+          "score": 74.0,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "OS",
+          "score": 80.7,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Opus 5.5",
+          "benchmark": "OS",
+          "score": 81.8,
+          "source": "o55",
+          "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+        },
+        {
+          "model": "Sonnet 5.5",
+          "benchmark": "OS",
+          "score": 80.1,
+          "source": "s55",
+          "location": "Performance table; FrontierCode xhigh"
+        }
+      ],
+      "prior": null,
+      "direction": "high"
+    },
+    "CH": {
+      "persistence": 88.4,
+      "trend": 94.0,
+      "central": 92.9,
+      "asymmetric": 91.8,
+      "crowd": 91.8,
+      "anchor": "family",
+      "own_steps": [],
+      "peer_delta": 5.599999999999994,
+      "rows": [
+        {
+          "model": "Opus 5",
+          "benchmark": "CH",
+          "score": 83.4,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "CH",
+          "score": 88.4,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Opus 5.5",
+          "benchmark": "CH",
+          "score": 89.0,
+          "source": "o55",
+          "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+        }
+      ],
+      "prior": null,
+      "direction": "median"
+    }
+  },
+  "rivals": [
+    {
+      "id": "P01",
+      "source": "panel",
+      "location": "Table 7, row 1",
+      "scores": {
+        "TB4": 72.0,
+        "FR": 59.0,
+        "CU": 63.0,
+        "AU": 48.0,
+        "HLE": 71.0,
+        "SC": 67.0,
+        "OS": 84.5,
+        "CH": 91.0
+      }
+    },
+    {
+      "id": "P02",
+      "source": "panel",
+      "location": "Table 7, archived entry; unavailable in public thread on review",
+      "scores": {
+        "TB4": 76.0,
+        "FR": 62.0,
+        "CU": 66.0,
+        "AU": 51.0,
+        "HLE": 73.0,
+        "SC": 69.0,
+        "OS": 88.5,
+        "CH": 92.0
+      }
+    },
+    {
+      "id": "P03",
+      "source": "panel",
+      "location": "Table 7, row 3",
+      "scores": {
+        "TB4": 73.8,
+        "FR": 58.6,
+        "CU": 63.2,
+        "AU": 47.8,
+        "HLE": 71.9,
+        "SC": 66.8,
+        "OS": 84.3,
+        "CH": 91.8
+      }
+    },
+    {
+      "id": "P04",
+      "source": "panel",
+      "location": "Table 7, row 4",
+      "scores": {
+        "TB4": 71.0,
+        "FR": 60.0,
+        "CU": 62.0,
+        "AU": 45.0,
+        "HLE": 71.0,
+        "SC": 64.0,
+        "OS": 82.0,
+        "CH": 90.0
+      }
+    },
+    {
+      "id": "P05",
+      "source": "panel",
+      "location": "Table 7, archived entry; unavailable in public thread on review",
+      "scores": {
+        "TB4": 71.8,
+        "FR": 58.6,
+        "CU": 62.0,
+        "AU": 45.5,
+        "HLE": 71.0,
+        "SC": 64.9,
+        "OS": 84.0,
+        "CH": 90.5
+      }
+    },
+    {
+      "id": "P06",
+      "source": "panel",
+      "location": "Table 7, row 6",
+      "scores": {
+        "TB4": 73.1,
+        "FR": 61.2,
+        "CU": 66.2,
+        "AU": 49.0,
+        "HLE": 74.2,
+        "SC": 69.0,
+        "OS": 85.4,
+        "CH": 91.8
+      }
+    },
+    {
+      "id": "P07",
+      "source": "panel",
+      "location": "Table 7, row 7",
+      "scores": {
+        "TB4": 70.8,
+        "FR": 60.5,
+        "CU": 63.6,
+        "AU": 48.7,
+        "HLE": 76.1,
+        "SC": 67.4,
+        "OS": 88.3,
+        "CH": 92.3
+      }
+    },
+    {
+      "id": "P08",
+      "source": "panel",
+      "location": "Table 7, nine tokens in public comment 2182, editorial interpretation used only in archived panel",
+      "scores": {
+        "TB4": 73.5,
+        "FR": 60.5,
+        "CU": 64.5,
+        "AU": 46.5,
+        "HLE": 72.5,
+        "SC": 66.0,
+        "OS": 85.0,
+        "CH": 91.0
+      }
+    },
+    {
+      "id": "P09",
+      "source": "panel",
+      "location": "Table 7, row 9",
+      "scores": {
+        "TB4": 74.0,
+        "FR": 61.5,
+        "CU": 65.3,
+        "AU": 49.4,
+        "HLE": 73.5,
+        "SC": 68.7,
+        "OS": 85.7,
+        "CH": 92.0
+      }
+    },
+    {
+      "id": "P10",
+      "source": "panel",
+      "location": "Table 7, row 10",
+      "scores": {
+        "TB4": 75.0,
+        "FR": 61.0,
+        "CU": 65.0,
+        "AU": 51.0,
+        "HLE": 74.0,
+        "SC": 69.0,
+        "OS": 88.5,
+        "CH": 93.0
+      }
+    },
+    {
+      "id": "P11",
+      "source": "panel",
+      "location": "Table 7, row 11",
+      "scores": {
+        "TB4": 72.0,
+        "FR": 57.5,
+        "CU": 62.0,
+        "AU": 47.5,
+        "HLE": 70.5,
+        "SC": 66.0,
+        "OS": 85.0,
+        "CH": 90.5
+      }
+    },
+    {
+      "id": "P12",
+      "source": "panel",
+      "location": "Table 7, row 12",
+      "scores": {
+        "TB4": 76.0,
+        "FR": 63.0,
+        "CU": 67.0,
+        "AU": 47.0,
+        "HLE": 73.0,
+        "SC": 67.0,
+        "OS": 86.0,
+        "CH": 92.0
+      }
+    },
+    {
+      "id": "P13",
+      "source": "panel",
+      "location": "Table 7, row 13",
+      "scores": {
+        "TB4": 74.0,
+        "FR": 62.0,
+        "CU": 66.0,
+        "AU": 53.0,
+        "HLE": 73.0,
+        "SC": 73.0,
+        "OS": 88.0,
+        "CH": 93.0
+      }
+    }
+  ],
+  "sources": {
+    "f51": {
+      "title": "Introducing Claude Fable 5.1 and Claude Mythos 5.1",
+      "published": "2026-09-01",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+    },
+    "h55": {
+      "title": "Introducing Claude Haiku 5.5",
+      "published": "2026-10-07",
+      "url": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    "o47": {
+      "title": "Claude Opus 4.7 System Card",
+      "published": "2026-04-16",
+      "url": "https://www-cdn.anthropic.com/037f06850df7fbe871e206dad004c3db5fd50340/Claude%20Opus%204.7%20System%20Card.pdf"
+    },
+    "o48": {
+      "title": "Claude Opus 4.8 System Card",
+      "published": "2026-05-28",
+      "url": "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf"
+    },
+    "o5": {
+      "title": "Claude Opus 5 System Card",
+      "published": "2026-07-24",
+      "url": "https://anthropic.com/claude-opus-5-system-card"
+    },
+    "o55": {
+      "title": "Introducing Claude Opus 5.5",
+      "published": "2026-09-22",
+      "url": "https://www.anthropic.com/claude-opus-5-5"
+    },
+    "panel": {
+      "title": "October forecast, Table 7 and archived Telegram thread",
+      "published": "2026-10-19",
+      "url": "https://t.me/nlp_daily/337"
+    },
+    "s5": {
+      "title": "Claude Sonnet 5 System Card",
+      "published": "2026-06-30",
+      "url": "https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf"
+    },
+    "s55": {
+      "title": "Introducing Claude Sonnet 5.5",
+      "published": "2026-09-28",
+      "url": "https://www.anthropic.com/sitemap.xml",
+      "article_url_sha256": "4e3ca8a95d36633072bd77285767813ca85390ba65b7f2620d8350c617b7240e",
+      "system_card": "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"
+    }
+  },
+  "simulation": {
+    "assumption_based_intervals_80": {
+      "TB4": [
+        64.8,
+        88.8
+      ],
+      "FR": [
+        50.1,
+        64.1
+      ],
+      "CU": [
+        59.6,
+        72.9
+      ],
+      "AU": [
+        40.1,
+        53.5
+      ],
+      "HLE": [
+        66.3,
+        79.0
+      ],
+      "SC": [
+        68.5,
+        84.2
+      ],
+      "OS": [
+        84.0,
+        99.1
+      ],
+      "CH": [
+        86.5,
+        99.5
+      ]
+    },
+    "seed": 20261019,
+    "draws": 12000,
+    "scenario_counts": {
+      "trend": 3031,
+      "asymmetric": 2945,
+      "central": 6024
+    },
+    "weights": {
+      "central": 0.5,
+      "trend": 0.25,
+      "asymmetric": 0.25
+    },
+    "sigmas": {
+      "TB4": 5,
+      "FR": 5,
+      "CU": 5,
+      "AU": 5,
+      "HLE": 5,
+      "SC": 5,
+      "OS": 5,
+      "CH": 5
+    },
+    "candidates_by_mask": {
+      "persistence": {
+        "release_three": {
+          "expected_mae": 15.401955188636887,
+          "win": 0.004833333333333334,
+          "win_by_scenario": {
+            "central": 0.0049800796812749,
+            "trend": 0.008907951171230617,
+            "asymmetric": 0.00033955857385398983
+          }
+        },
+        "release_plus_offline_proxy": {
+          "expected_mae": 14.234282043368976,
+          "win": 0.003,
+          "win_by_scenario": {
+            "central": 0.0034860557768924302,
+            "trend": 0.0029693170570768723,
+            "asymmetric": 0.0020373514431239388
+          }
+        },
+        "system_card_six": {
+          "expected_mae": 14.74898545542526,
+          "win": 0.002416666666666667,
+          "win_by_scenario": {
+            "central": 0.00049800796812749,
+            "trend": 0.0,
+            "asymmetric": 0.008828522920203734
+          }
+        },
+        "system_card_seven_with_proxy": {
+          "expected_mae": 14.175025048588195,
+          "win": 0.00225,
+          "win_by_scenario": {
+            "central": 0.00049800796812749,
+            "trend": 0.0,
+            "asymmetric": 0.008149405772495755
+          }
+        }
+      },
+      "trend": {
+        "release_three": {
+          "expected_mae": 5.125213894142201,
+          "win": 0.41825,
+          "win_by_scenario": {
+            "central": 0.31324701195219123,
+            "trend": 0.885186407126361,
+            "asymmetric": 0.15246179966044143
+          }
+        },
+        "release_plus_offline_proxy": {
+          "expected_mae": 5.326825058064793,
+          "win": 0.43133333333333335,
+          "win_by_scenario": {
+            "central": 0.33100929614873836,
+            "trend": 0.9254371494556252,
+            "asymmetric": 0.12801358234295415
+          }
+        },
+        "system_card_six": {
+          "expected_mae": 5.53371607873793,
+          "win": 0.41258333333333336,
+          "win_by_scenario": {
+            "central": 0.3471115537848606,
+            "trend": 0.9386341141537446,
+            "asymmetric": 0.0050933786078098476
+          }
+        },
+        "system_card_seven_with_proxy": {
+          "expected_mae": 5.590565003179974,
+          "win": 0.41591666666666666,
+          "win_by_scenario": {
+            "central": 0.3466135458167331,
+            "trend": 0.9468822170900693,
+            "asymmetric": 0.011205432937181663
+          }
+        }
+      },
+      "central": {
+        "release_three": {
+          "expected_mae": 4.3842605910981804,
+          "win": 0.5506666666666666,
+          "win_by_scenario": {
+            "central": 0.5239043824701195,
+            "trend": 0.8538436159683273,
+            "asymmetric": 0.2933786078098472
+          }
+        },
+        "release_plus_offline_proxy": {
+          "expected_mae": 4.415973106273705,
+          "win": 0.5685,
+          "win_by_scenario": {
+            "central": 0.5629150066401063,
+            "trend": 0.9020125371164632,
+            "asymmetric": 0.2366723259762309
+          }
+        },
+        "system_card_six": {
+          "expected_mae": 4.711708864260451,
+          "win": 0.5765833333333333,
+          "win_by_scenario": {
+            "central": 0.6339641434262948,
+            "trend": 0.9848234905971627,
+            "asymmetric": 0.03904923599320883
+          }
+        },
+        "system_card_seven_with_proxy": {
+          "expected_mae": 4.683051976766129,
+          "win": 0.5923333333333334,
+          "win_by_scenario": {
+            "central": 0.6618525896414342,
+            "trend": 0.9881227317716925,
+            "asymmetric": 0.042784380305602714
+          }
+        }
+      },
+      "asymmetric": {
+        "release_three": {
+          "expected_mae": 4.651543220604233,
+          "win": 0.5780833333333333,
+          "win_by_scenario": {
+            "central": 0.5403386454183267,
+            "trend": 0.8762784559551303,
+            "asymmetric": 0.34838709677419355
+          }
+        },
+        "release_plus_offline_proxy": {
+          "expected_mae": 4.803796198314175,
+          "win": 0.572,
+          "win_by_scenario": {
+            "central": 0.5444887118193891,
+            "trend": 0.8805674694820191,
+            "asymmetric": 0.31069609507640067
+          }
+        },
+        "system_card_six": {
+          "expected_mae": 5.877238664530334,
+          "win": 0.14325,
+          "win_by_scenario": {
+            "central": 0.012948207171314742,
+            "trend": 0.0003299241174529858,
+            "asymmetric": 0.5568760611205433
+          }
+        },
+        "system_card_seven_with_proxy": {
+          "expected_mae": 5.789141016946582,
+          "win": 0.13966666666666666,
+          "win_by_scenario": {
+            "central": 0.017762284196547146,
+            "trend": 0.0013196964698119432,
+            "asymmetric": 0.5314091680814941
+          }
+        }
+      },
+      "crowd": {
+        "release_three": {
+          "expected_mae": 5.891630115468075,
+          "win": 0.0011666666666666668,
+          "win_by_scenario": {
+            "central": 0.0006640106241699867,
+            "trend": 0.0,
+            "asymmetric": 0.003395585738539898
+          }
+        },
+        "release_plus_offline_proxy": {
+          "expected_mae": 6.111491085518101,
+          "win": 0.0009166666666666666,
+          "win_by_scenario": {
+            "central": 0.0008300132802124834,
+            "trend": 0.0,
+            "asymmetric": 0.0020373514431239388
+          }
+        },
+        "system_card_six": {
+          "expected_mae": 5.769051485412749,
+          "win": 0.0015,
+          "win_by_scenario": {
+            "central": 0.0013280212483399733,
+            "trend": 0.0,
+            "asymmetric": 0.003395585738539898
+          }
+        },
+        "system_card_seven_with_proxy": {
+          "expected_mae": 5.912197558306358,
+          "win": 0.002416666666666667,
+          "win_by_scenario": {
+            "central": 0.00199203187250996,
+            "trend": 0.0,
+            "asymmetric": 0.005772495755517827
+          }
+        }
+      }
+    },
+    "contest_choice": "central"
+  }
+}

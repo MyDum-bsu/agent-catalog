@@ -1,0 +1,655 @@
+{
+  "sources": {
+    "o47": {
+      "title": "Claude Opus 4.7 System Card",
+      "published": "2026-04-16",
+      "url": "https://www-cdn.anthropic.com/037f06850df7fbe871e206dad004c3db5fd50340/Claude%20Opus%204.7%20System%20Card.pdf"
+    },
+    "o48": {
+      "title": "Claude Opus 4.8 System Card",
+      "published": "2026-05-28",
+      "url": "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf"
+    },
+    "s5": {
+      "title": "Claude Sonnet 5 System Card",
+      "published": "2026-06-30",
+      "url": "https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf"
+    },
+    "o5": {
+      "title": "Claude Opus 5 System Card",
+      "published": "2026-07-24",
+      "url": "https://anthropic.com/claude-opus-5-system-card"
+    },
+    "f51": {
+      "title": "Introducing Claude Fable 5.1 and Claude Mythos 5.1",
+      "published": "2026-09-01",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+    },
+    "o55": {
+      "title": "Introducing Claude Opus 5.5",
+      "published": "2026-09-22",
+      "url": "https://www.anthropic.com/claude-opus-5-5"
+    },
+    "s55": {
+      "title": "Introducing Claude Sonnet 5.5",
+      "published": "2026-09-28",
+      "url": "https://www.anthropic.com/sitemap.xml",
+      "article_url_sha256": "4e3ca8a95d36633072bd77285767813ca85390ba65b7f2620d8350c617b7240e",
+      "system_card": "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"
+    },
+    "h55": {
+      "title": "Introducing Claude Haiku 5.5",
+      "published": "2026-10-07",
+      "url": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    "panel": {
+      "title": "October forecast, Table 7 and archived Telegram thread",
+      "published": "2026-10-19",
+      "url": "https://t.me/nlp_daily/337"
+    },
+    "original": {
+      "title": "Posted ensemble",
+      "published": "2026-10-19",
+      "url": "https://t.me/nlp_daily/337?comment=2205"
+    },
+    "new": {
+      "title": "Additional Telegram entry",
+      "published": "2026-10-22",
+      "url": "https://t.me/nlp_daily/337?comment=2221"
+    },
+    "f52": {
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    },
+    "f52card": {
+      "title": "Claude Fable 5.2 and Mythos 5.2 System Card",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card"
+    }
+  },
+  "models": {
+    "Opus 4.6": {
+      "family": "Opus",
+      "released": "2026-02-05"
+    },
+    "Opus 4.7": {
+      "family": "Opus",
+      "released": "2026-04-16"
+    },
+    "Opus 4.8": {
+      "family": "Opus",
+      "released": "2026-05-28"
+    },
+    "Fable 5": {
+      "family": "Fable",
+      "released": "2026-06-09"
+    },
+    "Sonnet 4.6": {
+      "family": "Sonnet",
+      "released": "2026-02-17"
+    },
+    "Sonnet 5": {
+      "family": "Sonnet",
+      "released": "2026-06-30"
+    },
+    "Opus 5": {
+      "family": "Opus",
+      "released": "2026-07-24"
+    },
+    "Fable 5.1": {
+      "family": "Fable",
+      "released": "2026-09-01"
+    },
+    "Opus 5.5": {
+      "family": "Opus",
+      "released": "2026-09-22"
+    },
+    "Sonnet 5.5": {
+      "family": "Sonnet",
+      "released": "2026-09-28"
+    },
+    "Haiku 4.5": {
+      "family": "Haiku",
+      "released": "2025-10-15"
+    },
+    "Haiku 5.5": {
+      "family": "Haiku",
+      "released": "2026-10-07"
+    },
+    "Fable 5.2": {
+      "family": "Fable",
+      "released": "2026-11-09"
+    }
+  },
+  "benchmarks": {
+    "TB4": {
+      "label": "Terminal-Bench 4.0",
+      "setting": "Headline Anthropic; xhigh Opus 5.5, max Fable 5.2; see notes on harness",
+      "group": "coding"
+    },
+    "FR": {
+      "label": "FrontierCode 1.1 Main",
+      "setting": "Main v1.1; release-reported effort. Excludes v2.0",
+      "group": "coding"
+    },
+    "CU": {
+      "label": "CursorBench 4.0",
+      "setting": "Cursor production harness as reported; excludes 3.2.0 and flags harness updates",
+      "group": "coding"
+    },
+    "AU": {
+      "label": "AutomationBench",
+      "setting": "Zapier private set; release-reported safeguard policy, run changes annotated",
+      "group": "agents"
+    },
+    "HLE": {
+      "label": "Humanity’s Last Exam",
+      "setting": "With tools; Anthropic release-reported budget and grader, varies across releases",
+      "group": "reasoning"
+    },
+    "SC": {
+      "label": "Terminal-Bench-Science 0.1",
+      "setting": "Anthropic headline with safeguards; excludes Mythos",
+      "group": "agents"
+    },
+    "OS": {
+      "label": "OSWorld 2.x partial",
+      "setting": "Contest target: release-table partial on full set. Offline figures stored separately",
+      "group": "agents"
+    },
+    "OS_OFF": {
+      "label": "OSWorld 2.1 offline partial",
+      "setting": "Official offline subset; partial checkpoint score",
+      "group": "agents"
+    },
+    "CH": {
+      "label": "Chartography with tools",
+      "setting": "With tools; published grader may vary. Excludes no-tools",
+      "group": "vision"
+    },
+    "CH_NO": {
+      "label": "Chartography without tools",
+      "setting": "No-tools variant",
+      "group": "vision"
+    }
+  },
+  "observations": [
+    {
+      "model": "Opus 4.6",
+      "benchmark": "HLE",
+      "score": 53.3,
+      "source": "o47",
+      "location": "§8.1, HLE with tools, historical comparator"
+    },
+    {
+      "model": "Opus 4.7",
+      "benchmark": "HLE",
+      "score": 54.7,
+      "source": "o47",
+      "location": "§8.1, HLE with tools"
+    },
+    {
+      "model": "Opus 4.8",
+      "benchmark": "HLE",
+      "score": 57.9,
+      "source": "o48",
+      "location": "§8.1, HLE with tools"
+    },
+    {
+      "model": "Sonnet 4.6",
+      "benchmark": "HLE",
+      "score": 46.8,
+      "source": "s5",
+      "location": "§8.1, HLE with tools, updated grader"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "HLE",
+      "score": 57.4,
+      "source": "s5",
+      "location": "§8.1, HLE with tools"
+    },
+    {
+      "model": "Opus 4.8",
+      "benchmark": "FR",
+      "score": 46.5,
+      "source": "o5",
+      "location": "§8.1, FrontierCode 1.1 Main, historical comparator"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "FR",
+      "score": 53.5,
+      "source": "o5",
+      "location": "§8.1, FrontierCode 1.1 Main and HLE with tools, historical comparators"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "HLE",
+      "score": 63.9,
+      "source": "o5",
+      "location": "§8.1, FrontierCode 1.1 Main and HLE with tools, historical comparators"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "FR",
+      "score": 53.4,
+      "source": "o5",
+      "location": "§8.1, FrontierCode 1.1 Main and HLE with tools"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "HLE",
+      "score": 64.7,
+      "source": "o5",
+      "location": "§8.1, FrontierCode 1.1 Main and HLE with tools"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "TB4",
+      "score": 42.0,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "SC",
+      "score": 24.7,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "HLE",
+      "score": 63.8,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+    },
+    {
+      "model": "Fable 5",
+      "benchmark": "AU",
+      "score": 17.1,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "TB4",
+      "score": 52.3,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "SC",
+      "score": 29.0,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "HLE",
+      "score": 63.6,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "AU",
+      "score": 26.9,
+      "source": "f51",
+      "location": "Benchmark table, historical comparison"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "TB4",
+      "score": 55.8,
+      "source": "f51",
+      "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "SC",
+      "score": 52.6,
+      "source": "f51",
+      "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "HLE",
+      "score": 65.0,
+      "source": "f51",
+      "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "AU",
+      "score": 31.4,
+      "source": "f51",
+      "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "FR",
+      "score": 50.3,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "CU",
+      "score": 51.8,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "HLE",
+      "score": 65.6,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "OS",
+      "score": 80.7,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Fable 5.1",
+      "benchmark": "CH",
+      "score": 88.4,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "FR",
+      "score": 48.0,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "CU",
+      "score": 46.6,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "OS",
+      "score": 74.0,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Opus 5",
+      "benchmark": "CH",
+      "score": 83.4,
+      "source": "o55",
+      "location": "Performance table, historical comparison; full-set partial OSWorld"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "TB4",
+      "score": 66.4,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "FR",
+      "score": 54.4,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "CU",
+      "score": 57.8,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "AU",
+      "score": 40.0,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "HLE",
+      "score": 67.7,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "SC",
+      "score": 58.7,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "OS",
+      "score": 81.8,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "CH",
+      "score": 89.0,
+      "source": "o55",
+      "location": "Performance table and notes 1–3; AutomationBench without fallbacks"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "TB4",
+      "score": 10.3,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "FR",
+      "score": 42.4,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "CU",
+      "score": 34.1,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "HLE",
+      "score": 54.9,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "OS",
+      "score": 57.0,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5",
+      "benchmark": "CH_NO",
+      "score": 15.6,
+      "source": "s55",
+      "location": "Performance table, historical comparison published on Sonnet 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "TB4",
+      "score": 70.6,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "FR",
+      "score": 52.1,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "CU",
+      "score": 55.5,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "HLE",
+      "score": 64.5,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "OS",
+      "score": 80.1,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "CH_NO",
+      "score": 61.6,
+      "source": "s55",
+      "location": "Performance table; FrontierCode xhigh"
+    },
+    {
+      "model": "Opus 5.5",
+      "benchmark": "CH_NO",
+      "score": 64.4,
+      "source": "s55",
+      "location": "Performance table, no-tools Chartography"
+    },
+    {
+      "model": "Haiku 4.5",
+      "benchmark": "TB4",
+      "score": 0.0,
+      "source": "h55",
+      "location": "Performance table, historical comparison published on Haiku 5.5 launch"
+    },
+    {
+      "model": "Haiku 4.5",
+      "benchmark": "HLE",
+      "score": 18.7,
+      "source": "h55",
+      "location": "Performance table, historical comparison published on Haiku 5.5 launch"
+    },
+    {
+      "model": "Haiku 4.5",
+      "benchmark": "OS_OFF",
+      "score": 15.7,
+      "source": "h55",
+      "location": "Performance table, historical comparison published on Haiku 5.5 launch"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "benchmark": "OS_OFF",
+      "score": 83.9,
+      "source": "h55",
+      "location": "Performance table, historical comparison on offline subset"
+    },
+    {
+      "model": "Haiku 5.5",
+      "benchmark": "TB4",
+      "score": 39.2,
+      "source": "h55",
+      "location": "Performance table; offline OSWorld"
+    },
+    {
+      "model": "Haiku 5.5",
+      "benchmark": "FR",
+      "score": 46.4,
+      "source": "h55",
+      "location": "Performance table; offline OSWorld"
+    },
+    {
+      "model": "Haiku 5.5",
+      "benchmark": "HLE",
+      "score": 57.4,
+      "source": "h55",
+      "location": "Performance table; offline OSWorld"
+    },
+    {
+      "model": "Haiku 5.5",
+      "benchmark": "OS_OFF",
+      "score": 72.4,
+      "source": "h55",
+      "location": "Performance table; offline OSWorld"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "AU",
+      "score": 51.4,
+      "source": "f52",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "HLE",
+      "score": 74.2,
+      "source": "f52",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "SC",
+      "score": 74.6,
+      "source": "f52",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "OS_OFF",
+      "score": 89.3,
+      "source": "f52",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "CH_NO",
+      "score": 73.4,
+      "source": "f52",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "TB4",
+      "score": 67.6,
+      "source": "f52card",
+      "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "CU",
+      "score": 60.0,
+      "source": "f52card",
+      "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+    },
+    {
+      "model": "Fable 5.2",
+      "benchmark": "CH",
+      "score": 91.6,
+      "source": "f52card",
+      "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+    }
+  ]
+}

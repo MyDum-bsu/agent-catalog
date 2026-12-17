@@ -1,0 +1,81 @@
+{
+  "target": "Fable 5.2",
+  "scores": {
+    "TB4": 67.6,
+    "CU": 60.0,
+    "AU": 51.4,
+    "HLE": 74.2,
+    "SC": 74.6,
+    "OS": 89.3,
+    "CH": 91.6
+  },
+  "provenance": {
+    "TB4": {
+      "title": "Claude Fable 5.2 and Mythos 5.2 System Card",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+      "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+    },
+    "CU": {
+      "title": "Claude Fable 5.2 and Mythos 5.2 System Card",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+      "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+    },
+    "AU": {
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    "HLE": {
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    "SC": {
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    "OS": {
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+    },
+    "CH": {
+      "title": "Claude Fable 5.2 and Mythos 5.2 System Card",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+      "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+    }
+  },
+  "additional_rivals": [
+    {
+      "id": "P15",
+      "scores": {
+        "TB4": 72.2,
+        "FR": 56.8,
+        "CU": 61.9,
+        "AU": 46.7,
+        "HLE": 69.4,
+        "SC": 68.4,
+        "OS": 86,
+        "CH": 92
+      },
+      "provenance": {
+        "title": "Additional Telegram entry",
+        "published": "2026-10-22",
+        "url": "https://t.me/nlp_daily/337?comment=2221",
+        "location": "comment 2221"
+      }
+    }
+  ],
+  "replay_only_aliases": {
+    "OS": "OS_OFF"
+  },
+  "replay_note": "Offline partial is an explicit, retrospective proxy for full-set partial in the masks named proxy."
+}

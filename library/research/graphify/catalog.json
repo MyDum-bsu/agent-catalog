@@ -1,0 +1,40 @@
+{
+  "schema": 2,
+  "id": "graphify",
+  "tier": "library",
+  "cluster": "research",
+  "discovery": "search",
+  "version": "0.9.1",
+  "entry": "SKILL.md",
+  "summary": "Explore a codebase or document collection as a knowledge graph and trace relationships to their sources.",
+  "aliases": ["graphify query"],
+  "tags": {
+    "en": ["knowledge graph", "codebase map", "dependency graph", "community detection", "GraphRAG"],
+    "ru": ["граф знаний", "связи в коде", "карта проекта", "граф зависимостей"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/Graphify-Labs/graphify",
+    "commit": "b7e256f779aaa1cd307e20491ebd68ae253fd5e7",
+    "tree": "12c0f8bb6ec76ebb7484ad8884fc3498d611ded7",
+    "entry": "graphify/skill-opencode.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "graphify/skill-opencode.md",
+      "graphify/skills/opencode/references/add-watch.md",
+      "graphify/skills/opencode/references/exports.md",
+      "graphify/skills/opencode/references/extraction-spec.md",
+      "graphify/skills/opencode/references/github-and-merge.md",
+      "graphify/skills/opencode/references/hooks.md",
+      "graphify/skills/opencode/references/query.md",
+      "graphify/skills/opencode/references/transcribe.md",
+      "graphify/skills/opencode/references/update.md"
+    ],
+    "sha256": "feaf8be983a4a8d2cf6261289aab25e223dc5470eb724f32ef6eb8bf9d12430b"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

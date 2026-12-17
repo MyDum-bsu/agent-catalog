@@ -1,0 +1,534 @@
+{
+  "method_version": "1.0",
+  "target": "Fable 5.5",
+  "cutoff": "2026-11-09",
+  "input_sha256": "5c5902028fffafc807f11faf3e125946f199a33b743d04afb351cbf84e1bb1eb",
+  "benchmarks": [
+    "TB4",
+    "FR",
+    "CU",
+    "AU",
+    "HLE",
+    "SC",
+    "OS",
+    "CH"
+  ],
+  "settings": {
+    "TB4": {
+      "label": "Terminal-Bench 4.0",
+      "setting": "Headline Anthropic; xhigh Opus 5.5, max Fable 5.2; see notes on harness",
+      "group": "coding"
+    },
+    "FR": {
+      "label": "FrontierCode 1.1 Main",
+      "setting": "Main v1.1; release-reported effort. Excludes v2.0",
+      "group": "coding"
+    },
+    "CU": {
+      "label": "CursorBench 4.0",
+      "setting": "Cursor production harness as reported; excludes 3.2.0 and flags harness updates",
+      "group": "coding"
+    },
+    "AU": {
+      "label": "AutomationBench",
+      "setting": "Zapier private set; release-reported safeguard policy, run changes annotated",
+      "group": "agents"
+    },
+    "HLE": {
+      "label": "Humanity’s Last Exam",
+      "setting": "With tools; Anthropic release-reported budget and grader, varies across releases",
+      "group": "reasoning"
+    },
+    "SC": {
+      "label": "Terminal-Bench-Science 0.1",
+      "setting": "Anthropic headline with safeguards; excludes Mythos",
+      "group": "agents"
+    },
+    "OS": {
+      "label": "OSWorld 2.x partial",
+      "setting": "Contest target: release-table partial on full set. Offline figures stored separately",
+      "group": "agents"
+    },
+    "CH": {
+      "label": "Chartography with tools",
+      "setting": "With tools; published grader may vary. Excludes no-tools",
+      "group": "vision"
+    }
+  },
+  "models": {
+    "Fable 5": {
+      "family": "Fable",
+      "released": "2026-06-09"
+    },
+    "Fable 5.1": {
+      "family": "Fable",
+      "released": "2026-09-01"
+    },
+    "Fable 5.2": {
+      "family": "Fable",
+      "released": "2026-11-09"
+    }
+  },
+  "masks": {
+    "all": [
+      "TB4",
+      "FR",
+      "CU",
+      "AU",
+      "HLE",
+      "SC",
+      "OS",
+      "CH"
+    ]
+  },
+  "central": [
+    74.0,
+    49.2,
+    62.7,
+    60.0,
+    76.8,
+    87.1,
+    80.7,
+    92.7
+  ],
+  "candidates": {
+    "persistence": [
+      67.6,
+      50.3,
+      60.0,
+      51.4,
+      74.2,
+      74.6,
+      80.7,
+      91.6
+    ],
+    "trend": [
+      74.0,
+      49.2,
+      62.7,
+      60.0,
+      76.8,
+      87.1,
+      80.7,
+      92.7
+    ],
+    "central": [
+      74.0,
+      49.2,
+      62.7,
+      60.0,
+      76.8,
+      87.1,
+      80.7,
+      92.7
+    ],
+    "asymmetric": [
+      76.5,
+      47.9,
+      66.2,
+      66.4,
+      80.7,
+      91.1,
+      80.7,
+      94.0
+    ]
+  },
+  "evidence": {
+    "TB4": {
+      "persistence": 67.6,
+      "trend": 74.0,
+      "central": 74.0,
+      "asymmetric": 76.44999999999999,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        13.799999999999997,
+        11.799999999999997
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5",
+          "benchmark": "TB4",
+          "score": 42.0,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "TB4",
+          "score": 55.8,
+          "source": "f51",
+          "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "TB4",
+          "score": 67.6,
+          "source": "f52card",
+          "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "FR": {
+      "persistence": 50.3,
+      "trend": 49.23333333333333,
+      "central": 49.23333333333333,
+      "asymmetric": 47.89999999999999,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        -3.200000000000003
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5",
+          "benchmark": "FR",
+          "score": 53.5,
+          "source": "o5",
+          "location": "§8.1, FrontierCode 1.1 Main and HLE with tools, historical comparators"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "FR",
+          "score": 50.3,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "CU": {
+      "persistence": 60.0,
+      "trend": 62.733333333333334,
+      "central": 62.733333333333334,
+      "asymmetric": 66.15,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        8.200000000000003
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5.1",
+          "benchmark": "CU",
+          "score": 51.8,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "CU",
+          "score": 60.0,
+          "source": "f52card",
+          "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "AU": {
+      "persistence": 51.4,
+      "trend": 59.974999999999994,
+      "central": 59.974999999999994,
+      "asymmetric": 66.4,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        14.299999999999997,
+        20.0
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5",
+          "benchmark": "AU",
+          "score": 17.1,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "AU",
+          "score": 31.4,
+          "source": "f51",
+          "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "AU",
+          "score": 51.4,
+          "source": "f52",
+          "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "HLE": {
+      "persistence": 74.2,
+      "trend": 76.80000000000001,
+      "central": 76.80000000000001,
+      "asymmetric": 80.65,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        1.7999999999999972,
+        8.600000000000009
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5",
+          "benchmark": "HLE",
+          "score": 63.8,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "HLE",
+          "score": 65.6,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "HLE",
+          "score": 74.2,
+          "source": "f52",
+          "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "SC": {
+      "persistence": 74.6,
+      "trend": 87.07499999999999,
+      "central": 87.07499999999999,
+      "asymmetric": 91.1,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        27.900000000000002,
+        21.999999999999993
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5",
+          "benchmark": "SC",
+          "score": 24.7,
+          "source": "f51",
+          "location": "Benchmark table, historical comparison; AutomationBench interventions counted as failure"
+        },
+        {
+          "model": "Fable 5.1",
+          "benchmark": "SC",
+          "score": 52.6,
+          "source": "f51",
+          "location": "Benchmark table; AutomationBench has fallback policy difference versus Fable 5"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "SC",
+          "score": 74.6,
+          "source": "f52",
+          "location": "Benchmark table; AutomationBench with default fallbacks; OSWorld offline partial"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "OS": {
+      "persistence": 80.7,
+      "trend": 80.7,
+      "central": 80.7,
+      "asymmetric": 80.7,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5.1",
+          "benchmark": "OS",
+          "score": 80.7,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    },
+    "CH": {
+      "persistence": 91.6,
+      "trend": 92.66666666666666,
+      "central": 92.66666666666666,
+      "asymmetric": 93.99999999999999,
+      "crowd": null,
+      "anchor": "family",
+      "own_steps": [
+        3.1999999999999886
+      ],
+      "peer_delta": 0,
+      "rows": [
+        {
+          "model": "Fable 5.1",
+          "benchmark": "CH",
+          "score": 88.4,
+          "source": "o55",
+          "location": "Performance table, historical comparison; full-set partial OSWorld"
+        },
+        {
+          "model": "Fable 5.2",
+          "benchmark": "CH",
+          "score": 91.6,
+          "source": "f52card",
+          "location": "§§8.5, 8.8, 8.13.1; Cursor reports harness improvement"
+        }
+      ],
+      "prior": null,
+      "direction": "own_step"
+    }
+  },
+  "rivals": [],
+  "sources": {
+    "f51": {
+      "title": "Introducing Claude Fable 5.1 and Claude Mythos 5.1",
+      "published": "2026-09-01",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+    },
+    "f52": {
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    },
+    "f52card": {
+      "title": "Claude Fable 5.2 and Mythos 5.2 System Card",
+      "published": "2026-11-09",
+      "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card"
+    },
+    "o5": {
+      "title": "Claude Opus 5 System Card",
+      "published": "2026-07-24",
+      "url": "https://anthropic.com/claude-opus-5-system-card"
+    },
+    "o55": {
+      "title": "Introducing Claude Opus 5.5",
+      "published": "2026-09-22",
+      "url": "https://www.anthropic.com/claude-opus-5-5"
+    }
+  },
+  "simulation": {
+    "assumption_based_intervals_80": {
+      "TB4": [
+        64.2,
+        80.2
+      ],
+      "FR": [
+        39.0,
+        59.6
+      ],
+      "CU": [
+        55.6,
+        69.5
+      ],
+      "AU": [
+        46.7,
+        70.0
+      ],
+      "HLE": [
+        69.6,
+        83.7
+      ],
+      "SC": [
+        70.5,
+        95.7
+      ],
+      "OS": [
+        70.3,
+        90.9
+      ],
+      "CH": [
+        85.9,
+        99.2
+      ]
+    },
+    "seed": 20261109,
+    "draws": 12000,
+    "scenario_counts": {
+      "central": 5385,
+      "asymmetric": 2405,
+      "persistence": 4210
+    },
+    "weights": {
+      "central": 0.45,
+      "asymmetric": 0.2,
+      "persistence": 0.35
+    },
+    "sigmas": {
+      "TB4": 5,
+      "FR": 8,
+      "CU": 5,
+      "AU": 7,
+      "HLE": 5,
+      "SC": 7,
+      "OS": 8,
+      "CH": 5
+    },
+    "candidates_by_mask": {
+      "persistence": {
+        "all": {
+          "expected_mae": 6.605456300362986,
+          "win": null,
+          "win_by_scenario": {
+            "central": null,
+            "asymmetric": null,
+            "persistence": null
+          }
+        }
+      },
+      "trend": {
+        "all": {
+          "expected_mae": 5.777151337379429,
+          "win": null,
+          "win_by_scenario": {
+            "central": null,
+            "asymmetric": null,
+            "persistence": null
+          }
+        }
+      },
+      "central": {
+        "all": {
+          "expected_mae": 5.777151337379429,
+          "win": null,
+          "win_by_scenario": {
+            "central": null,
+            "asymmetric": null,
+            "persistence": null
+          }
+        }
+      },
+      "asymmetric": {
+        "all": {
+          "expected_mae": 6.691642459751379,
+          "win": null,
+          "win_by_scenario": {
+            "central": null,
+            "asymmetric": null,
+            "persistence": null
+          }
+        }
+      }
+    },
+    "contest_choice": null
+  }
+}
