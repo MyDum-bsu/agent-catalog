@@ -172,3 +172,33 @@ Each package preserves the complete repository license, including its third-part
 - Commit `0e160eadf7d1bfffb75a14bed88876d6f7bffbc7`, tree `ebea467dc709f4cd947c6bf05575151373a4c350`, entry `skills/code-quality/SKILL.md`.
 - Vendor SHA-256 `2ebf1807b72174e84ad6d3fe64941442f058f281e66a45ba59c25c98afcc7be2`. Excerpts from `SKILL.md` L6, L66-82, L95-107, L124-128, L131, L135 and `checks.md` L1, L16-32, L77-85, L90-97. The plugin and package manifests both declare version 1.3.3.
 - **Security review.** Kept rule descriptions, example thresholds, common mistakes and the complexity formula. Excluded plugin wiring, hook and bypass instructions, remote classifiers, scripts, binaries and links to resources outside this package.
+
+## Design guides
+
+The three local guides below retain the catalog content from [the original import](../library/design/INDEX.md) at `b516247e8214b41d7b144f4c4c238b6c908df9bd`. Each tree identifies the package before the index and manifest changes. The [catalog license](../LICENSE) covers local text. Existing artwork and third-party credits stay with their sources. None of these four guides can invoke a browser, image service or export tool.
+
+### frontend-design-craft
+
+- [Catalog package](../library/design/frontend-design-craft/INDEX.md) · local · MIT.
+- Catalog tree `58e2ff387139f3cd880b42092769e5dbbab8c5e0`, `SKILL.md` SHA-256 `965355b4dba94da653c4de5a02c8cf69d2bbb5daf0dcaa047b61a7308bf0891a`.
+- **Security review.** The guide and tactile physics reference match the worker originals byte for byte. Browser inspection remains a separate, authorized step.
+
+### ml-cv-architect
+
+- [Catalog package](../library/design/ml-cv-architect/INDEX.md) · local · MIT.
+- Catalog tree `39d169e251b0ab2bf64dab83155a03ae158b36e0`, `SKILL.md` SHA-256 `077ee461f9965126aeb480de7bc051e7e712f3c410e26a04a2c7203bf4bbacb8`.
+- **Security review.** The guide matches the worker original byte for byte. No applicant data, linked profiles or exported documents are imported.
+
+### engineering-sketchnote
+
+- [Catalog package](../library/design/engineering-sketchnote/INDEX.md) · local · MIT.
+- Catalog tree `091520b9888bb74aa6ca89869d752cf89a256928`, `SKILL.md` SHA-256 `edea6536d6444f4146cf7310556bea049eaf0c256f1fa6beb65cc21ce4619daa`.
+- **Security review.** Retained the catalog guide, style reference and nine existing sample images. No new image or private mirror path was imported. The laptop archive was not used.
+
+### visual-skills
+
+- [Catalog package](../library/design/visual-skills/INDEX.md) · vendor · [smixs/visual-skills](https://github.com/smixs/visual-skills) · [CC-BY-4.0 and credits](../library/design/visual-skills/vendor/LICENSE).
+- Commit `45c37ece53d56524979c09b03e45d5a83c1b1a28`, tree `a5410f45382c65a4fa84336b72b9d3348d4f3d68`, entry `image/SKILL.md`.
+- Vendor SHA-256 `95e397bf52c0fcd83df9a1e73d54ab08bc10ac8fb27a51628394438709cafcd7`.
+- Visual Skills © 2026 [Serge Shima](https://sergeshima.com). See the [notice and third-party credits](../library/design/visual-skills/vendor/NOTICE) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The catalog import at `7fb847200e40b54f532a1fb73cbf7f2abdb8ebef` matches all 26 upstream image files. The guide and 25 references moved intact under `vendor/image/`. The license text omits a trailing blank line. A local entry preserves `image` as an alias. No equivalence with another archive is assumed.
+- **Security review.** Only the image material and notices are included. No video package, plugin configuration, network access or generation commands.

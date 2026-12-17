@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "ml-cv-architect",
+  "tier": "library",
+  "cluster": "design",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Organize a one-page machine learning résumé and verify its links and A4 layout.",
+  "aliases": ["ML resume"],
+  "tags": {
+    "en": ["ML engineer CV", "technical resume", "AI lab", "PDF typesetting"],
+    "ru": ["резюме ML-инженера", "верстка резюме", "карьера в ИИ", "резюме на одну страницу"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

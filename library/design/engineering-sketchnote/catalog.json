@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "engineering-sketchnote",
+  "tier": "library",
+  "cluster": "design",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Draw technical diagrams and architecture sheets in ink and watercolor.",
+  "aliases": ["sketchnote"],
+  "tags": {
+    "en": ["architecture diagram", "technical explainer", "hand-drawn poster", "sketch notes"],
+    "ru": ["скетчноут", "техническая схема", "архитектура системы", "акварель"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

@@ -24,8 +24,8 @@ Open only the preset and palette needed for the current document, then verify ou
 | Florilegium Rose Ornament (PNG) | 300 DPI transparent PNG for HTML-to-Chromium PDF covers | [assets/florilegium-17-rose.png](assets/florilegium-17-rose.png) |
 | Multi-Theme SVG Module | Standalone stdlib Python `SvgDoc` + `THEMES` helper for Tufte, Economist, Dark 3B1B, and Sketchnote vector charts | [templates/svg_themes.py](templates/svg_themes.py) |
 | PDF and Visual Craft Checklist | Static TTF rules (zero Type 3 fonts), offline KaTeX checks, pagination and chart hygiene | [pdf-craft-checklist.md](pdf-craft-checklist.md) |
-| Visual Skills (Nano Banana 3 & GPT Image 2.6) | Vendored `smixs/visual-skills` (`45c37ec`, v1.2.0+): Nano Banana 3 native layers/editable SVG/hard masks, GPT Image 2.6, contrastive DNA lock, de-slop, slide & diagram patterns | [visual-skills/INDEX.md](visual-skills/INDEX.md) |
-| Engineering Sketchnote | Hand-drawn ink-and-watercolor technical architecture posters + 9 curated style samples + Nano Banana 3 `svg_layering` / Keep Clause / red-box markup guide | [engineering-sketchnote/INDEX.md](engineering-sketchnote/INDEX.md) |
-| Frontend Design Craft | Non-slop web UI craft, tactile spring physics, multi-variant prototyping, and headless visual audit checklist | [frontend-design-craft/INDEX.md](frontend-design-craft/INDEX.md) |
-| ML CV Architect | 1-page BigTech / AI-lab ML Engineer CV architecture, evidence-first bullets, link verification, and A4 PDF typesetting | [ml-cv-architect/INDEX.md](ml-cv-architect/INDEX.md) |
+| Image prompts (`image`) | Write image prompts for illustrations, storyboards and precise edits with a style reference. | [visual-skills/INDEX.md](visual-skills/INDEX.md) |
+| Engineering sketchnotes | Draw technical diagrams and architecture sheets in ink and watercolor. | [engineering-sketchnote/INDEX.md](engineering-sketchnote/INDEX.md) |
+| Frontend design craft | Prototype and audit web interfaces, tactile controls, typography and motion. | [frontend-design-craft/INDEX.md](frontend-design-craft/INDEX.md) |
+| ML résumé design | Organize a one-page machine learning résumé and verify its links and A4 layout. | [ml-cv-architect/INDEX.md](ml-cv-architect/INDEX.md) |
 | External Sources | Public GitHub repositories for typography, botanical ornaments, prose linting, and skill routers | [external-sources.md](external-sources.md) |

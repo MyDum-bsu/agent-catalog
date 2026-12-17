@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "frontend-design-craft",
+  "tier": "library",
+  "cluster": "design",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Prototype and audit web interfaces, tactile controls, typography and motion.",
+  "aliases": ["frontend craft"],
+  "tags": {
+    "en": ["web UI design", "landing page", "interaction design", "spring animation", "visual audit"],
+    "ru": ["веб-интерфейс", "дизайн сайта", "прототип", "анимация кнопок", "визуальный аудит"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

@@ -6,6 +6,7 @@ Hand-drawn ink-and-watercolor technical architecture poster and explainer skill 
 
 | File | Purpose |
 |---|---|
+| [catalog.json](catalog.json) | Schema 2 metadata and discovery terms |
 | [SKILL.md](SKILL.md) | Workflow, sub-mode selection, and layout derivation rules |
 | [references/style-dna.md](references/style-dna.md) | Exact hex palette, typography cues, Nano Banana 3 prompting recipe, and Reject Checklist |
 
