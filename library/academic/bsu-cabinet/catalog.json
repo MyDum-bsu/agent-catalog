@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "id": "bsu-cabinet",
+  "tier": "library",
+  "cluster": "academic",
+  "discovery": "search",
+  "version": "0.2.0",
+  "entry": "SKILL.md",
+  "summary": "Read the BSU teacher portal guide and parse saved HTML tables offline.",
+  "aliases": ["BSU teacher portal", "БГУ личный кабинет"],
+  "tags": {
+    "en": ["teacher cabinet", "teaching load", "individual plan", "class records"],
+    "ru": ["личный кабинет преподавателя БГУ", "кабинет БГУ", "учебная нагрузка", "индивидуальный план", "рейтинг ППС"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {
+    "kind": "tool",
+    "requires": ["bsu-dump"],
+    "commands": {"parse": ["bsu-dump", "html"]},
+    "hosts": ["worker", "laptop"]
+  },
+  "network": "deny",
+  "effects": "read"
+}

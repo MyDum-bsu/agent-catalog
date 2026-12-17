@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "design-router",
+  "tier": "active",
+  "cluster": "design",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Find PDF chart standards, report layouts, and color palettes.",
+  "aliases": ["document design", "дизайн документов"],
+  "tags": {
+    "en": ["PDF chart standards", "typesetting", "color palettes", "SVG charts"],
+    "ru": ["вёрстка PDF", "палитры", "оформление графиков", "дизайн отчётов"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

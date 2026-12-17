@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "catalog-router",
+  "tier": "active",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Search the local agent-catalog, read a guide, or add a reusable entry.",
+  "aliases": ["каталог навыков", "skill catalog"],
+  "tags": {
+    "en": ["find skills", "catalog search", "playbooks", "templates"],
+    "ru": ["поиск навыков", "каталог скиллов", "шаблоны", "инструкции"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

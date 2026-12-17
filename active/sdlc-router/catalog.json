@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "sdlc-router",
+  "tier": "active",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "summary": "Choose the six-stage software delivery workflow for standalone chat or Darkfactory.",
+  "aliases": ["SDLC", "цикл разработки"],
+  "tags": {
+    "en": ["software development lifecycle", "dfc", "feature planning", "release acceptance"],
+    "ru": ["этапы разработки", "планирование задач", "ревью спецификации", "приёмка"]
+  },
+  "source": {"mode": "local", "license": "MIT", "notices": []},
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

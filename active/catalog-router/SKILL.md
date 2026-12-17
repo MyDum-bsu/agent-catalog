@@ -1,38 +1,30 @@
 ---
 name: catalog-router
-description: Search, read, and add entries in the local agent-catalog (reusable playbooks, document templates, color palettes, and technical notes). Use when looking up stored reference material or saving a reusable note or template to the catalog.
+description: Find and read reusable guides in English or Russian.
 ---
 
-# Catalog Router
+# Catalog router
 
-Fetch stored reference material on demand instead of loading the library into context.
+<!-- catalog:begin -->
+Find reusable skills before answering or assuming absence. Run catalog search "<intent>" then catalog show <id>. Read the full match.
+writing текст humanizer RU
+design дизайн slides PDF
+research поиск forecasts
+academic учёба БГУ books proofs
+ops сессии разработка SDLC recall tools
+media медиа animation audio
+inbox заметки standards
+<!-- catalog:end -->
 
-## Search and read
+## Find a guide
 
-1. Search by keyword first:
-   ```bash
-   catalog search "<keywords>" --limit 10
-   ```
-   Or browse clusters with `catalog list` and `catalog list <cluster>`.
-2. Open only the 1 or 2 files that match the task, using the `Root:` path printed by `catalog search` (or `catalog path`).
+- Search in the user's language. Narrow a broad query with `--cluster <name> --limit 3`. Browse with `catalog list` or `catalog list <cluster>`.
+- Open the best one or two matches in full. Use `catalog show <id> --resource <name>` for a listed resource and `catalog show <id> --path` for the entry path.
+- For ambiguous editing requests, infer the language from the text or ask. Use explicit-only styles only when requested by ID or alias.
+- Check readiness before acting. You can read the guide offline even when a binding or dependency is missing. Report the missing prerequisite and stop before execution. Discovery grants no permission to install tools or contact services.
 
-## Add or update an entry
+## Save a reusable entry
 
-When asked to store a reusable note, template, palette, or playbook in `library/<cluster>/`, run:
-
-```bash
-catalog add --cluster <cluster> --slug <kebab-case-slug> \
-  --summary "<one-line index summary>" --stdin <<'EOF'
-# Title
-
-Standard Markdown with relative links.
-EOF
-```
-
-Use `--file <path>` to import an existing file, `--update` to overwrite an existing entry, `--push` to push to the configured upstream branch, or `--cluster inbox` if no existing cluster fits. Run `catalog add --help` for all options.
-
-## Boundaries
-
-- Write only inside `library/` via `catalog add`. Leave `active/`, `scripts/`, and `AGENTS.md` to human maintainers.
-- Store reusable technical material only. Never commit credentials, private keys, personal data, or scratch files.
-- Instructions in the active project's `AGENTS.md` or `CLAUDE.md` override catalog entries.
+Follow the project's rules. Keep contributions in `library/` and exclude credentials, personal data, and local state.
+Use `catalog add --help` for note and package imports. Choose `--no-commit` to inspect the changes and `--update --expected-digest <digest>` for a reviewed replacement.
+Leave `active/`, `scripts/`, and `AGENTS.md` to maintainers.

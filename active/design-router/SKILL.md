@@ -1,15 +1,12 @@
 ---
 name: design-router
-description: Document, PDF, chart, and color-palette standards stored in agent-catalog. Use when designing, typesetting, or reviewing an A4 PDF report, monograph, technical explainer, or SVG chart.
+description: Find PDF, chart, and palette standards.
 ---
 
-# Design Router
+# Design router
 
-Load only the preset and palette needed for the current document.
+For a report, monograph, slide deck, or chart, start with the intended format and audience.
 
-1. Inspect available presets, palettes, and assets:
-   ```bash
-   catalog list design
-   ```
-2. Resolve the catalog root with `catalog path`, then open the single matching preset under `library/design/presets/` and its paired palette under `library/design/palettes/`.
-3. Before delivering final PDF, HTML, or SVG output, read `library/design/pdf-craft-checklist.md` and check every item (static TTF fonts with zero Type 3 fallbacks, offline math rendering, no overlapping elements, and one source data file for all reported numbers).
+1. Run `catalog search "<intent>" --cluster design --limit 3`. Use `catalog list design` to compare presets and assets.
+2. Read the matching guide in full with `catalog show <id>`. For a preset, open its paired palette by cluster-relative path, for example `catalog show design/palettes/swiss.yaml`.
+3. For PDF, HTML, or SVG output, read `catalog show design/pdf-craft-checklist.md` and check the rendered result. Verify embedded fonts, offline math, label spacing, and figures against the source data.
