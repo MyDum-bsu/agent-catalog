@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "pr-review",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Explain a pull request diff, its effect on callers and the evidence behind the merge verdict.",
+  "aliases": ["PR walkthrough"],
+  "tags": {
+    "en": ["pull request review", "diff", "maintainer summary", "merge verdict"],
+    "ru": ["ревью пул-реквеста", "обзор изменений", "разбор диффа", "решение о слиянии"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/Lancetnik/skills",
+    "commit": "e7c6c14d31d51d3c72675ff5b504f78d6eacc6ba",
+    "tree": "fe16e59dd45ea4405eb69a7f033340c316da9d14",
+    "entry": "skills/engineering/pr-review/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "skills/engineering/pr-review/SKILL.md"
+    ],
+    "sha256": "d738878356a390a6d82345e9aa97df791f08088904dff10645d736f5e4774795"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

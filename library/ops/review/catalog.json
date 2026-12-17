@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "id": "review",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Review a pinned change independently for behavior, regressions, tests and project standards.",
+  "aliases": ["dual review"],
+  "tags": {
+    "en": ["parallel review", "blind code review", "regression checks", "tests and standards"],
+    "ru": ["параллельное ревью кода", "независимые проверки", "поиск регрессий", "тесты и стандарты"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/Lancetnik/skills",
+    "commit": "e7c6c14d31d51d3c72675ff5b504f78d6eacc6ba",
+    "tree": "fe16e59dd45ea4405eb69a7f033340c316da9d14",
+    "entry": "skills/engineering/review/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "skills/engineering/review/SKILL.md",
+      "skills/engineering/review/references/behavior.md",
+      "skills/engineering/review/references/tests-and-standards.md"
+    ],
+    "sha256": "a77316076ae7a677479162cf29cce8d64fcc18065239e0db7beb4b33057c4430"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

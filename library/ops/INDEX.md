@@ -17,3 +17,7 @@
 | Production reconnaissance | Establish the deployed version and user impact before changes using read-only evidence. | [prod-recon/INDEX.md](prod-recon/INDEX.md) |
 | Session handoff | Prepare a clean handoff before context compaction and verify the starting point on receipt. | [session-handoff/INDEX.md](session-handoff/INDEX.md) |
 | Telegram bot development | Design and review Telegram bot webhook delivery, retries and authorization boundaries. | [telegram-bot-development/INDEX.md](telegram-bot-development/INDEX.md) |
+| Blind specification review | Review a spec against the original discussion and tickets before code is written. | [spec-review/INDEX.md](spec-review/INDEX.md) |
+| Parallel blind code review | Review a pinned change independently for behavior, regressions, tests and project standards. | [review/INDEX.md](review/INDEX.md) |
+| Pull request review | Explain a pull request diff, its effect on callers and the evidence behind the merge verdict. | [pr-review/INDEX.md](pr-review/INDEX.md) |
+| Change impact analysis | Analyze the blast radius of a change across callers, data formats and deployment boundaries. | [blast-radius/INDEX.md](blast-radius/INDEX.md) |

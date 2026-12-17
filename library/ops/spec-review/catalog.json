@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "spec-review",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Review a spec against the original discussion and tickets before code is written.",
+  "aliases": ["requirements review"],
+  "tags": {
+    "en": ["blind spec review", "decision conflict", "missing requirements", "acceptance gaps"],
+    "ru": ["слепое ревью спецификации", "проверка требований", "полнота критериев приёмки"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/Lancetnik/skills",
+    "commit": "e7c6c14d31d51d3c72675ff5b504f78d6eacc6ba",
+    "tree": "fe16e59dd45ea4405eb69a7f033340c316da9d14",
+    "entry": "skills/engineering/spec-review/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "skills/engineering/spec-review/SKILL.md",
+      "skills/engineering/spec-review/references/reviewer.md"
+    ],
+    "sha256": "2d2d2950036a682e4e8ec292998ac97b6bcdec6c176c679c1bb84b56b12a4b59"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

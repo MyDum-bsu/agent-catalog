@@ -117,3 +117,35 @@ The vendor SHA-256 covers sorted UTF-8 rows of relative path, executable bit and
 - Commit `3d6c53739924957d35b3d1b327022ee5b0a10dfc`, tree `1a71b4259f49b531a04dca4b4ac01a7a53dd791d`, entry `telegram-bot-development/SKILL.md`.
 - Vendor SHA-256 `6b6bca86a46639a566aa58bd47bd0e91bbe39858d6866978f9484c5f8413db11`. Excerpts from `SKILL.md` L17, L21, L67-73, L77, L101-104, L106-107 and `review-checklist.md` L1, L11-18, L29-35 and `security-and-privacy.md` L1, L11-13, L15, L17-28 and `updates-and-delivery.md` L1-3, L7-26, L28-31, L35-38.
 - **Security review.** Selected version checks, delivery, privacy and review guidance. The protocol field names are public. No credential values, account identifiers, requests, documentation fetchers, client code or delivery helpers ship.
+
+## Engineering review
+
+Each package preserves the complete repository license, including its third-party notices. The vendored references describe review methods. Only project-authorized reviewers may perform an independent assessment.
+
+### spec-review
+
+- [Catalog package](../library/ops/spec-review/INDEX.md) · vendor · [Lancetnik/skills](https://github.com/Lancetnik/skills) · [MIT and credits](../library/ops/spec-review/vendor/LICENSE).
+- Commit `e7c6c14d31d51d3c72675ff5b504f78d6eacc6ba`, tree `fe16e59dd45ea4405eb69a7f033340c316da9d14`, entry `skills/engineering/spec-review/SKILL.md`.
+- Vendor SHA-256 `2d2d2950036a682e4e8ec292998ac97b6bcdec6c176c679c1bb84b56b12a4b59`. Excerpts from `SKILL.md` L7, L12-13 and `reviewer.md` L1-3, L9-21, L25-39.
+- **Security review.** Kept the resolution guidance, five defect categories and closure markers. Excluded invocation settings, automatic session retrieval and report-file instructions. No discussion history is included.
+
+### review
+
+- [Catalog package](../library/ops/review/INDEX.md) · vendor · [Lancetnik/skills](https://github.com/Lancetnik/skills) · [MIT and credits](../library/ops/review/vendor/LICENSE).
+- Commit `e7c6c14d31d51d3c72675ff5b504f78d6eacc6ba`, tree `fe16e59dd45ea4405eb69a7f033340c316da9d14`, entry `skills/engineering/review/SKILL.md`.
+- Vendor SHA-256 `a77316076ae7a677479162cf29cce8d64fcc18065239e0db7beb4b33057c4430`. In the behavior checklist, line 29 uses “check access controls. Determine whether” to avoid a false credential match. All other lines and files retain the pinned text.
+- **Security review.** Cleared the upstream executable bit on `references/behavior.md` (100755 to 100644) after reviewing the text. The full license includes adaptation credits. Agent UI configuration is excluded. The catalog does not delegate work, alter tests or grant approval.
+
+### pr-review
+
+- [Catalog package](../library/ops/pr-review/INDEX.md) · vendor · [Lancetnik/skills](https://github.com/Lancetnik/skills) · [MIT and credits](../library/ops/pr-review/vendor/LICENSE).
+- Commit `e7c6c14d31d51d3c72675ff5b504f78d6eacc6ba`, tree `fe16e59dd45ea4405eb69a7f033340c316da9d14`, entry `skills/engineering/pr-review/SKILL.md`.
+- Vendor SHA-256 `d738878356a390a6d82345e9aa97df791f08088904dff10645d736f5e4774795`. Excerpts from `SKILL.md` L7, L11-17, L26-30.
+- **Security review.** Selected the maintainer explanation and verdict criteria. Removed harness directives and optional tool calls. No hosting client, agent configuration or publication step is bundled.
+
+### blast-radius
+
+- [Catalog package](../library/ops/blast-radius/INDEX.md) · vendor · [Lancetnik/skills](https://github.com/Lancetnik/skills) · [MIT and credits](../library/ops/blast-radius/vendor/LICENSE).
+- Commit `e7c6c14d31d51d3c72675ff5b504f78d6eacc6ba`, tree `fe16e59dd45ea4405eb69a7f033340c316da9d14`, entry `skills/engineering/blast-radius/SKILL.md`.
+- Vendor SHA-256 `be016196cf812c7d2b777c1c5dc98c05f8a6fd5d27f43e7978de43de8a00079f`. Excerpts from `SKILL.md` L6-34, L37-43, L47.
+- **Security review.** Kept the impact analysis, evidence scale and reporting criteria. Excluded the external model request. The license retains the upstream adaptation credit. No repository, service or test execution is bound.

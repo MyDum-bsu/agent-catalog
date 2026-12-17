@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "blast-radius",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-17",
+  "entry": "SKILL.md",
+  "summary": "Analyze the blast radius of a change across callers, data formats and deployment boundaries.",
+  "aliases": ["downstream impact"],
+  "tags": {
+    "en": ["change blast radius", "compatibility", "downstream consumers", "failure reproduction"],
+    "ru": ["радиус влияния", "анализ последствий изменений", "обратная совместимость", "зависимые сервисы"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/Lancetnik/skills",
+    "commit": "e7c6c14d31d51d3c72675ff5b504f78d6eacc6ba",
+    "tree": "fe16e59dd45ea4405eb69a7f033340c316da9d14",
+    "entry": "skills/engineering/blast-radius/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "skills/engineering/blast-radius/SKILL.md"
+    ],
+    "sha256": "be016196cf812c7d2b777c1c5dc98c05f8a6fd5d27f43e7978de43de8a00079f"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}
