@@ -4,13 +4,13 @@
   "tier": "library",
   "cluster": "ops",
   "discovery": "search",
-  "version": "2026-12-17",
+  "version": "2026-12-18",
   "entry": "SKILL.md",
   "summary": "Review a pinned change independently for behavior, regressions, tests and project standards.",
   "aliases": ["dual review"],
   "tags": {
-    "en": ["parallel review", "blind code review", "regression checks", "tests and standards"],
-    "ru": ["параллельное ревью кода", "независимые проверки", "поиск регрессий", "тесты и стандарты"]
+    "en": ["parallel review", "blind code review", "regression checks", "tests and standards", "simplify pass", "code simplification"],
+    "ru": ["параллельное ревью кода", "независимые проверки", "поиск регрессий", "тесты и стандарты", "упрощение кода"]
   },
   "source": {
     "mode": "vendor",

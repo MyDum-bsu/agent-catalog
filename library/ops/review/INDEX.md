@@ -1,5 +1,7 @@
 # Parallel blind code review
 
+Independent parallel code review for behavior, regressions, tests and project standards, with an optional explicitly opted-in closing 2-step `Simplify` pass.
+
 - [Catalog guide](SKILL.md)
 - [Catalog metadata](catalog.json)
 
