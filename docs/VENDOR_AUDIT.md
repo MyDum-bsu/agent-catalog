@@ -197,11 +197,11 @@ The three local guides below retain the catalog content from [the original impor
 
 ### visual-skills
 
-- [Catalog package](../library/design/visual-skills/INDEX.md) · vendor · [smixs/visual-skills](https://github.com/smixs/visual-skills) · [CC-BY-4.0 and credits](../library/design/visual-skills/vendor/LICENSE).
-- Commit `45c37ece53d56524979c09b03e45d5a83c1b1a28`, tree `a5410f45382c65a4fa84336b72b9d3348d4f3d68`, entry `image/SKILL.md`.
-- Vendor SHA-256 `95e397bf52c0fcd83df9a1e73d54ab08bc10ac8fb27a51628394438709cafcd7`.
-- Visual Skills © 2026 [Serge Shima](https://sergeshima.com). See the [notice and third-party credits](../library/design/visual-skills/vendor/NOTICE) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The catalog import at `7fb847200e40b54f532a1fb73cbf7f2abdb8ebef` matches all 26 upstream image files. The guide and 25 references moved intact under `vendor/image/`. The license text omits a trailing blank line. A local entry preserves `image` as an alias. No equivalence with another archive is assumed.
-- **Security review.** Only the image material and notices are included. No video package, plugin configuration, network access or generation commands.
+- [Catalog package](../library/design/visual-skills/INDEX.md) · vendor · version 1.3.0 · [smixs/visual-skills](https://github.com/smixs/visual-skills) · [CC-BY-4.0 and credits](../library/design/visual-skills/vendor/LICENSE).
+- Commit `df65a20f68f46ec36314a0b77fbf446da86b1f23`, tree `2c21d9bac01691c09663a36fbb1f6e1513757d3e`, source entry `image/SKILL.md`. The local guide routes `image` and `video` to `image/SKILL.md` and `video/SKILL.md` respectively.
+- Vendor SHA-256 `feccb670b8242d4d9a8f0de08a322f9cf5b091cd18f26bd3d1526ecd241a04fb`.
+- Visual Skills © 2026 [Serge Shima](https://sergeshima.com). See the [notice and third-party credits](../library/design/visual-skills/vendor/NOTICE) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The only change to the pinned files is in [image/SKILL.md](../library/design/visual-skills/vendor/image/SKILL.md) line 36: the link to the excluded Style Roulette script is replaced with a note that it is not bundled. The other 42 files match upstream byte for byte.
+- **Security review.** Included the `image/` guide and 26 Markdown references, plus the `video/` guide and 13 Markdown references. Excluded `image/scripts/style-roulette.py`, assets and plugin configuration. Style Roulette is documentation only. No executable scripts, generation commands or network access are enabled (`runtime.kind = none`, read-only effects, network denied).
 
 ## Academic guides
 
