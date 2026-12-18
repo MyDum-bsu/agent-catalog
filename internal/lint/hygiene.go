@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/MyDum-bsu/agent-catalog/internal/schema"
+	"github.com/amidrent/agent-catalog/internal/schema"
 	"gopkg.in/yaml.v3"
 )
 

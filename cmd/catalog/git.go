@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/MyDum-bsu/agent-catalog/internal/schema"
+	"github.com/amidrent/agent-catalog/internal/schema"
 )
 
 func gitCommand(root string, args ...string) *exec.Cmd {

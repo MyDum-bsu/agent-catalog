@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MyDum-bsu/agent-catalog/internal/runtime"
-	"github.com/MyDum-bsu/agent-catalog/internal/schema"
-	catsync "github.com/MyDum-bsu/agent-catalog/internal/sync"
+	"github.com/amidrent/agent-catalog/internal/runtime"
+	"github.com/amidrent/agent-catalog/internal/schema"
+	catsync "github.com/amidrent/agent-catalog/internal/sync"
 )
 
 func TestDoctor21CellMatrixAndCollisions(t *testing.T) {

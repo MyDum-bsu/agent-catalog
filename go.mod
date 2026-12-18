@@ -1,4 +1,4 @@
-module github.com/MyDum-bsu/agent-catalog
+module github.com/amidrent/agent-catalog
 
 go 1.27.0
 

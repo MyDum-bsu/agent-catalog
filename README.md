@@ -17,7 +17,7 @@ scripts/    Stdlib-only Python CLI (catalog.py), linter (lint.py), and symlink s
 Requires Python 3.10+ and Git.
 
 ```bash
-git clone https://github.com/MyDum-bsu/agent-catalog.git ~/projects/agent-catalog
+git clone https://github.com/amidrent/agent-catalog.git ~/projects/agent-catalog
 cd ~/projects/agent-catalog
 python3 scripts/sync.py --apply --install-cli
 ```

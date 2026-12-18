@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/MyDum-bsu/agent-catalog/internal/schema"
+	"github.com/amidrent/agent-catalog/internal/schema"
 	"golang.org/x/sys/unix"
 )
 

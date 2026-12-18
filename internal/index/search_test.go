@@ -9,8 +9,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/MyDum-bsu/agent-catalog/internal/lint"
-	"github.com/MyDum-bsu/agent-catalog/internal/schema"
+	"github.com/amidrent/agent-catalog/internal/lint"
+	"github.com/amidrent/agent-catalog/internal/schema"
 )
 
 func fixture(t *testing.T) []schema.Record {

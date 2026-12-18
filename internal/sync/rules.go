@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/MyDum-bsu/agent-catalog/internal/lint"
-	"github.com/MyDum-bsu/agent-catalog/internal/schema"
+	"github.com/amidrent/agent-catalog/internal/lint"
+	"github.com/amidrent/agent-catalog/internal/schema"
 )
 
 const (

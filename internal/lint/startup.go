@@ -11,8 +11,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/MyDum-bsu/agent-catalog/internal/schema"
-	"github.com/MyDum-bsu/agent-catalog/internal/tokenizer"
+	"github.com/amidrent/agent-catalog/internal/schema"
+	"github.com/amidrent/agent-catalog/internal/tokenizer"
 )
 
 const (

@@ -10,9 +10,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/MyDum-bsu/agent-catalog/internal/index"
-	"github.com/MyDum-bsu/agent-catalog/internal/lint"
-	"github.com/MyDum-bsu/agent-catalog/internal/schema"
+	"github.com/amidrent/agent-catalog/internal/index"
+	"github.com/amidrent/agent-catalog/internal/lint"
+	"github.com/amidrent/agent-catalog/internal/schema"
 	"golang.org/x/sys/unix"
 )
 

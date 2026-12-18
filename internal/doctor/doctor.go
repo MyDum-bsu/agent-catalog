@@ -15,11 +15,11 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/MyDum-bsu/agent-catalog/internal/index"
-	"github.com/MyDum-bsu/agent-catalog/internal/lint"
-	"github.com/MyDum-bsu/agent-catalog/internal/runtime"
-	"github.com/MyDum-bsu/agent-catalog/internal/schema"
-	catsync "github.com/MyDum-bsu/agent-catalog/internal/sync"
+	"github.com/amidrent/agent-catalog/internal/index"
+	"github.com/amidrent/agent-catalog/internal/lint"
+	"github.com/amidrent/agent-catalog/internal/runtime"
+	"github.com/amidrent/agent-catalog/internal/schema"
+	catsync "github.com/amidrent/agent-catalog/internal/sync"
 )
 
 const StartupTokenBudget = 400

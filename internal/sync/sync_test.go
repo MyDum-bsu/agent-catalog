@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MyDum-bsu/agent-catalog/internal/runtime"
+	"github.com/amidrent/agent-catalog/internal/runtime"
 )
 
 func newDisposableHome(t *testing.T) string {

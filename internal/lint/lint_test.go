@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MyDum-bsu/agent-catalog/internal/schema"
+	"github.com/amidrent/agent-catalog/internal/schema"
 )
 
 const validRoot = "../../testdata/schema2-valid"
