@@ -1,0 +1,23 @@
+{
+  "plan_id": "d140-review-simplify-v1",
+  "project": "agent-catalog",
+  "profile": "feature",
+  "outcome": "Add D-140 optional closing 2-step Simplify pass (RO Finder on 5 axes -> Taste/Scope Filter -> Apply -> Conditional Tests + RO Hunk Check, hard 1-shot cap, disk state pending|done|skipped) to library/ops/review without altering vendor/ or D-102 protected active/ and scripts/ paths.",
+  "spec_path": "docs/specs/d140-review-simplify-spec.md",
+  "tickets": [
+    {
+      "id_ref": "D140-REV",
+      "title": "D140-REV: Add optional 1-shot closing Simplify pass to library/ops/review wrapper",
+      "dod": "Per docs/specs/d140-review-simplify-spec.md: (1) Update library/ops/review/SKILL.md preserving existing blind dual-review instructions and vendor links while adding the optional closing 2-step Simplify pass (Step 1 RO Finder across Reuse, Simplification, Efficiency, Altitude, Prompts/Docs; Step 2 Taste/Scope Filter -> Apply -> Conditional Tests + fresh RO Hunk Check; hard 1-shot cap; state Simplification: pending | done | skipped); (2) Update library/ops/review/INDEX.md to mention the closing Simplify pass; (3) Update library/ops/review/catalog.json bumping version to '2026-12-18' and adding simplify discovery tags while leaving source (commit/tree/include/sha256), runtime, network, and effects untouched; (4) Leave vendor/, active/, and scripts/ 100% untouched; (5) Verify python3 scripts/lint.py passes, go vet ./... && go test -race -count=1 ./... passes, and dfc hygiene-check returns 0 hits.",
+      "allowed_paths": [
+        "library/ops/review/SKILL.md",
+        "library/ops/review/INDEX.md",
+        "library/ops/review/catalog.json"
+      ],
+      "priority": 1,
+      "stack": "go",
+      "field": "brownfield",
+      "review_mode": "dual"
+    }
+  ]
+}
