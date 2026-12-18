@@ -25,12 +25,15 @@ Extend the catalog wrapper `library/ops/review/` in `agent-catalog` with an expl
      5. **Prompts/Docs:** repeated or contradicting rules across skills/prompts/README/mirrors, verbose rules longer than an agent needs, or instructions triggering needless calls/reads.
    - Return numbered findings, each strictly behavior-preserving and inside the closing snapshot (`file:line`, what to change, why behavior stays identical).
 4. **Step 2 — Taste & Scope Filter → Apply → Conditional Tests + Fresh RO Hunk Check (`D140REV-R1-04`):**
-   - Track a per-review disk state record (stored in the caller's review run state directory, keyed by review run / snapshot) with canonical status values **`Simplification: pending | done | skipped`**. On any resumed run, read this disk record first and refuse to run `Simplify` again unless status is `pending` (enforcing the **hard 1-shot cap**).
+   - Track a per-review disk state record (stored in the caller's review run state directory, keyed by review run / snapshot) with two fields:
+     - **`Simplification: pending | done | skipped`** (initialized to `pending`), and
+     - **`SimplificationAttempted: false | true`** (initialized to `false`).
+   - **Durable one-shot consumption:** On entry (and on any resumed run), read the disk record first and **enter Step 1 ONLY when `Simplification == pending` AND `SimplificationAttempted == false`**. Immediately persist `SimplificationAttempted: true` to disk **before** Step 1 starts or any edit is applied.
    - Drop taste-only rewrites with no real gain (e.g. cold-path micro-tweaks), anything that alters observable behavior, and anything outside the closing snapshot.
-   - If zero items remain/apply: skip re-verification and record **`Simplification: skipped`**.
+   - If zero items remain/apply: skip re-verification and record **`Simplification: skipped`** (retaining `SimplificationAttempted: true`).
    - If edits were applied (recording a before/after hunk list): run the project's tests, then run **one** fresh-context read-only hunk check verifying that behavior stayed identical and no caller broke.
    - Record **`Simplification: done`** **ONLY** when **both** the project tests AND the fresh RO hunk check complete and pass with zero regressions.
-   - If tests fail, the fresh RO checker is unavailable/incomplete, or the checker finds a regression: do **NOT** mark `done` and do **NOT** re-run `Simplify` (leave the pass closed as attempted/unresolved with the failure report so the caller fixes or reverts without looping).
+   - If interrupted after Step 1/Apply, or if tests fail, the fresh RO checker is unavailable/incomplete, or the checker finds a regression: leave `Simplification: pending` with **`SimplificationAttempted: true`** persisted on disk and report the pass as attempted/unresolved (so the caller fixes or reverts, and any resumed review sees `SimplificationAttempted == true` and NEVER repeats `Simplify`!).
 
 ### Explicit Exclusions (MUST NOT BE MODIFIED)
 - Protected `D-102` directories `active/` and `scripts/` (read-only).
@@ -44,7 +47,7 @@ Extend the catalog wrapper `library/ops/review/` in `agent-catalog` with an expl
   - `library/ops/review/INDEX.md`
   - `library/ops/review/catalog.json`
 - **Requirements:**
-  1. `library/ops/review/SKILL.md`: preserve existing parallel blind review workflow, links to `vendor/skills/engineering/review/...`, and explicit no-runtime/no-authority statement; add concise section `## Closing Simplify pass (optional, 1-shot)` capturing all 4 rules above (explicit opt-in & authorized writable workflow, closing gate without `P0`/`P1` label assumptions, closing snapshot + drift stop + RO context reads, Step 1 five axes, Step 2 filter/apply/tests + fresh RO hunk check, per-review disk state `Simplification: pending | done | skipped`, `done` strictly after both checks pass, no retry loop on verification failure/unavailability). Zero hardcoded host paths, zero PII, zero runtime commands.
+  1. `library/ops/review/SKILL.md`: preserve existing parallel blind review workflow, links to `vendor/skills/engineering/review/...`, and explicit no-runtime/no-authority statement; add concise section `## Closing Simplify pass (optional, 1-shot)` capturing all 4 rules above (explicit opt-in & authorized writable workflow, closing gate without `P0`/`P1` label assumptions, closing snapshot + drift stop + RO context reads, Step 1 five axes, Step 2 filter/apply/tests + fresh RO hunk check, per-review disk record with `Simplification: pending | done | skipped` AND durable `SimplificationAttempted: false | true` persisted before Step 1 and required false on entry/resume, `done` strictly after both checks pass, and unresolved reporting without retry loop on interruption or verification failure/unavailability). Zero hardcoded host paths, zero PII, zero runtime commands.
   2. `library/ops/review/INDEX.md`: mention the optional closing 2-step `Simplify` pass in the summary line while keeping all existing links intact.
   3. `library/ops/review/catalog.json`: bump `version` to `"2026-12-18"`, add concise EN/RU discovery tags (`"simplify pass"`, `"code simplification"`, `"упрощение кода"`) without duplicating existing tags, and keep `source` (including `commit`, `tree`, `include`, `sha256`), `runtime`, `network`, and `effects` 100% unchanged!
 - **Verification (L1):**
