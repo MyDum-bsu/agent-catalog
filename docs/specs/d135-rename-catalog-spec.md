@@ -1,8 +1,8 @@
 # D-135 Specification: Rename Go Module & References `MyDum-bsu` -> `amidrent` in `agent-catalog`
 
-Status: active
-Owner Decision: `D-135` (GitHub account renamed `MyDum-bsu` -> `amidrent`).
-Overnight Guardrail: Local `book.Proof` + `ff-only` local `main` integration + `0-PII / 0-secret` hygiene verification ONLY; **NO `git push` overnight**, **NO live `catalog sync` / host deployment overnight**, and **ZERO edits to protected `active/` or `scripts/` paths (`D-102`)**.
+Status: active (Owner Decision `D9` recorded `2026-12-18` for `D135CAT-R1-01`: one-time `D-103` atomic-refactor exception explicitly approved by Owner for all 36 files in one ticket; daytime `D-116` `git push` + live binary rebuild authorized after green L1 + cross-family L2 `book.Proof` + `0` hygiene hits)
+Owner Decision: `D-135` (GitHub account renamed `MyDum-bsu` -> `amidrent`) + Book Decision `D9` (`2026-12-18`, `ref: D135CAT-R1-01`, `outcome: approved`, `auth: cli_owner_key`).
+Guardrail: **ZERO edits to protected `active/` or `scripts/` paths (`D-102`)**; execute via `dfc` -> `book.Proof` -> `ff-only` `main` integration -> `dfc hygiene-check` (`0 hits`) -> live `catalog` rebuild & `D-116` `git push`.
 
 ## 1. Objective & Strict Boundaries
 
@@ -60,5 +60,5 @@ Refactor the Go module path and repository owner references from `MyDum-bsu` to 
   1. `grep -rn 'MyDum-bsu' --exclude-dir=.git --exclude-dir=docs .` returns 0 matches.
   2. `go vet ./... && go test -race -count=1 ./...` passes 100%.
   3. `python3 scripts/lint.py` passes 100%.
-- **Post-Proof Local Check (`D-118`):**
-  - Integrate `book.Proof` `ff-only` onto local `main`, verify `dfc hygiene-check --repo ~/projects/agent-catalog --range ae28edeb..HEAD` -> `0 hits`, and hold `git push` + live binary rebuild (`catalog sync`) for explicit Owner daytime sign-off (`[CODE ONLY — NOT PUSHED]`).
+- **Post-Proof Local Check & Push (`D-118`, `D-116`):**
+  - Integrate `book.Proof` `ff-only` onto local `main`, verify `dfc hygiene-check --repo ~/projects/agent-catalog --range ae28edeb..HEAD` -> `0 hits`, rebuild/verify `catalog` binary, and push `main` per `D-116`.
