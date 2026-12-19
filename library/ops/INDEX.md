@@ -6,6 +6,7 @@
 |---|---|---|
 | Team lead contract | Plan, review, and verify software changes in a standalone chat or through Darkfactory. | [team-lead-contract/INDEX.md](team-lead-contract/INDEX.md) |
 | Matt · Interview with docs | Identify open requirements and document design decisions during an interview. | [matt-grill-with-docs/INDEX.md](matt-grill-with-docs/INDEX.md) |
+| Grilling interview | Interview the user in small rounds of questions to settle a design tree before acting. | [grilling/INDEX.md](grilling/INDEX.md) |
 | Matt · Draft a spec | Turn agreed requirements and interview answers into a draft specification. | [matt-to-spec/INDEX.md](matt-to-spec/INDEX.md) |
 | Matt · Split a spec | Split a spec into atomic tickets with testable outcomes and explicit dependencies. | [matt-to-tickets/INDEX.md](matt-to-tickets/INDEX.md) |
 | Matt · Review checklist | Compare a change with its specification and the repository's review checklist. | [matt-code-review/INDEX.md](matt-code-review/INDEX.md) |
@@ -24,6 +25,7 @@
 | Cross-family sparring | Seek an independent second opinion on an architectural decision and test the disputed assumptions. | [sparring/INDEX.md](sparring/INDEX.md) |
 | Fable review | Use an adversarial check to find where a delivery claim exceeds the observed evidence. | [fable-review/INDEX.md](fable-review/INDEX.md) |
 | Code quality audit | Audit changed code against project standards for complexity, coverage and test integrity. | [code-quality/INDEX.md](code-quality/INDEX.md) |
+| Acceptance runbook | Run a risk-based acceptance pass on a frozen candidate with independent review lanes, live proof and evidence. | [acceptance/INDEX.md](acceptance/INDEX.md) |
 | Session recall | Retrieve an earlier session or find the decision behind a change using read-only session recall. | [session-recall/INDEX.md](session-recall/INDEX.md) |
 | Colab operations | Plan Google Colab sessions, verify the requested accelerator and diagnose a notebook run. | [colab-operator/INDEX.md](colab-operator/INDEX.md) |
 | Workflow worker | Carry out one assigned workflow task within its allowed paths and return a verified JSON handoff. | [workflow-worker/INDEX.md](workflow-worker/INDEX.md) |

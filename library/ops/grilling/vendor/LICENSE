@@ -1,0 +1,55 @@
+MIT License
+
+Copyright (c) 2026 Lancetnik
+Copyright (c) 2026 Matt Pocock
+Copyright (c) 2026 MrZoyo
+Copyright (c) 2026 Lauren Tan
+Copyright (c) 2026 HumanLayer
+Copyright (c) 2026 futorio
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party sources
+
+skills/productivity/grilling-v2 is vendored from futorio's grilling-v2 skill,
+based on Matt Pocock's grilling with visuals from HumanLayer's show-me.
+  Source https://github.com/futorio/grilling-v2/tree/1a2a5974d996976b13cf10ea71d848e85214bc4d/skills/grilling-v2
+  MIT license https://github.com/futorio/grilling-v2/blob/1a2a5974d996976b13cf10ea71d848e85214bc4d/skills/grilling-v2/LICENSE.txt
+
+skills/review is adapted from Matt Pocock's code-review skill.
+  Source https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/code-review/SKILL.md
+  MIT license https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/LICENSE
+
+The guidance on independent test expectations, redundant tests, and fallback
+error handling in skills/review draws on MrZoyo's deslop skill.
+  Source https://github.com/MrZoyo/deslop-GPT/blob/main/skills/deslop/SKILL.md
+  MIT license https://github.com/MrZoyo/deslop-GPT/blob/main/LICENSE
+
+The lean smells (Reinvented Wheel, Near Copies, Mixed Jobs) and the expected-load
+check in skills/review draw on DietrichGebert's ponytail skill.
+  Source https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md
+  MIT license https://github.com/DietrichGebert/ponytail/blob/main/LICENSE
+
+skills/blast-radius is adapted from Lauren Tan's pstack plugin.
+  Source https://github.com/cursor/plugins/blob/7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9/pstack/skills/blast-radius/SKILL.md
+  MIT license https://raw.githubusercontent.com/cursor/plugins/7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9/pstack/LICENSE
+
+skills/show-me is adapted from HumanLayer's show-me skill.
+  Source https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md
+  MIT license https://github.com/humanlayer/skills/blob/main/LICENSE

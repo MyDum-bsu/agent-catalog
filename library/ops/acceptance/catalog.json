@@ -1,0 +1,37 @@
+{
+  "schema": 2,
+  "id": "acceptance",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-19",
+  "entry": "SKILL.md",
+  "summary": "Run a risk-based acceptance pass on a frozen candidate with independent review lanes, live proof and evidence.",
+  "aliases": ["acceptance runbook", "definition of done", "приёмка"],
+  "tags": {
+    "en": ["acceptance runbook", "definition of done", "verification lanes", "blind QA", "release acceptance", "code acceptance"],
+    "ru": ["приёмка", "критерии готовности", "приемка изменений", "проверка ветки", "слепое QA", "готово к мержу"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/smixs/code-quality-skill",
+    "commit": "0e160eadf7d1bfffb75a14bed88876d6f7bffbc7",
+    "tree": "ebea467dc709f4cd947c6bf05575151373a4c350",
+    "entry": "skills/acceptance/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "skills/acceptance/SKILL.md",
+      "skills/acceptance/references/briefs.md",
+      "skills/acceptance/references/spec-card.md",
+      "skills/acceptance/references/station-card.md",
+      "skills/acceptance/references/techniques.md",
+      "skills/acceptance/references/verdict-and-done.md"
+    ],
+    "sha256": "51120271ae2dc0687fd80a63674e877386e25e44be25d57c5c5209dcd4e3792a"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}

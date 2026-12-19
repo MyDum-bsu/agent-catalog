@@ -150,6 +150,13 @@ Each package preserves the complete repository license, including its third-part
 - Vendor SHA-256 `be016196cf812c7d2b777c1c5dc98c05f8a6fd5d27f43e7978de43de8a00079f`. Excerpts from `SKILL.md` L6-34, L37-43, L47.
 - **Security review.** Kept the impact analysis, evidence scale and reporting criteria. Excluded the external model request. The license retains the upstream adaptation credit. No repository, service or test execution is bound.
 
+### grilling
+
+- [Catalog package](../library/ops/grilling/INDEX.md) · vendor · [Lancetnik/skills](https://github.com/Lancetnik/skills) · [MIT and credits](../library/ops/grilling/vendor/LICENSE).
+- Commit `e7c6c14d31d51d3c72675ff5b504f78d6eacc6ba`, tree `fe16e59dd45ea4405eb69a7f033340c316da9d14`, entry `skills/engineering/grilling/SKILL.md`.
+- Vendor SHA-256 `45268d473d658443279c99a9d7d582d5c5c87a92a968c8784e64e81fb7564d31`. The guide and all three question and summary examples are included without excerpting.
+- **Security review.** Kept the round protocol, design tree, question format and three examples. Suggestions to draw with another skill or dispatch a sub-agent for facts remain prose only. No runtime, sub-agent launch, file edit or approval authority is bundled.
+
 ## Second opinions and quality checks
 
 ### sparring
@@ -172,6 +179,13 @@ Each package preserves the complete repository license, including its third-part
 - Commit `0e160eadf7d1bfffb75a14bed88876d6f7bffbc7`, tree `ebea467dc709f4cd947c6bf05575151373a4c350`, entry `skills/code-quality/SKILL.md`.
 - Vendor SHA-256 `2ebf1807b72174e84ad6d3fe64941442f058f281e66a45ba59c25c98afcc7be2`. Excerpts from `SKILL.md` L6, L66-82, L95-107, L124-128, L131, L135 and `checks.md` L1, L16-32, L77-85, L90-97. The plugin and package manifests both declare version 1.3.3.
 - **Security review.** Kept rule descriptions, example thresholds, common mistakes and the complexity formula. Excluded plugin wiring, hook and bypass instructions, remote classifiers, scripts, binaries and links to resources outside this package.
+
+### acceptance
+
+- [Catalog package](../library/ops/acceptance/INDEX.md) · vendor · [smixs/code-quality-skill](https://github.com/smixs/code-quality-skill) · [MIT and credits](../library/ops/acceptance/vendor/LICENSE).
+- Commit `0e160eadf7d1bfffb75a14bed88876d6f7bffbc7`, tree `ebea467dc709f4cd947c6bf05575151373a4c350`, entry `skills/acceptance/SKILL.md`.
+- Vendor SHA-256 `51120271ae2dc0687fd80a63674e877386e25e44be25d57c5c5209dcd4e3792a`. The runbook and all five references are included without excerpting.
+- **Security review.** Kept the acceptance runbook, spec and station cards, role briefs, techniques and verdict templates. Commands, panes, reviewers, mutants and live checks remain prose guidance; no runtime, live access, merge, release or approval authority is bundled.
 
 ## Design guides
 

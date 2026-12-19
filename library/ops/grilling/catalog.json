@@ -1,0 +1,35 @@
+{
+  "schema": 2,
+  "id": "grilling",
+  "tier": "library",
+  "cluster": "ops",
+  "discovery": "search",
+  "version": "2026-12-19",
+  "entry": "SKILL.md",
+  "summary": "Interview the user in small rounds of questions to settle a design tree before acting.",
+  "aliases": ["design tree interview", "grilling questions", "гриллинг"],
+  "tags": {
+    "en": ["grilling interview", "design tree", "question rounds", "requirements interview", "planning questions"],
+    "ru": ["интервью по плану", "дерево решений", "вопросы по раундам", "уточнение требований", "гриллинг"]
+  },
+  "source": {
+    "mode": "vendor",
+    "repo": "https://github.com/Lancetnik/skills",
+    "commit": "e7c6c14d31d51d3c72675ff5b504f78d6eacc6ba",
+    "tree": "fe16e59dd45ea4405eb69a7f033340c316da9d14",
+    "entry": "skills/engineering/grilling/SKILL.md",
+    "license": "MIT",
+    "notices": ["LICENSE"],
+    "include": [
+      "LICENSE",
+      "skills/engineering/grilling/SKILL.md",
+      "skills/engineering/grilling/examples/question-diff.md",
+      "skills/engineering/grilling/examples/question-tree.md",
+      "skills/engineering/grilling/examples/summary.md"
+    ],
+    "sha256": "45268d473d658443279c99a9d7d582d5c5c87a92a968c8784e64e81fb7564d31"
+  },
+  "runtime": {"kind": "none", "requires": [], "commands": {}, "hosts": []},
+  "network": "deny",
+  "effects": "read"
+}
